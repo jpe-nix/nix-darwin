@@ -6,16 +6,12 @@ let
   userConfig = import ../../lib/user-config.nix;
 in
 {
-  # nix-prebuild: warm the darwin closure on a schedule so the next
-  # `darwin-rebuild switch` is a near-instant cache hit instead of a cold build.
-  # Builds `develop`, the ref this host converges from; it can also be run on
-  # demand right after a merge (`launchctl kickstart -k gui/<uid>/<Label>`).
+  # nix-prebuild: warm the published v4 darwin closure on a schedule so the next
+  # release-based `darwin-rebuild switch` is a near-instant cache hit.
   #
-  # The `develop` literal below is DELIBERATE and must stay `develop` even
-  # after this file exists on `main` post-promotion — this job pre-warms the
-  # next promotion's source branch, not whatever this file's own branch is.
-  # Do not "fix" it to `main`, `HEAD`, or a derived value; that would warm the
-  # wrong ref and silently defeat the job.
+  # The `?ref=v4` literal below is DELIBERATE: this agent follows the latest
+  # published v4 release. Keep it on the floating major tag, not a branch or a
+  # fixed release.
   # Plain launchd agent (no claude, no token) — inline ProgramArguments, logs to
   # ~/Library/Logs/nix-prebuild/, Background priority.
   #
@@ -28,7 +24,7 @@ in
     ProgramArguments = [
       "/nix/var/nix/profiles/default/bin/nix"
       "build"
-      "github:dryvist/nix-darwin/develop#darwinConfigurations.${hostConfig.hostName}.system"
+      "github:jpe-nix/nix-darwin?ref=v4#darwinConfigurations.${hostConfig.hostName}.system"
       "--no-link"
       "--print-build-logs"
     ];
