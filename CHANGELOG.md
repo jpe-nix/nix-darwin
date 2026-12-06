@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.45.2](https://github.com/jpe-nix/nix-darwin/compare/v4.45.1...v4.45.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** track the Hermes Agent release pin with Renovate ([#3466](https://github.com/jpe-nix/nix-darwin/issues/3466)) ([7f3f9ff](https://github.com/jpe-nix/nix-darwin/commit/7f3f9fff1ed41c9a6a53ee4ad55ad189157c78a7))
+
 ## [4.45.1](https://github.com/dryvist/nix-darwin/compare/v4.45.0...v4.45.1) (2026-12-05)
 
 
