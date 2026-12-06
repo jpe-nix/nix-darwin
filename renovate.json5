@@ -44,6 +44,16 @@
         "modules/darwin/cluster-link-prep.nix"
       ],
       "enabled": false
+    },
+    {
+      // Upstream Hermes Agent releases are reviewed before they merge.
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["NousResearch/hermes-agent"],
+      "automerge": false,
+      "addLabels": ["dep:review"],
+      "prBodyNotes": [
+        "Before merge: read the upstream release notes for upgrade or migration steps, run `nix flake update hermes-agent` on this branch and commit flake.lock, and keep every Hermes pin on the same version."
+      ]
     }
   ]
 }

@@ -40,9 +40,8 @@
     # Metal guardrail; this limits reclaimable framework buffers below it.
     bufferCacheLimitGb = 8;
 
-    # Per-worker L2 memory limit (every resident uses this value): four workers
-    # at 15 GiB fit the 64 GiB wired ceiling less its 4 GiB baseline.
-    memoryHardLimitGb = 15;
+    # The per-worker L2 memory limit is not set here: hosts/common/residency-budget.nix
+    # derives it from the 64 GiB wired ceiling, its 4 GiB baseline and the resident count.
 
     # proxy.concurrencyLimit is deliberately NOT set here. nix-ai's module
     # already defaults it to 1 (modules/mlx/options-proxy.nix), so restating it

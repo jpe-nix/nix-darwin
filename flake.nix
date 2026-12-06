@@ -144,7 +144,10 @@
 
     # Hermes agent. Its Home Manager module writes the agent's config.yaml.
     # nixpkgs is not followed: upstream builds against its own pinned nixpkgs.
-    hermes-agent.url = "github:NousResearch/hermes-agent/v0.23.5";
+    # renovate: datasource=github-releases depName=NousResearch/hermes-agent versioning=semver
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent/v0.23.5";
+    };
 
     # Renovate tracks these pinned tap sources through the flake lock.
     anomalyco-tap = {
