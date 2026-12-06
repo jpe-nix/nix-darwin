@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.46.0](https://github.com/jpe-nix/nix-darwin/compare/v4.45.2...v4.46.0) (2026-12-06)
+
+
+### Features
+
+* use host-declared git checkout volume ([#3471](https://github.com/jpe-nix/nix-darwin/issues/3471)) ([4642a69](https://github.com/jpe-nix/nix-darwin/commit/4642a6983a97cb7e312780c66c51b40628573e12))
+
+
+### Bug Fixes
+
+* **deps:** track homelab-contracts on its major tag ([#3473](https://github.com/jpe-nix/nix-darwin/issues/3473)) ([07c2f9c](https://github.com/jpe-nix/nix-darwin/commit/07c2f9ce59b5fd8ed2b9420aa0af2d76a2697908))
+
 ## [4.45.2](https://github.com/jpe-nix/nix-darwin/compare/v4.45.1...v4.45.2) (2026-12-06)
 
 
