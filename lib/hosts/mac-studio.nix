@@ -18,6 +18,9 @@ in
   # Network identity. `system` omitted (mkHost defaults to aarch64-darwin).
   hostName = "jevans-ms";
 
+  # The external volume holds this host's Git checkout tree.
+  gitVolume = "/Volumes/git";
+
   # Headless, always-on LAN inference/batch server. Drives server-class macOS
   # defaults (hosts/common/default.nix) and nix-home's server preset.
   class = "server";
