@@ -51,7 +51,7 @@
     };
 
     homelab-contracts = {
-      url = "github:jpe-ansible/homelab-contracts";
+      url = "github:jpe-ansible/homelab-contracts?ref=v5";
       flake = false;
     };
 
