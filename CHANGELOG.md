@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.46.1](https://github.com/jpe-nix/nix-darwin/compare/v4.46.0...v4.46.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **prebuild:** build from the published major tag ([#3478](https://github.com/jpe-nix/nix-darwin/issues/3478)) ([2068a8c](https://github.com/jpe-nix/nix-darwin/commit/2068a8c4e1e9ff8dab37e538b9e157660e540b13))
+
 ## [4.46.0](https://github.com/jpe-nix/nix-darwin/compare/v4.45.2...v4.46.0) (2026-12-06)
 
 
