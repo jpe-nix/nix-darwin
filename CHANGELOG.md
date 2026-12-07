@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.47.1](https://github.com/jpe-nix/nix-darwin/compare/v4.47.0...v4.47.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **offbox-sync:** give sqlite3_rsync an ssh program path ([#3485](https://github.com/jpe-nix/nix-darwin/issues/3485)) ([5b48c89](https://github.com/jpe-nix/nix-darwin/commit/5b48c8999b43e5c2c6055d6c31f1041b1373a15f))
+
 ## [4.47.0](https://github.com/jpe-nix/nix-darwin/compare/v4.46.1...v4.47.0) (2026-12-07)
 
 
