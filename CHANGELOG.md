@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.47.0](https://github.com/jpe-nix/nix-darwin/compare/v4.46.1...v4.47.0) (2026-12-07)
+
+
+### Features
+
+* **offbox-sync:** let sqlite3_rsync jobs use their own SSH target ([#3481](https://github.com/jpe-nix/nix-darwin/issues/3481)) ([81d8fd5](https://github.com/jpe-nix/nix-darwin/commit/81d8fd57351c442ba9b6ddf0a2f571da5d435158))
+
 ## [4.46.1](https://github.com/jpe-nix/nix-darwin/compare/v4.46.0...v4.46.1) (2026-12-06)
 
 
