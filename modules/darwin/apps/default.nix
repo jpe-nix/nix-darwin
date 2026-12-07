@@ -14,6 +14,7 @@ _:
     ./apfs-volumes.nix
     ./auto-update-prevention.nix
     ./claude-continuity.nix
+    ./claude-managed-settings.nix
     ./corosync-qnetd-arbiter.nix
     ./cribl-edge.nix
     ./macos-vm-runner.nix
