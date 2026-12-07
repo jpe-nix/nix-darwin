@@ -200,14 +200,20 @@
       # with a clear message — the fix is to update lib/user-config.nix.
       _stateVersionCheck =
         let
-          expected = "26.05"; # must match nixpkgs URL: nixpkgs-26.05-darwin
-          actual = userConfig.nix.homeManagerStateVersion;
+          nixpkgsRelease = lib.trivial.release;
+          homeManagerRelease =
+            (builtins.fromJSON (builtins.readFile "${home-manager.outPath}/release.json")).release;
+          nixDarwinRelease = (builtins.fromJSON (builtins.readFile "${darwin.outPath}/version.json")).release;
+          stateVersion = userConfig.nix.homeManagerStateVersion;
         in
         assert
-          expected == actual
+          nixpkgsRelease == homeManagerRelease
+          && nixpkgsRelease == nixDarwinRelease
+          && nixpkgsRelease == stateVersion
           || throw ''
-            homeManagerStateVersion mismatch: expected "${expected}" (from nixpkgs branch) but got "${actual}".
-            Update lib/user-config.nix when bumping nixpkgs.
+            Release mismatch: nixpkgs reports "${nixpkgsRelease}", Home Manager reports "${homeManagerRelease}",
+            nix-darwin reports "${nixDarwinRelease}", and homeManagerStateVersion is "${stateVersion}".
+            Keep the pinned release inputs and lib/user-config.nix in lockstep.
           '';
         true;
 
