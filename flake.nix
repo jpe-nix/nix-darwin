@@ -3,30 +3,26 @@
   description = "nix-darwin configuration for M4 Max MacBook Pro";
 
   inputs = {
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+
     # Channel branch = intended major-version pin (26.05, stable). Renovate's
     # Nix lock-file maintenance refreshes the locked revision even when this
     # channel branch reference itself has not changed.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    nixpkgs.follows = "pins/nixpkgs";
 
     # The one unstable pin for this tree. Every child that carries its own
     # nixpkgs-unstable follows this, so the lock holds a single unstable node.
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-unstable.follows = "pins/nixpkgs-unstable";
 
     # Consolidated systems input for darwin-only configuration
     # All transitive dependencies should follow this to avoid duplicate systems entries
     systems.url = "github:nix-systems/default-darwin";
 
     # Using stable nix-darwin-26.05 to match nixpkgs
-    darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    darwin.follows = "pins/nix-darwin";
 
     # Using stable home-manager release-26.05 to match nixpkgs
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    home-manager.follows = "pins/home-manager";
 
     # Direct inputs for independent updating (follows into nix-ai)
     # These are non-flake repos — zero transitive deps, always a 6-line flake.lock diff
