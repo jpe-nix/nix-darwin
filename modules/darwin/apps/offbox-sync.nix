@@ -149,7 +149,9 @@ let
       ++ lib.optional job.keepVersions "--suffix \".\$(date -u +%Y%m%d)\" --suffix-keep-extension"
     );
 
-  sqliteRsyncArgs =
+  # sqlite3_rsync takes only a program path for --ssh, so each job gets an ssh
+  # wrapper that carries its key and known_hosts options.
+  sqliteRsyncSsh =
     job:
     let
       target = job.sftp;
@@ -159,15 +161,25 @@ let
         else if target != null then
           lib.escapeShellArg target.keyFile
         else
-          ''\"$OFFBOX_KEY_FILE\"'';
-      knownHosts = if target != null then lib.escapeShellArg target.knownHosts else "$OFFBOX_KNOWN_HOSTS";
+          ''"$OFFBOX_KEY_FILE"'';
+      knownHosts =
+        if target != null then lib.escapeShellArg target.knownHosts else ''"$OFFBOX_KNOWN_HOSTS"'';
+    in
+    pkgs.writeShellScript "offbox-ssh-${job.name}" ''
+      exec /usr/bin/ssh -i ${keyFile} -o IdentitiesOnly=yes -o UserKnownHostsFile=${knownHosts} -o BatchMode=yes "$@"
+    '';
+
+  sqliteRsyncArgs =
+    job:
+    let
+      target = job.sftp;
       replica =
         if target != null then
           lib.escapeShellArg "${target.user}@${target.host}:${target.root}/${job.dest}"
         else
           "\"$OFFBOX_USER@$OFFBOX_HOST:$OFFBOX_ROOT/${job.dest}\"";
     in
-    "${pkgs.sqlite-rsync}/bin/sqlite3_rsync ${lib.escapeShellArg job.source} ${replica} --ssh \"ssh -i ${keyFile} -o UserKnownHostsFile=${knownHosts} -o BatchMode=yes\" -v";
+    "${pkgs.sqlite-rsync}/bin/sqlite3_rsync ${lib.escapeShellArg job.source} ${replica} --ssh ${sqliteRsyncSsh job} -v";
 
   runner = pkgs.writeShellScript "offbox-sync" ''
     set -u
