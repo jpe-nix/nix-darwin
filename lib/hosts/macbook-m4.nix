@@ -13,22 +13,20 @@
   # CI hmActivationPackage output. Exactly one host should set this.
   primary = true;
 
-  # Serving width per role-map resident on this host. Qwen4 oQ6e-mtp decodes
-  # two requests at a time; Gemma 4 12B, the speech-to-text and the
-  # text-to-speech residents decode four. nix-ai derives each worker's decode
-  # flags, LiteLLM admission and request timeouts from these numbers.
+  # Serving width per role-map resident on this host. Qwen4 oQ6e-mtp and
+  # stream-1-mini decode two requests at a time; Gemma 4 12B, the
+  # speech-to-text and the text-to-speech residents decode four. nix-ai derives
+  # each worker's decode flags, LiteLLM admission and request timeouts from these
+  # numbers.
   modelConcurrency = {
     qwen4-35b-a3b-mlx = 2;
+    stream-1-mini = 2;
     gemma-4-12b = 4;
     qwen3-asr-1-7b = 4;
     ming-3-0-tts = 4;
   };
 
-  # Local inference server sizing for the four static residents.
-  # On-disk weights: Qwen4 oQ6e-mtp 48.72 GB, Gemma 4 12B 6.74 GB,
-  # Qwen3-ASR 2.46 GB and Ming TTS 1.60 GB. The 59.52 GB total is 55.43 GiB,
-  # below the 60 GiB wired ceiling after its 4 GiB baseline. The 4 GiB
-  # prompt-cache cap keeps weights plus cache at 59.43 GiB.
+  # Local inference server sizing for static residents.
   mlx = {
     # Catalog selection, preload, per-model concurrency and the resident-worker
     # count derive from the role map (hosts/common/role-map.nix).
