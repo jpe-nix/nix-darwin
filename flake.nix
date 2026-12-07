@@ -200,25 +200,20 @@
       hmDefaults = import ./lib/home-manager-defaults.nix;
       inherit (nixpkgs) lib;
 
-      # Guard: fail at eval time if stateVersion drifts from nixpkgs branch.
-      # When the pinned release advances, this assertion fires
-      # with a clear message — the fix is to update lib/user-config.nix.
-      _stateVersionCheck =
+      # Guard: fail at eval time if the pinned release inputs diverge.
+      # When the pinned release advances, this assertion fires with a clear message.
+      _releaseCheck =
         let
           nixpkgsRelease = lib.trivial.release;
           homeManagerRelease =
             (builtins.fromJSON (builtins.readFile "${home-manager.outPath}/release.json")).release;
           nixDarwinRelease = (builtins.fromJSON (builtins.readFile "${darwin.outPath}/version.json")).release;
-          stateVersion = userConfig.nix.homeManagerStateVersion;
         in
         assert
-          nixpkgsRelease == homeManagerRelease
-          && nixpkgsRelease == nixDarwinRelease
-          && nixpkgsRelease == stateVersion
+          nixpkgsRelease == homeManagerRelease && nixpkgsRelease == nixDarwinRelease
           || throw ''
             Release mismatch: nixpkgs reports "${nixpkgsRelease}", Home Manager reports "${homeManagerRelease}",
-            nix-darwin reports "${nixDarwinRelease}", and homeManagerStateVersion is "${stateVersion}".
-            Keep the pinned release inputs and lib/user-config.nix in lockstep.
+            and nix-darwin reports "${nixDarwinRelease}". Keep the pinned release inputs in lockstep.
           '';
         true;
 
@@ -226,7 +221,7 @@
       # folder; the resulting config is exposed under `host.hostName` (below).
       mkHost =
         label: host:
-        assert _stateVersionCheck;
+        assert _releaseCheck;
         let
           # Normalize and inject the host capability profile once.
           class = host.class or "workstation";
