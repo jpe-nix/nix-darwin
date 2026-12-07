@@ -127,7 +127,8 @@ lib.types.submodule {
       );
       default = null;
       description = ''
-        A job's own SFTP target for rclone. Its host, user, key and root reach rclone as
+        A job's own SSH target, for rclone and sqlite3_rsync jobs. Its host, user, key
+        and root reach the command as
         literal values, so they are written into the generated script in the
         Nix store. Anything that must stay out of the store belongs on the
         global target, which reads it from OpenBao. The job's effective remote
