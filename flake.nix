@@ -465,6 +465,14 @@
               inherit configs;
             };
 
+            claude-managed-settings = import ./lib/checks/claude-managed-settings.nix {
+              pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+              configs = configs // {
+                default = configs.${primaryHost.hostName};
+              };
+              src = ./.;
+            };
+
             homebrew-availability =
               assert self.lib.homebrewAvailable { meta.platforms = [ "aarch64-darwin" ]; };
               assert
