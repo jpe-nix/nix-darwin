@@ -67,6 +67,7 @@
         claude-code-plugins.follows = "claude-code-plugins";
         jacobpevans-cc-plugins.follows = "jacobpevans-cc-plugins";
         homelab-contracts.follows = "homelab-contracts";
+        llm-agents.inputs.nixpkgs.follows = "nixpkgs-unstable";
       };
     };
 
