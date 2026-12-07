@@ -105,7 +105,10 @@ let
         touch "$out"
       ''
   ) configs;
+  criblExitTimeout =
+    configs.default.config.launchd.daemons.cribl-edge.serviceConfig.ExitTimeOut;
 in
+assert criblExitTimeout == 10;
 pkgs.runCommand "check-launchd-programs" { } ''
   ${pkgs.lib.concatMapStringsSep "\n" (check: "test -e ${check}") hostChecks}
   test -e ${negativeTest}

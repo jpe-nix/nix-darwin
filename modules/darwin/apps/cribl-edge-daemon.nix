@@ -67,6 +67,7 @@
     ];
     RunAtLoad = true;
     KeepAlive = true;
+    ExitTimeOut = 10;
     ThrottleInterval = 10;
     UserName = cfg.serviceUser;
     GroupName = cfg.serviceGroup;

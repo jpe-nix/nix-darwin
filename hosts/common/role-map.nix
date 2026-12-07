@@ -19,6 +19,7 @@ let
     inherit lib;
     inherit (config.programs.mlx) roleMap;
     concurrency = hostConfig.modelConcurrency or { };
+    excluded = hostConfig.roleMapExcludedModels or [ ];
   } hostConfig.class;
 in
 {

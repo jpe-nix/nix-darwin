@@ -9,7 +9,7 @@
 
 {
   cc-edge-codex-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-codex-io/releases/download/v0.1.4/cc-edge-codex-io-v0.1.4.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-codex-io/releases/download/v0.1.5/cc-edge-codex-io-v0.1.4.crbl";
     extension = "tar.gz";
     hash = "sha256-6ntZGqRNdKLRxXq/zJc0s3kG7NGV/DLp8ga+oIyv0Sk=";
     stripRoot = false;
