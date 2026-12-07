@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.48.1](https://github.com/jpe-nix/nix-darwin/compare/v4.48.0...v4.48.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **zsh:** take the operator CLI launcher from the home-manager module ([#3490](https://github.com/jpe-nix/nix-darwin/issues/3490)) ([e71ba8e](https://github.com/jpe-nix/nix-darwin/commit/e71ba8ed2c5836699654fbfaf58290e2e4731b53))
+
 ## [4.48.0](https://github.com/jpe-nix/nix-darwin/compare/v4.47.1...v4.48.0) (2026-12-07)
 
 
