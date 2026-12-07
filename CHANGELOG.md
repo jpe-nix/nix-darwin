@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.48.0](https://github.com/jpe-nix/nix-darwin/compare/v4.47.1...v4.48.0) (2026-12-07)
+
+
+### Features
+
+* use local stream-1-mini for dictation cleanup ([9c0f258](https://github.com/jpe-nix/nix-darwin/commit/9c0f258d978b57cc472b577e25f65a89c410fc9c))
+
 ## [4.47.1](https://github.com/jpe-nix/nix-darwin/compare/v4.47.0...v4.47.1) (2026-12-07)
 
 
