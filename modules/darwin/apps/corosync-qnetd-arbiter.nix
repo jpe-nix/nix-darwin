@@ -20,7 +20,7 @@
 let
   cfg = config.programs.corosync-qnetd-arbiter;
 
-  # Not yet in this repo's pinned nixpkgs-26.05-darwin branch — see
+  # Not yet in the pinned nixpkgs branch — see
   # ../../../packages/socket-vmnet.nix for why it's vendored.
   socket-vmnet = pkgs.callPackage ../../../packages/socket-vmnet.nix { };
 

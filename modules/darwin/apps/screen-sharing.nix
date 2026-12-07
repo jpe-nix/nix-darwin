@@ -3,7 +3,7 @@
 # host has it disabled and stopped on each activation.
 #
 # nix-darwin has no first-class `services.screenSharing`-style option (checked
-# the nix-darwin-26.05 module tree — nothing references
+# the pinned nix-darwin module tree — nothing references
 # `com.apple.screensharing`), so a writeShellApplication invoked from
 # system.activationScripts.postActivation runs `launchctl enable` +
 # `launchctl kickstart` against the system's built-in

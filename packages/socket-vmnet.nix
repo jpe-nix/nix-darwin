@@ -1,6 +1,6 @@
 # Vendored copy of nixpkgs' `socket-vmnet` (pkgs/by-name/so/socket-vmnet).
 #
-# Not yet present in this repo's pinned nixpkgs-26.05-darwin branch (only in
+# Not yet present in the pinned nixpkgs branch (only in
 # nixpkgs-unstable as of 2026-09), so it is vendored here rather than adding
 # a second nixpkgs input just for one package — same pattern as
 # ./cribl-edge.nix. Drop this file and switch callers back to `pkgs.socket-vmnet`

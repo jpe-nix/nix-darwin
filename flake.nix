@@ -5,7 +5,7 @@
   inputs = {
     pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
 
-    # Channel branch = intended major-version pin (26.05, stable). Renovate's
+    # Channel branch = intended stable release pin. Renovate's
     # Nix lock-file maintenance refreshes the locked revision even when this
     # channel branch reference itself has not changed.
     nixpkgs.follows = "pins/nixpkgs";
@@ -18,10 +18,10 @@
     # All transitive dependencies should follow this to avoid duplicate systems entries
     systems.url = "github:nix-systems/default-darwin";
 
-    # Using stable nix-darwin-26.05 to match nixpkgs
+    # Using the pinned stable nix-darwin release to match nixpkgs
     darwin.follows = "pins/nix-darwin";
 
-    # Using stable home-manager release-26.05 to match nixpkgs
+    # Using the pinned stable Home Manager release to match nixpkgs
     home-manager.follows = "pins/home-manager";
 
     # Direct inputs for independent updating (follows into nix-ai)
@@ -201,7 +201,7 @@
       inherit (nixpkgs) lib;
 
       # Guard: fail at eval time if stateVersion drifts from nixpkgs branch.
-      # When Renovate bumps nixpkgs-26.05 → nixpkgs-26.11, this assertion fires
+      # When the pinned release advances, this assertion fires
       # with a clear message — the fix is to update lib/user-config.nix.
       _stateVersionCheck =
         let
