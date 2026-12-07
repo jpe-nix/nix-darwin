@@ -1624,11 +1624,11 @@
     "homelab-contracts": {
       "flake": false,
       "locked": {
-        "lastModified": 1796580624,
-        "narHash": "sha256-p3wXA9710nOtsP2PV7KQ7VTY6UAqCo/6hBPjDhVf9DY=",
+        "lastModified": 1796598734,
+        "narHash": "sha256-FLaC8NQJjjjyVhjy58dY9b9yyM2Ta5THJ6aGz3xkIaA=",
         "owner": "jpe-ansible",
         "repo": "homelab-contracts",
-        "rev": "fcc485a782b9402a63c912e957e80b3b04ecd6e6",
+        "rev": "9c8fb9a9be8bb0998b554eb160b55b14f6fae3ae",
         "type": "github"
       },
       "original": {
@@ -2015,11 +2015,11 @@
         "vct-splunk-cli": "vct-splunk-cli"
       },
       "locked": {
-        "lastModified": 1796577173,
-        "narHash": "sha256-So0d9KAkkj0dGvrCo4jxLmHLPXjttjHcGiP45JtnABE=",
+        "lastModified": 1796580975,
+        "narHash": "sha256-qY7BfgZQJTJK72O7agS1xKApRSx6GBEsdQwHx3CEK20=",
         "owner": "dryvist",
         "repo": "nix-ai",
-        "rev": "9bde248cde293738b4ac8a9459ee3d89ca2d84b1",
+        "rev": "1ebab2a838c5cb8cd6e1477cedd1c49f56c6d88e",
         "type": "github"
       },
       "original": {
