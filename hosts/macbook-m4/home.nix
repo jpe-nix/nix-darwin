@@ -32,9 +32,9 @@
   programs = {
     openwhispr = {
       enable = true;
-      autoStart = false; # launch by hand only
+      autostart.enable = false; # launch by hand only
       # Speech-to-text and polish use the shared LiteLLM residents.
-      modelBootstrap = false;
+      models.bootstrap = false;
       # renovate: datasource=github-releases depName=OpenWhispr/openwhispr
       # 1.12.x ships no asset in the nix-openwhispr flake (release.json carries
       # only 1.11.0 and 1.8.3), and its package derivation asserts on
