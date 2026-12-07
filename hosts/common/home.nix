@@ -205,9 +205,7 @@ in
       sweepRoots = [ "${config.home.homeDirectory}/.local/share/uv/python" ];
     };
 
-    # VisiCore operator CLIs — workstation-only. Set unconditionally so a
-    # nix-ai lock predating the option fails the build instead of quietly
-    # dropping the feature.
+    # Operator CLIs (workstations only); the private host supplies their sources.
     vctCli.enable = !hostConfig.isServer;
   };
 

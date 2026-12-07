@@ -8,17 +8,16 @@
 # keychain tier. References only lib, userConfig, and hostConfig; the ./*.zsh
 # sources resolve from this directory.
 {
+  config,
   lib,
-  nix-ai,
   pkgs,
   userConfig,
   hostConfig,
   ...
 }:
 let
-  # Referenced unconditionally: a nix-ai lock too old to carry this package
-  # must fail the build loudly instead of silently dropping the launcher.
-  inherit (nix-ai.packages.${pkgs.stdenv.hostPlatform.system}) vct-cribl-cli;
+  # The private host supplies the CLI sources; without them there is no launcher.
+  criblCli = config.programs.vctCli.packages.cribl or null;
 in
 {
   programs.zsh = {
@@ -123,11 +122,13 @@ in
           DOPPLER_PROJECT="$doppler_project" DOPPLER_CONFIG="$doppler_config" ${lib.getExe pkgs.doppler} run -- "$@"
         }
 
-        _vct_cribl() {
-          _with_keychain_doppler ${lib.escapeShellArg (lib.getExe vct-cribl-cli)} "$@"
-        }
+        ${lib.optionalString (criblCli != null) ''
+          _vct_cribl() {
+            _with_keychain_doppler ${lib.escapeShellArg (lib.getExe criblCli)} "$@"
+          }
 
-        alias cribl='_vct_cribl'
+          alias cribl='_vct_cribl'
+        ''}
       ''}
 
       unset _KC_USER _KC_AI_ACCOUNT _KC_AI_DB
