@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.48.2](https://github.com/jpe-nix/nix-darwin/compare/v4.48.1...v4.48.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **cribl-edge:** set daemon exit timeout ([#3494](https://github.com/jpe-nix/nix-darwin/issues/3494)) ([223c510](https://github.com/jpe-nix/nix-darwin/commit/223c5102e54c9fab6833c3f55b69f31f356ebb02))
+* **mlx:** exclude stream cleanup from host role projection ([6c7a5a1](https://github.com/jpe-nix/nix-darwin/commit/6c7a5a13bebcf2a90f451eaf2bbd6fe5e45e43cc))
+* **mlx:** exclude stream cleanup model from role projection ([#3495](https://github.com/jpe-nix/nix-darwin/issues/3495)) ([6c7a5a1](https://github.com/jpe-nix/nix-darwin/commit/6c7a5a13bebcf2a90f451eaf2bbd6fe5e45e43cc))
+
 ## [4.48.1](https://github.com/jpe-nix/nix-darwin/compare/v4.48.0...v4.48.1) (2026-12-07)
 
 
