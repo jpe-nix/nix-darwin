@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.49.0](https://github.com/jpe-nix/nix-darwin/compare/v4.48.2...v4.49.0) (2026-12-09)
+
+
+### Features
+
+* **claude-code:** render managed settings and check managed plugins stay enabled ([#3498](https://github.com/jpe-nix/nix-darwin/issues/3498)) ([f6e8289](https://github.com/jpe-nix/nix-darwin/commit/f6e82892298c5d44ccd0b114cd85dbe3e0ed8383))
+
+
+### Bug Fixes
+
+* **cribl:** fetch the v0.1.5 codex pack asset with its own hash ([#3500](https://github.com/jpe-nix/nix-darwin/issues/3500)) ([826212d](https://github.com/jpe-nix/nix-darwin/commit/826212dd4ebfd98700dc8f02975ce88afadb388b))
+
 ## [4.48.2](https://github.com/jpe-nix/nix-darwin/compare/v4.48.1...v4.48.2) (2026-12-07)
 
 
