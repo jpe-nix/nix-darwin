@@ -66,6 +66,12 @@ in
   power.restartAfterPowerFailure = lib.mkIf hostConfig.isServer (lib.mkDefault true);
 
   programs = {
+    claude-code.managedSettings = {
+      enabledPlugins = {
+        "jpe-ai-delegation@jacobpevans-cc-plugins" = true;
+      };
+    };
+
     # Login-time resume of an armed Claude Code mission after a reboot.
     claude-continuity = {
       enable = true;
