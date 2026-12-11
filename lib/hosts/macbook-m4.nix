@@ -14,6 +14,8 @@
   primary = true;
 
   # Host-specific models excluded from the shared class role map.
+  # stream-1-mini: no client on this host calls it, and serving it takes about
+  # 1 GB of GPU memory from the residents that are called.
   roleMapExcludedModels = [ "stream-1-mini" ];
 
   # Serving width per role-map resident on this host. Qwen4 oQ6e-mtp decodes
@@ -40,7 +42,8 @@
     bufferCacheLimitGb = 8;
 
     # MLX treats this as a cache-reclaim threshold, so it never refuses
-    # a request.
+    # a request. Only the mlx-lm server applies it and bufferCacheLimitGb;
+    # oMLX servers are bounded by their own memory guard instead.
     memoryHardLimitGb = 12;
 
     # proxy.concurrencyLimit is deliberately NOT set here. nix-ai's module

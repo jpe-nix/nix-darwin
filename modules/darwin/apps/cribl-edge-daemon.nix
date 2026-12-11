@@ -67,6 +67,10 @@
     ];
     RunAtLoad = true;
     KeepAlive = true;
+    # launchd sends SIGTERM to stop the daemon, waits ExitTimeOut seconds, then
+    # sends SIGKILL. Cribl Edge completes its own shutdown in about 3 seconds, so
+    # 10 lets it exit cleanly and caps how long a stop, restart or shutdown
+    # waits on it.
     ExitTimeOut = 10;
     ThrottleInterval = 10;
     UserName = cfg.serviceUser;
