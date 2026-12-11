@@ -121,10 +121,11 @@ in
       #   maxLocalLlmGb 64 GiB  ->  wiredLimitMb 65536 MiB (64 * 1024)
       #                         ->  osReserveGb 64 GiB unwired desktop headroom
       # L1 wired ceiling is exact: 65536 * 1024^2 = 64 GiB (68.72 GB decimal).
-      # Memory safety is now layered in absolute bytes, furthest-from-OS first:
+      # Memory safety is layered in absolute bytes, furthest-from-OS first:
       # per-model serving budget < L2 in-process cap (programs.mlx.memoryHardLimitGb,
-      # 15 GiB per worker, see lib/hosts/macbook-m4.nix) < L1 wired ceiling < RAM,
-      # with the 64 GiB reserve keeping WindowServer + desktop out of swap.
+      # 12 GiB per mlx-lm worker, see lib/hosts/macbook-m4.nix; an oMLX server uses
+      # its own memory guard) < L1 wired ceiling < RAM,
+      # with the 64 GiB reserve left unwired for WindowServer and the desktop.
       # Interactive box, LLM-first.
       # https://docs.jacobpevans.com/d/hosts/ai/apple-silicon-memory-model/
       maxLocalLlmGb = 64;
