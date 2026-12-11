@@ -41,9 +41,11 @@
     # Metal guardrail; this limits reclaimable framework buffers below it.
     bufferCacheLimitGb = 8;
 
-    # MLX treats this as a cache-reclaim threshold, so it never refuses
-    # a request. Only the mlx-lm server applies it and bufferCacheLimitGb;
-    # oMLX servers are bounded by their own memory guard instead.
+    # MLX uses this as a guideline during graph evaluation, not a per-request
+    # admission limit: an allocation over it fails only when RAM and swap are
+    # both exhausted. Only the mlx-lm server applies memoryHardLimitGb and
+    # bufferCacheLimitGb; oMLX servers are bounded by their own memory guard
+    # instead.
     memoryHardLimitGb = 12;
 
     # proxy.concurrencyLimit is deliberately NOT set here. nix-ai's module
