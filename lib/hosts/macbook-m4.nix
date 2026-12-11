@@ -42,8 +42,8 @@
     bufferCacheLimitGb = 8;
 
     # MLX uses this as a guideline during graph evaluation, not a per-request
-    # admission limit: an allocation over it fails only when RAM and swap are
-    # both exhausted. Only the mlx-lm server applies memoryHardLimitGb and
+    # admission limit: an allocation over it fails if no RAM remains (including
+    # swap when available). Only the mlx-lm server applies memoryHardLimitGb and
     # bufferCacheLimitGb; oMLX servers are bounded by their own memory guard
     # instead.
     memoryHardLimitGb = 12;
