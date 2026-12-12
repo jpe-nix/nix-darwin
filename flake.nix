@@ -100,7 +100,7 @@
     };
 
     nix-openwhispr = {
-      url = "github:dryvist/nix-openwhispr?ref=v1";
+      url = "github:jpe-nix/nix-openwhispr?ref=v1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
