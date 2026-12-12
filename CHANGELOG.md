@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.3](https://github.com/jpe-nix/nix-darwin/compare/v4.50.2...v4.50.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** hold Determinate Nix at 3.24.5 so the Nix store cache restores ([#3516](https://github.com/jpe-nix/nix-darwin/issues/3516)) ([aa97f7c](https://github.com/jpe-nix/nix-darwin/commit/aa97f7c80a8962ffc34ae490d0151faa99e7baea))
+
 ## [4.50.2](https://github.com/jpe-nix/nix-darwin/compare/v4.50.1...v4.50.2) (2026-12-12)
 
 
