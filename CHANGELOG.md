@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.1](https://github.com/jpe-nix/nix-darwin/compare/v4.50.0...v4.50.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **tunables:** bound Time Machine calls during activation ([#3508](https://github.com/jpe-nix/nix-darwin/issues/3508)) ([2020b6c](https://github.com/jpe-nix/nix-darwin/commit/2020b6c7a985b6c203b30545832ba6b4d58f5dab))
+
 ## [4.50.0](https://github.com/jpe-nix/nix-darwin/compare/v4.49.0...v4.50.0) (2026-12-12)
 
 

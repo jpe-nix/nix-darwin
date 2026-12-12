@@ -109,11 +109,43 @@ fi
 # "The -v option is the only supported way to exclude or unexclude a
 # volume" — the non -v form fails with EINVAL there. Detect a mount point by
 # comparing the device id of the path to its parent directory's.
+# A wedged Time Machine daemon makes tmutil hang forever, so every call is
+# bounded: it is killed after TM_TIMEOUT seconds and the remaining excludes are
+# skipped, leaving activation to finish with a warning.
+TM_TIMEOUT=20
+tm_bounded() {
+  local output pid elapsed=0 status
+  output=$(/usr/bin/mktemp) || return 1
+  "$@" </dev/null >"$output" 2>&1 &
+  pid=$!
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ "$elapsed" -ge "$TM_TIMEOUT" ]; then
+      kill -9 "$pid" 2>/dev/null || true
+      disown "$pid" 2>/dev/null || true
+      /bin/rm -f "$output"
+      return 124
+    fi
+    /bin/sleep 1
+    elapsed=$((elapsed + 1))
+  done
+  status=0
+  wait "$pid" || status=$?
+  /bin/cat "$output"
+  /bin/rm -f "$output"
+  return "$status"
+}
+
 if [ -n "${TM_EXCLUDES:-}" ]; then
   IFS=':' read -ra _excludes <<<"${TM_EXCLUDES}"
   for _path in "${_excludes[@]}"; do
     if [ -e "${_path}" ]; then
-      if /usr/bin/tmutil isexcluded "${_path}" 2>/dev/null | /usr/bin/grep -q '^\[Excluded\]'; then
+      _tm_status=0
+      _tm_out=$(tm_bounded /usr/bin/tmutil isexcluded "${_path}") || _tm_status=$?
+      if [ "$_tm_status" -eq 124 ]; then
+        warn "tmutil isexcluded ${_path} timed out after ${TM_TIMEOUT}s; skipping remaining Time Machine excludes"
+        break
+      fi
+      if [ "$_tm_status" -eq 0 ] && printf '%s\n' "$_tm_out" | /usr/bin/grep -q '^\[Excluded\]'; then
         log "tmutil exclude ${_path} already excluded; skipping"
         continue
       fi
@@ -123,8 +155,13 @@ if [ -n "${TM_EXCLUDES:-}" ]; then
         _tm_args=("-v")
         _tm_suffix=" (volume)"
       fi
-      if /usr/bin/tmutil addexclusion "${_tm_args[@]}" "${_path}" >/dev/null 2>&1; then
+      _tm_status=0
+      tm_bounded /usr/bin/tmutil addexclusion "${_tm_args[@]}" "${_path}" >/dev/null || _tm_status=$?
+      if [ "$_tm_status" -eq 0 ]; then
         log "tmutil exclude ${_path}${_tm_suffix}"
+      elif [ "$_tm_status" -eq 124 ]; then
+        warn "tmutil addexclusion ${_tm_args[*]} ${_path} timed out after ${TM_TIMEOUT}s; skipping remaining Time Machine excludes"
+        break
       else
         warn "tmutil addexclusion ${_tm_args[*]} ${_path} failed"
       fi
