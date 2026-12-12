@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.0](https://github.com/jpe-nix/nix-darwin/compare/v4.49.0...v4.50.0) (2026-12-12)
+
+
+### Features
+
+* **macbook-m4:** serve four concurrent requests on the Qwen4 35B resident ([#3505](https://github.com/jpe-nix/nix-darwin/issues/3505)) ([65cd3a0](https://github.com/jpe-nix/nix-darwin/commit/65cd3a07bef73d630cf673c90c3ae40e9d0d72dc))
+
 ## [4.49.0](https://github.com/jpe-nix/nix-darwin/compare/v4.48.2...v4.49.0) (2026-12-09)
 
 

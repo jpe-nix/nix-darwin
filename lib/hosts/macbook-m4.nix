@@ -14,14 +14,18 @@
   primary = true;
 
   # Host-specific models excluded from the shared class role map.
+  # stream-1-mini: no client on this host calls it, and serving it takes about
+  # 1 GB of GPU memory from the residents that are called.
   roleMapExcludedModels = [ "stream-1-mini" ];
 
-  # Serving width per role-map resident on this host. Qwen4 oQ6e-mtp decodes
-  # two requests at a time; Gemma 4 12B, the speech-to-text and the
-  # text-to-speech residents decode four. nix-ai derives each worker's decode
-  # flags, LiteLLM admission and request timeouts from these numbers.
+  # Serving width per role-map resident on this host: every resident decodes
+  # four requests at a time. nix-ai derives each worker's decode flags, LiteLLM
+  # admission and request timeouts from these numbers. Qwen4 35B's KV cache is
+  # small (oMLX estimates 1.42 MB per 64-token block, about 0.3 GB for a
+  # 14,500-token prompt); two concurrent prompts of that size raised GPU memory
+  # allocation by 3.2 GB, so four fit under its memory guard and the wired cap.
   modelConcurrency = {
-    qwen4-35b-a3b-mlx = 2;
+    qwen4-35b-a3b-mlx = 4;
     gemma-4-12b = 4;
     qwen3-asr-1-7b = 4;
     ming-3-0-tts = 4;
@@ -39,8 +43,11 @@
     # Metal guardrail; this limits reclaimable framework buffers below it.
     bufferCacheLimitGb = 8;
 
-    # MLX treats this as a cache-reclaim threshold, so it never refuses
-    # a request.
+    # MLX uses this as a guideline during graph evaluation, not a per-request
+    # admission limit: an allocation over it fails if no RAM remains (including
+    # swap when available). Only the mlx-lm server applies memoryHardLimitGb and
+    # bufferCacheLimitGb; oMLX servers are bounded by their own memory guard
+    # instead.
     memoryHardLimitGb = 12;
 
     # proxy.concurrencyLimit is deliberately NOT set here. nix-ai's module
