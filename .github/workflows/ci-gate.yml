@@ -46,9 +46,8 @@ jobs:
   # ==========================================================================
   gate:
     needs: [changes, nix-build, claude-settings, llm-concurrency-parity]
-    # Skipped jobs are fine; a failed or cancelled job leaves
-    # `gate / Merge Gate` unreported, which blocks the merge.
-    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    # Always runs so a failed or cancelled job fails `gate / Merge Gate` instead of skipping it.
+    if: ${{ !cancelled() }}
     permissions:
       contents: read
       pull-requests: read
@@ -95,6 +94,8 @@ jobs:
           # (e.g. homelab.allowRules), so settings validation must run on a
           # deps-only lock bump too — otherwise a stale pin ships unchecked.
           - 'flake.lock'
+      caller_jobs: ${{ toJSON(needs) }}
+      caller_allowed_skips: nix-build,claude-settings,llm-concurrency-parity
 
   # ==========================================================================
   # REPO-LOCAL CHECKS (reusable workflows the shared gate cannot host)
