@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.2](https://github.com/jpe-nix/nix-darwin/compare/v4.50.1...v4.50.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** run the merge gate on every result ([#3513](https://github.com/jpe-nix/nix-darwin/issues/3513)) ([347dec7](https://github.com/jpe-nix/nix-darwin/commit/347dec75cb4f024f47a88ee216a177358052b2b9))
+
 ## [4.50.1](https://github.com/jpe-nix/nix-darwin/compare/v4.50.0...v4.50.1) (2026-12-12)
 
 
