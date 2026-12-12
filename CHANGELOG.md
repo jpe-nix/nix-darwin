@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.4](https://github.com/jpe-nix/nix-darwin/compare/v4.50.3...v4.50.4) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** drop the Determinate Nix pin comment; the shared Renovate preset carries the hold ([#3520](https://github.com/jpe-nix/nix-darwin/issues/3520)) ([c3f4339](https://github.com/jpe-nix/nix-darwin/commit/c3f43394d113099d18dc435d614855a918472307))
+
 ## [4.50.3](https://github.com/jpe-nix/nix-darwin/compare/v4.50.2...v4.50.3) (2026-12-12)
 
 

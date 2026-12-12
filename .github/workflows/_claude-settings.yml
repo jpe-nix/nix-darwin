@@ -26,7 +26,6 @@ jobs:
 
       # Performance: Install Nix with built-in caching
       - name: Install Nix
-        # Held at 3.24.5: cache-nix-action cannot merge a 3.25.0 store database (nix-community/cache-nix-action#372).
         uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
 
       # Keep this validator's bounded cache separate from other Nix workflows.
