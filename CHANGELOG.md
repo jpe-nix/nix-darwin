@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.5](https://github.com/jpe-nix/nix-darwin/compare/v4.50.4...v4.50.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* **comin:** set the nix-darwin system profile before activation ([#3525](https://github.com/jpe-nix/nix-darwin/issues/3525)) ([edfa4ed](https://github.com/jpe-nix/nix-darwin/commit/edfa4ed75fd82f7d141e30580a4d61414cb9a87d))
+
 ## [4.50.4](https://github.com/jpe-nix/nix-darwin/compare/v4.50.3...v4.50.4) (2026-12-12)
 
 
