@@ -324,6 +324,27 @@
             # GitOps daemon; private host config supplies the deployment remote.
             comin.darwinModules.comin
 
+            (
+              {
+                config,
+                lib,
+                pkgs,
+                ...
+              }:
+              {
+                config = lib.mkIf config.services.cominGitOps.enable {
+                  # Sets /nix/var/nix/profiles/system before activation so the activate-system daemon re-applies the deployed /etc (https://github.com/nlewo/comin/pull/232).
+                  services.comin.package =
+                    comin.packages.${pkgs.stdenv.hostPlatform.system}.comin.overrideAttrs
+                      (old: {
+                        patches = (old.patches or [ ]) ++ [
+                          ./patches/comin-darwin-system-profile.patch
+                        ];
+                      });
+                };
+              }
+            )
+
             # Python package overlay from nix-home (replaces local overlays/python-packages.nix)
             { nixpkgs.overlays = [ nix-home.overlays.default ]; }
 
