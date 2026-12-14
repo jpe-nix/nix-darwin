@@ -19,7 +19,7 @@ let
   homeDir = "/Users/${username}";
 
   # GitHub identity values shared by Git and the nix-ai agent profile.
-  githubHandle = "JacobPEvans-OG";
+  githubHandle = "JacobPEvans-OG"; # GitHub login; git name, noreply email and nix-ai handle derive from it
   githubId = "20714140";
 
   # Public DNS apex every homelab FQDN lives under. Defined ONCE — all other
