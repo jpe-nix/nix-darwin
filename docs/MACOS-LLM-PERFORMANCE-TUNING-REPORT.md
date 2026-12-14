@@ -53,7 +53,7 @@ policy.
 Run this once on the host after merging:
 
 ```bash
-ssh jevans-ms 'sudo darwin-rebuild switch --flake github:dryvist/nix-darwin#jevans-ms --refresh --no-write-lock-file --print-build-logs'
+ssh <host> 'sudo darwin-rebuild switch --flake github:jpe-nix/nix-darwin#<host> --refresh --no-write-lock-file --print-build-logs'
 ```
 
 ## Rationale
@@ -71,4 +71,4 @@ ssh jevans-ms 'sudo darwin-rebuild switch --flake github:dryvist/nix-darwin#jeva
 [pr-1537]: https://github.com/jpe-nix/nix-darwin/pull/1537
 [pr-1539]: https://github.com/jpe-nix/nix-darwin/pull/1539
 [pr-1545]: https://github.com/jpe-nix/nix-darwin/pull/1545
-[pr-1127]: https://github.com/dryvist/nix-ai/pull/1127
+[pr-1127]: https://github.com/jpe-nix/nix-ai/pull/1127
