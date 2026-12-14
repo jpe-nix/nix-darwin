@@ -18,6 +18,9 @@ let
   # is not available
   homeDir = "/Users/${username}";
 
+  # Canonical root for every local Git checkout and agent workspace.
+  gitRoot = "/Volumes/git";
+
   # GitHub identity values shared by Git and the nix-ai agent profile.
   githubHandle = "JacobPEvans-OG"; # GitHub login; git name, noreply email and nix-ai handle derive from it
   githubId = "20714140";
@@ -41,7 +44,7 @@ let
 in
 {
   # Public DNS apex (see let-binding above). Compose FQDNs from this.
-  inherit baseDomain;
+  inherit baseDomain gitRoot;
 
   # Internal-services zone (see let-binding above). Compose internal FQDNs
   # from this rather than re-spelling the zone at each use site.
@@ -176,7 +179,7 @@ in
   extraTrustedPaths = [ "~/.claude/skills/retrospecting/reports/" ];
 
   # Workspace roots whose CLAUDE.md external imports are auto-approved.
-  trustedProjectDirs = [ "~/git/public/" ];
+  trustedProjectDirs = [ "${gitRoot}/" ];
 
   # ==========================================================================
   # Personal Knowledge Base & Notes Configuration

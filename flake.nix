@@ -299,7 +299,11 @@
             # flake's locked nixpkgs instead of the global registry's channel.
             {
               determinateNix.registry.nixpkgs.flake = nixpkgs;
-              environment.variables.NIX_PATH = "nixpkgs=${nixpkgs}";
+              environment.variables = {
+                NIX_PATH = "nixpkgs=${nixpkgs}";
+                GIT_HOME = userConfig.gitRoot;
+                GIT_HOME_PUBLIC = userConfig.gitRoot;
+              };
             }
 
             # Legacy SOPS bridge while remaining consumers move to OpenBao.
