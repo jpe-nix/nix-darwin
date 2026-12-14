@@ -100,7 +100,7 @@
     };
 
     nix-openwhispr = {
-      url = "github:dryvist/nix-openwhispr?ref=v1";
+      url = "github:jpe-nix/nix-openwhispr?ref=v1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
@@ -299,7 +299,11 @@
             # flake's locked nixpkgs instead of the global registry's channel.
             {
               determinateNix.registry.nixpkgs.flake = nixpkgs;
-              environment.variables.NIX_PATH = "nixpkgs=${nixpkgs}";
+              environment.variables = {
+                NIX_PATH = "nixpkgs=${nixpkgs}";
+                GIT_HOME = userConfig.gitRoot;
+                GIT_HOME_PUBLIC = userConfig.gitRoot;
+              };
             }
 
             # Legacy SOPS bridge while remaining consumers move to OpenBao.
