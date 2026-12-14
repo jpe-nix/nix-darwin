@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.50.6](https://github.com/jpe-nix/nix-darwin/compare/v4.50.5...v4.50.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **identity:** derive git identity from one handle, now JacobPEvans-OG ([#3529](https://github.com/jpe-nix/nix-darwin/issues/3529)) ([71123f3](https://github.com/jpe-nix/nix-darwin/commit/71123f375a396553be8309523f13f3719c2464c2))
+
 ## [4.50.5](https://github.com/jpe-nix/nix-darwin/compare/v4.50.4...v4.50.5) (2026-12-13)
 
 

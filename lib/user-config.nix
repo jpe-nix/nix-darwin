@@ -18,8 +18,9 @@ let
   # is not available
   homeDir = "/Users/${username}";
 
-  # GitHub handle, reused by the nix-ai agent profile below.
-  fullName = "JacobPEvans";
+  # GitHub identity values shared by Git and the nix-ai agent profile.
+  githubHandle = "JacobPEvans-OG"; # GitHub login; git name, noreply email and nix-ai handle derive from it
+  githubId = "20714140";
 
   # Public DNS apex every homelab FQDN lives under. Defined ONCE — all other
   # names compose from it (docs host, syslog/LB target, per-host serving
@@ -56,16 +57,13 @@ in
     # Expose homeDir for modules that need it
     inherit homeDir;
 
-    # Full name for git commits and other identity purposes
-    inherit fullName;
+    # Git commit name and GitHub handle consumed by nix-home and nix-ai.
+    fullName = githubHandle;
 
-    # Primary email (GitHub noreply for privacy)
-    # Account renamed JacobPEvans -> JacobPEvans-personal; the noreply email and
-    # signing key below must match the renamed account or commits fail signature
-    # verification (bad_email). fullName is display-only and does not affect it.
-    email = "20714140+JacobPEvans-personal@users.noreply.github.com";
+    # GitHub noreply address, derived from githubId and githubHandle.
+    email = "${githubId}+${githubHandle}@users.noreply.github.com";
 
-    # Additional GitHub org (besides fullName) trusted in Claude auto-mode.
+    # Additional GitHub org (besides githubHandle) trusted in Claude auto-mode.
     # Consumed by nix-ai's userConfig.user.trustedOrgs.
     trustedOrgs = [ "dryvist" ];
   };
@@ -76,7 +74,7 @@ in
   # NOTE: These are PUBLIC key identifiers, NOT private keys.
   # Safe to commit - GitHub displays these on every signed commit.
   gpg = {
-    # Primary signing key ID (public identifier) for the JacobPEvans-personal account
+    # Primary signing key ID (public identifier) for this Git identity.
     signingKey = "1335F5D082489BBA";
   };
 
@@ -136,7 +134,10 @@ in
   # this machine's homelab context. Consumed by nix-ai's userConfig surface
   # (modules/maintainer-profile.nix) via extraSpecialArgs in flake.nix. The
   # prose lives in its own file to keep this one under the file-size gate.
-  homelab = import ./homelab-profile.nix { inherit fullName docsHost; };
+  homelab = import ./homelab-profile.nix {
+    fullName = githubHandle;
+    inherit docsHost;
+  };
 
   # Claude Code OpenTelemetry. Endpoints compose from internalDomain, never
   # re-spelled — see the let-binding above.
