@@ -19,12 +19,20 @@ let
   userConfig = import ../../lib/user-config.nix;
 in
 {
-  home-manager.users.${userConfig.user.name}.userConfig = {
-    paths = {
-      git = userConfig.gitRoot;
-      public = userConfig.gitRoot;
+  home-manager.users.${userConfig.user.name} = {
+    userConfig = {
+      paths = {
+        git = userConfig.gitRoot;
+        public = userConfig.gitRoot;
+      };
+      inherit (userConfig) trustedProjectDirs;
     };
-    inherit (userConfig) trustedProjectDirs;
+
+    # nix-home derives GIT_HOME and GIT_HOME_PRIVATE from workspace.gitHome; its
+    # public path is read-only and nested under it, so the flat layout overrides
+    # the exported variable directly.
+    workspace.gitHome = userConfig.gitRoot;
+    home.sessionVariables.GIT_HOME_PUBLIC = lib.mkForce userConfig.gitRoot;
   };
 
   imports = [
