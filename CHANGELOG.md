@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.51.0](https://github.com/jpe-nix/nix-darwin/compare/v4.50.6...v4.51.0) (2026-12-14)
+
+
+### Features
+
+* **workspace:** make /Volumes/git the shared agent workspace root ([#3531](https://github.com/jpe-nix/nix-darwin/issues/3531)) ([6c97f65](https://github.com/jpe-nix/nix-darwin/commit/6c97f65efc83ade100fba5c7565e506846d66d88))
+
 ## [4.50.6](https://github.com/jpe-nix/nix-darwin/compare/v4.50.5...v4.50.6) (2026-12-14)
 
 
