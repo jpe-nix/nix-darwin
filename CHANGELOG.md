@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.51.2](https://github.com/jpe-nix/nix-darwin/compare/v4.51.1...v4.51.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** point nix-openwhispr at jpe-nix and relock the NousResearch agent input to its declared ref ([#3523](https://github.com/jpe-nix/nix-darwin/issues/3523)) ([6c2d518](https://github.com/jpe-nix/nix-darwin/commit/6c2d518853c59e364e0fa84d179b85fe9a15aa78))
+
 ## [4.51.1](https://github.com/jpe-nix/nix-darwin/compare/v4.51.0...v4.51.1) (2026-12-14)
 
 
