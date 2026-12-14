@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.51.1](https://github.com/jpe-nix/nix-darwin/compare/v4.51.0...v4.51.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **workspace:** point the exported git variables at the git root ([#3535](https://github.com/jpe-nix/nix-darwin/issues/3535)) ([810b0b1](https://github.com/jpe-nix/nix-darwin/commit/810b0b1614d1c23a1f5ab4c7940aa3f8359d3511))
+
+## [4.51.0](https://github.com/jpe-nix/nix-darwin/compare/v4.50.6...v4.51.0) (2026-12-14)
+
+
+### Features
+
+* **workspace:** make /Volumes/git the shared agent workspace root ([#3531](https://github.com/jpe-nix/nix-darwin/issues/3531)) ([6c97f65](https://github.com/jpe-nix/nix-darwin/commit/6c97f65efc83ade100fba5c7565e506846d66d88))
+
+## [4.50.6](https://github.com/jpe-nix/nix-darwin/compare/v4.50.5...v4.50.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* **identity:** derive git identity from one handle, now JacobPEvans-OG ([#3529](https://github.com/jpe-nix/nix-darwin/issues/3529)) ([71123f3](https://github.com/jpe-nix/nix-darwin/commit/71123f375a396553be8309523f13f3719c2464c2))
+
+## [4.50.5](https://github.com/jpe-nix/nix-darwin/compare/v4.50.4...v4.50.5) (2026-12-13)
+
+
+### Bug Fixes
+
+* **comin:** set the nix-darwin system profile before activation ([#3525](https://github.com/jpe-nix/nix-darwin/issues/3525)) ([edfa4ed](https://github.com/jpe-nix/nix-darwin/commit/edfa4ed75fd82f7d141e30580a4d61414cb9a87d))
+
 ## [4.50.4](https://github.com/jpe-nix/nix-darwin/compare/v4.50.3...v4.50.4) (2026-12-12)
 
 
