@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.51.1](https://github.com/jpe-nix/nix-darwin/compare/v4.51.0...v4.51.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* **workspace:** point the exported git variables at the git root ([#3535](https://github.com/jpe-nix/nix-darwin/issues/3535)) ([810b0b1](https://github.com/jpe-nix/nix-darwin/commit/810b0b1614d1c23a1f5ab4c7940aa3f8359d3511))
+
 ## [4.51.0](https://github.com/jpe-nix/nix-darwin/compare/v4.50.6...v4.51.0) (2026-12-14)
 
 
