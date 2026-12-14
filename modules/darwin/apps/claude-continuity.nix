@@ -28,6 +28,7 @@
 }:
 
 let
+  userConfig = import ../../../lib/user-config.nix;
   cfg = config.programs.claude-continuity;
   homeDir = "/Users/${cfg.user}";
   logDir = "${homeDir}/Library/Logs/claude-continuity";
@@ -73,6 +74,7 @@ in
         HOME = homeDir;
         PATH = agentPath;
         CLAUDE_BIN = config.home-manager.users.${cfg.user}.programs.claude.binaryPath;
+        GIT_HOME = userConfig.gitRoot;
       };
     };
 

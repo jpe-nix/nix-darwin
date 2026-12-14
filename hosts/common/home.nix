@@ -16,6 +16,8 @@
   ...
 }:
 let
+  inherit (userConfig) gitRoot;
+
   # See the script's own header for why this is an activation step and not a
   # home.file entry. Short version: home.file re-links every generation, and a
   # write into ~/Library/Group Containers hangs rather than fails, which wedged
@@ -36,6 +38,72 @@ let
   # that to uv, and uv — not nix — resolves and owns the installed patch
   # (3.14.6 today), so the glob still wildcards the patch component.
   mlxRankPythonVersion = (import "${nix-ai}/lib/python.nix" { inherit pkgs; }).pythonVersion;
+
+  gitRootAgentsPointer = pkgs.writeText "git-root-AGENTS.md" ''
+    # Agent instructions for ${gitRoot}
+
+    Every repository below this directory follows the operator's shared instructions.
+
+    - Read first: .agents/AGENTS.md. Rules: .agents/agentsmd/rules/. Skills: .agents/skills/.
+    - Secrets: read .agents/skills/secrets/SKILL.md and .agents/skills/openbao-secrets/SKILL.md before fetching any credential. Never print secret values.
+    - Git: branch, worktree and commit rules are in .agents/agentsmd/rules/on-demand/git-flow.md.
+  '';
+  gitRootClaudePointer = pkgs.writeText "git-root-CLAUDE.md" "@AGENTS.md\n";
+  gitRootGeminiPointer = pkgs.writeText "git-root-GEMINI.md" "@AGENTS.md\n";
+  gitRootAgentActivation =
+    lib.hm.dag.entryAfter
+      [
+        "linkGeneration"
+        "agentSkillStableLinks"
+      ]
+      ''
+        git_root="${gitRoot}"
+        source="${config.home.homeDirectory}/.agents"
+        destination="$git_root/.agents"
+
+        if [ -d "$git_root" ] && /sbin/mount | /usr/bin/grep -Fq " on $git_root "; then
+          copy_allowed=1
+
+          if [ -L "$destination" ] || { [ -e "$destination" ] && [ ! -d "$destination" ]; }; then
+            echo "agent instructions: skipping copy; unsafe destination $destination" >&2
+            copy_allowed=0
+          fi
+
+          for target in "$git_root/AGENTS.md" "$git_root/CLAUDE.md" "$git_root/GEMINI.md"; do
+            if [ -L "$target" ] || [ -d "$target" ]; then
+              echo "agent instructions: skipping copy; unsafe pointer target $target" >&2
+              copy_allowed=0
+            fi
+          done
+
+          if [ ! -d "$source" ]; then
+            echo "agent instructions: skipping copy; source directory is missing: $source" >&2
+            copy_allowed=0
+          fi
+
+          if [ "$copy_allowed" -eq 1 ]; then
+            ${pkgs.coreutils}/bin/mkdir -p "$destination"
+            ${pkgs.rsync}/bin/rsync \
+              --archive \
+              --copy-links \
+              --delete \
+              --delete-excluded \
+              --chmod=u+rwX \
+              --include='/AGENTS.md' \
+              --include='/voice.md' \
+              --include='/agentsmd/***' \
+              --include='/skills/***' \
+              --exclude='*' \
+              -- \
+              "$source/" \
+              "$destination/"
+
+            ${pkgs.coreutils}/bin/install -m 0644 -- "${gitRootAgentsPointer}" "$git_root/AGENTS.md"
+            ${pkgs.coreutils}/bin/install -m 0644 -- "${gitRootClaudePointer}" "$git_root/CLAUDE.md"
+            ${pkgs.coreutils}/bin/install -m 0644 -- "${gitRootGeminiPointer}" "$git_root/GEMINI.md"
+          fi
+        fi
+      '';
 in
 {
   imports = [
@@ -278,7 +346,10 @@ in
       CONTAINER_DATA = "/Volumes/${hostConfig.orbstack.containerVolume}";
     };
 
-    activation = lib.mkIf (hostConfig.orbstack.enable or false) {
+    activation = {
+      materializeGitRootAgentInstructions = gitRootAgentActivation;
+    }
+    // lib.optionalAttrs (hostConfig.orbstack.enable or false) {
       linkOrbstackContainer = lib.hm.dag.entryAfter [
         "writeBoundary"
       ] "${orbstackLinkPkg}/bin/link-orbstack-container";

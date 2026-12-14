@@ -59,7 +59,7 @@ if [ -z "$session_id" ]; then
 fi
 
 work_dir=$(sed -n '2p' "$ARMED")
-work_dir="${work_dir:-$HOME/git}"
+work_dir="${work_dir:-$GIT_HOME}"
 
 host=$(/bin/hostname -s)
 attach_hint="ssh $host then: tmux attach -t $TMUX_SESSION"

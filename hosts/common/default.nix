@@ -19,9 +19,13 @@ let
   userConfig = import ../../lib/user-config.nix;
 in
 {
-  home-manager.users.${userConfig.user.name}.userConfig.paths.git = lib.mkIf (
-    hostConfig ? gitVolume
-  ) "${hostConfig.gitVolume}/${userConfig.user.name}";
+  home-manager.users.${userConfig.user.name}.userConfig = {
+    paths = {
+      git = userConfig.gitRoot;
+      public = userConfig.gitRoot;
+    };
+    inherit (userConfig) trustedProjectDirs;
+  };
 
   imports = [
     # Darwin system modules
