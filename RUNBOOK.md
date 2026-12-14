@@ -812,8 +812,8 @@ Workflow files:
 Look for the "Cache Nix Store" step in any CI run. It reports cache hit/miss and key:
 
 ```bash
-gh run list --repo dryvist/nix-darwin --limit 5
-gh run view <run-id> --log --repo dryvist/nix-darwin | grep -A5 "Cache Nix Store"
+gh run list --repo jpe-nix/nix-darwin --limit 5
+gh run view <run-id> --log --repo jpe-nix/nix-darwin | grep -A5 "Cache Nix Store"
 ```
 
 ### When CI Is Slow

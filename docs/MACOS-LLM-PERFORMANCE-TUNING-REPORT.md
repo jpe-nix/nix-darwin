@@ -68,7 +68,7 @@ ssh jevans-ms 'sudo darwin-rebuild switch --flake github:dryvist/nix-darwin#jeva
 - The fixed 5-prompt eval per model showed no regression, so the tuning is
   throughput-positive without a quality penalty.
 
-[pr-1537]: https://github.com/dryvist/nix-darwin/pull/1537
-[pr-1539]: https://github.com/dryvist/nix-darwin/pull/1539
-[pr-1545]: https://github.com/dryvist/nix-darwin/pull/1545
+[pr-1537]: https://github.com/jpe-nix/nix-darwin/pull/1537
+[pr-1539]: https://github.com/jpe-nix/nix-darwin/pull/1539
+[pr-1545]: https://github.com/jpe-nix/nix-darwin/pull/1545
 [pr-1127]: https://github.com/dryvist/nix-ai/pull/1127
