@@ -16,7 +16,7 @@ if [ -z "$JQ" ]; then
   exit 1
 fi
 
-policy=$(nix eval --json --file lib/homebrew-policy.nix) || {
+policy=$(nix eval --no-write-lock-file --json --file lib/homebrew-policy.nix) || {
   echo "ERROR: could not evaluate Homebrew channel policy" >&2
   exit 1
 }
@@ -37,7 +37,7 @@ policy=$(nix eval --json --file lib/homebrew-policy.nix) || {
 # and values merged from several modules all resolve before we see them.
 host="${DARWIN_HOST:-}"
 if [ -z "$host" ]; then
-  host=$(nix eval --json '.#darwinConfigurations' --apply 'builtins.attrNames' |
+  host=$(nix eval --no-write-lock-file --json '.#darwinConfigurations' --apply 'builtins.attrNames' |
     "$JQ" -r '.[0] // empty')
 fi
 if [ -z "$host" ]; then
@@ -56,7 +56,7 @@ fi
 # empty-but-successful list is still a legitimate no-op and still exits 0.
 eval_names() {
   local out
-  if ! out=$(nix eval --json ".#darwinConfigurations.${host}.config.homebrew.$1"); then
+  if ! out=$(nix eval --no-write-lock-file --json ".#darwinConfigurations.${host}.config.homebrew.$1"); then
     echo "ERROR: could not evaluate homebrew.$1 for '${host}' — refusing to report a clean run" >&2
     return 1
   fi
@@ -76,7 +76,7 @@ search_nixpkgs_batch() {
   local names="$1" pattern
   [ -z "$names" ] && return 0
   pattern=$(printf '%s' "$names" | sed 's/\./\\./g' | tr '\n' '|' | sed 's/|$//')
-  nix search --json --inputs-from . --system aarch64-darwin nixpkgs "(^|\\.)(${pattern})\$"
+  nix search --no-write-lock-file --json --inputs-from . --system aarch64-darwin nixpkgs "(^|\\.)(${pattern})\$"
 }
 
 if [[ -z "$brews" ]] && [[ -z "$casks" ]]; then
@@ -115,7 +115,7 @@ is_available() {
   while IFS= read -r attr; do
     [[ -z "$attr" ]] && continue
     apply=$("$JQ" -nr --arg attr "$attr" "\"f: f \" + ((\$attr | split(\".\") | .[2:]) | tojson)") || return 2
-    metadata=$(nix eval --json .#lib.homebrewPackageAvailability --apply "$apply") || {
+    metadata=$(nix eval --no-write-lock-file --json .#lib.homebrewPackageAvailability --apply "$apply") || {
       echo "ERROR: could not evaluate metadata for $attr" >&2
       return 2
     }
