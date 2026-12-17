@@ -111,7 +111,7 @@
     };
 
     # Official Determinate Nix module; automated updates are tracked by Renovate.
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
 
     # Legacy bridge while remaining consumers move to OpenBao.
     sops-nix = {
