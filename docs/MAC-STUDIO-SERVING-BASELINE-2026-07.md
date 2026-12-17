@@ -2,8 +2,8 @@
 
 Baseline + tuning-pass findings for the always-on local inference server
 (`hosts/mac-studio/`), captured before/around landing
-[#1537](https://github.com/dryvist/nix-darwin/pull/1537) and
-[#1539](https://github.com/dryvist/nix-darwin/pull/1539). This is a snapshot,
+[#1537](https://github.com/jpe-nix/nix-darwin/pull/1537) and
+[#1539](https://github.com/jpe-nix/nix-darwin/pull/1539). This is a snapshot,
 not a living doc — treat numbers as one measurement, not a guarantee.
 
 ## Config as committed vs. as deployed
@@ -14,8 +14,8 @@ sudo password — this document does not attempt it; see "Parked steps" below):
 
 | PR | What it does | Committed | Live on host (verified via `ps` over SSH) |
 | --- | --- | --- | --- |
-| [#1537](https://github.com/dryvist/nix-darwin/pull/1537) | `--reasoning-parser gpt_oss` on gpt-oss-120b | Yes | **No** — flag absent |
-| [#1539](https://github.com/dryvist/nix-darwin/pull/1539) | `maxRequestTokens` 32768 for Qwen3-Coder only | Yes | **No** — still 8192 |
+| [#1537](https://github.com/jpe-nix/nix-darwin/pull/1537) | `--reasoning-parser gpt_oss` on gpt-oss-120b | Yes | **No** — flag absent |
+| [#1539](https://github.com/jpe-nix/nix-darwin/pull/1539) | `maxRequestTokens` 32768 for Qwen3-Coder only | Yes | **No** — still 8192 |
 
 Companion PR [`ansible-proxmox-apps#658`](https://github.com/dryvist/ansible-proxmox-apps/pull/658)
 (hermes-agent `max_tokens` clamp fix + router repoint from the dead
@@ -169,8 +169,8 @@ conflicting with this tuning work:
 | --- | --- |
 | `fix/gptoss-harmony-reasoning-leak` | Merged (#1537) — worktree + local branch removed |
 | `fix-mac-studio-qwen-coder-output-cap` | Merged (#1539) — worktree + local branch removed |
-| `feature/dynamic-local-ai-model` (nix-darwin) | Closed [#1542](https://github.com/dryvist/nix-darwin/pull/1542) — model not in registry |
-| `feat/macos-llm-perf-tunables` | Open [#1541](https://github.com/dryvist/nix-darwin/pull/1541) — stale; naive rebase risk noted on PR |
+| `feature/dynamic-local-ai-model` (nix-darwin) | Closed [#1542](https://github.com/jpe-nix/nix-darwin/pull/1542) — model not in registry |
+| `feat/macos-llm-perf-tunables` | Open [#1541](https://github.com/jpe-nix/nix-darwin/pull/1541) — stale; naive rebase risk noted on PR |
 
 The companion cross-repo branch `feature/dynamic-local-ai-model` in
 `ai-assistant-instructions` ([#716](https://github.com/dryvist/ai-assistant-instructions/pull/716))

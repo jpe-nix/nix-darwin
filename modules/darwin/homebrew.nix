@@ -108,6 +108,12 @@ let
       name = "openwebstart";
       greedy = true;
     }
+
+    # 3D-printing slicer; nixpkgs builds it for Linux only.
+    {
+      name = "orcaslicer";
+      greedy = true;
+    }
   ];
 
   # Mac App Store apps; requires a signed-in App Store account.
