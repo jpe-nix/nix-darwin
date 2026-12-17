@@ -10,13 +10,12 @@
 
   "customManagers": [
     {
-      // Tracks the released jpe-cribl Edge packs. The fetchzip hash is the
-      // unpacked-tree hash, so a version bump lands with the hash copied from
-      // the Nix build error, as for any fetchzip pin.
+      // Match the full pack URL so Renovate updates the release tag and asset
+      // filename together. The fetchzip hash is the unpacked-tree hash.
       "customType": "regex",
       "managerFilePatterns": ["/hosts/common/cribl-packs\\.nix$/"],
       "matchStrings": [
-        "https://github\\.com/(?<depName>jpe-cribl/[^/]+)/releases/download/v(?<currentValue>[^/]+)/"
+        "https://github\\.com/(?<depName>jpe-cribl/[^/\"\\s]+|JacobPEvans-personal/cc-edge-gemini-antigravity-io)/releases/download/v(?<currentValue>[^/\"\\s]+)/[^/\"\\s]+\\.crbl"
       ],
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "loose"
