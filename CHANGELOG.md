@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.52.0](https://github.com/jpe-nix/nix-darwin/compare/v4.51.2...v4.52.0) (2026-12-17)
+
+
+### Features
+
+* **homebrew:** install OrcaSlicer on workstations ([#3528](https://github.com/jpe-nix/nix-darwin/issues/3528)) ([21d6601](https://github.com/jpe-nix/nix-darwin/commit/21d6601d64766749f7c2cf338cf6e72a100e3f17))
+
 ## [4.51.2](https://github.com/jpe-nix/nix-darwin/compare/v4.51.1...v4.51.2) (2026-12-14)
 
 
