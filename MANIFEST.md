@@ -151,6 +151,7 @@ Workstation GUI apps are Homebrew casks and Mac App Store apps under
 | --- | --- |
 | code-cursor | Cursor AI IDE (VS Code fork) |
 | discord | Voice/video chat (copyApps for TCC camera/mic stability) |
+| Eloquent | Manually installed Google AI Edge dictation app, shown in the workstation Dock |
 | firefox | Mozilla Firefox browser |
 | ffmpeg | Audio/video recording, conversion, streaming |
 | ghostty-bin | Terminal emulator |

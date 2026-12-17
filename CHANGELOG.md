@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.52.2](https://github.com/jpe-nix/nix-darwin/compare/v4.52.1...v4.52.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **dock:** update voice and utility tiles ([#3543](https://github.com/jpe-nix/nix-darwin/issues/3543)) ([64f743a](https://github.com/jpe-nix/nix-darwin/commit/64f743a29033f6bbd6e385491ba3921a96045162))
+
 ## [4.52.1](https://github.com/jpe-nix/nix-darwin/compare/v4.52.0...v4.52.1) (2026-12-17)
 
 
