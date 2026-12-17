@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.52.1](https://github.com/jpe-nix/nix-darwin/compare/v4.52.0...v4.52.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **renovate:** track complete Cribl pack release URLs ([#3545](https://github.com/jpe-nix/nix-darwin/issues/3545)) ([497dccd](https://github.com/jpe-nix/nix-darwin/commit/497dccda27adfa65468a7dd8ab1571fc217a8b62))
+
 ## [4.52.0](https://github.com/jpe-nix/nix-darwin/compare/v4.51.2...v4.52.0) (2026-12-17)
 
 
