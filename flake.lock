@@ -1750,11 +1750,11 @@
     "jacobpevans-cc-plugins": {
       "flake": false,
       "locked": {
-        "lastModified": 1796342841,
-        "narHash": "sha256-/lLfftOxOS3m2R9D6s+56tfmMFvJziEu7nHE3j5O2Yg=",
+        "lastModified": 1797645653,
+        "narHash": "sha256-tEBu5RSGUxqfEO9f6LxhektcMpX86HxE6V/WjvdNl1Q=",
         "owner": "dryvist",
         "repo": "claude-code-plugins",
-        "rev": "fb5ef7a353baf9a8727a5f7680e1c75158fa2ee6",
+        "rev": "ef73038cff99650024c89244049f7da458412c64",
         "type": "github"
       },
       "original": {
