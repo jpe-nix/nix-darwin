@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.52.3](https://github.com/jpe-nix/nix-darwin/compare/v4.52.2...v4.52.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** lock nix-home at its current v1 release ([#3552](https://github.com/jpe-nix/nix-darwin/issues/3552)) ([3f07c5a](https://github.com/jpe-nix/nix-darwin/commit/3f07c5afb0ba5ad97d78dc64511e784feff50428))
+* **deps:** lock the plugin marketplace at v6.96.4 ([#3550](https://github.com/jpe-nix/nix-darwin/issues/3550)) ([36e5175](https://github.com/jpe-nix/nix-darwin/commit/36e5175930ed3d7e4629e848c0d60a23ea13f4a7))
+
 ## [4.52.2](https://github.com/jpe-nix/nix-darwin/compare/v4.52.1...v4.52.2) (2026-12-17)
 
 
