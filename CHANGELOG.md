@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.52.4](https://github.com/jpe-nix/nix-darwin/compare/v4.52.3...v4.52.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** remove the push-time PR Reconcile caller the hub sweep replaces ([#3554](https://github.com/jpe-nix/nix-darwin/issues/3554)) ([e02f448](https://github.com/jpe-nix/nix-darwin/commit/e02f448e5ccf5f1c1f053dcc1037732b3ae3651a))
+
 ## [4.52.3](https://github.com/jpe-nix/nix-darwin/compare/v4.52.2...v4.52.3) (2026-12-19)
 
 
