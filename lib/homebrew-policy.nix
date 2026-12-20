@@ -5,7 +5,6 @@
   };
   exceptions.casks = {
     antigravity = "Homebrew is selected for the required agent IDE version";
-    antigravity-ide = "Homebrew is selected for early access to the agent IDE";
     claude = "The nixpkgs package is unavailable on aarch64-darwin";
     bitwarden = "The nixpkgs package has an insecure Electron dependency";
     postman = "The selected vendor app avoids updater schema mismatches";

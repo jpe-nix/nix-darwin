@@ -100,6 +100,9 @@ let
   ++ lib.optional (builtins.elem sheprdCask declared.casks) (
     app "/Applications/Sheprd.app" { cask = sheprdCask; }
   )
+  ++ lib.optionals hostConfig.homebrew.ai.antigravityDesktop [
+    (app "/Applications/Antigravity.app" { cask = "antigravity"; })
+  ]
   ++ lib.optionals hostConfig.homebrew.ai.claudeDesktop [
     (app "/Applications/Claude.app" { cask = "claude"; })
   ]
