@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.54.0](https://github.com/jpe-nix/nix-darwin/compare/v4.53.3...v4.54.0) (2026-12-20)
+
+
+### Features
+
+* **dock:** add Antigravity app and remove Antigravity IDE ([#3579](https://github.com/jpe-nix/nix-darwin/issues/3579)) ([1268ebf](https://github.com/jpe-nix/nix-darwin/commit/1268ebf1668c61a3990e2aeb4894ca735b59a510))
+
 ## [4.53.3](https://github.com/jpe-nix/nix-darwin/compare/v4.53.2...v4.53.3) (2026-12-20)
 
 
