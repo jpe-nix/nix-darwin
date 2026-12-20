@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.54.1](https://github.com/jpe-nix/nix-darwin/compare/v4.54.0...v4.54.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **deps:** use OpenWhispr 1.12.7, migrate nix-home input, and pin Determinate ([#3544](https://github.com/jpe-nix/nix-darwin/issues/3544)) ([5af5251](https://github.com/jpe-nix/nix-darwin/commit/5af5251823544db331927d28f03532ff0fbf6321))
+
 ## [4.54.0](https://github.com/jpe-nix/nix-darwin/compare/v4.53.3...v4.54.0) (2026-12-20)
 
 
