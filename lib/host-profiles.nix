@@ -12,7 +12,6 @@ let
       ghostty = false;
       ai = {
         antigravityDesktop = false;
-        antigravityIde = false;
         chatgptDesktop = false;
         claudeDesktop = false;
         codexDesktop = false;
