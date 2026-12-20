@@ -115,6 +115,9 @@ Two file-input details that bite here:
   routinely exceed Cribl's stock 51200-byte limit (codex rollout lines >1 MiB
   observed), which would otherwise split one JSON line into unparseable
   fragments.
+- The per-user `in_claude_delegation_<user>` input tails
+  `.claude/ai-delegation.log` and sends events through the
+  `claude_delegation_stamp` pipeline.
 
 ## Where the data goes
 

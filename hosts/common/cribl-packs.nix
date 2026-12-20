@@ -33,9 +33,9 @@
     stripRoot = false;
   };
   cc-edge-ai-transcript-shared-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-ai-transcript-shared-io/releases/download/v0.2.0/cc-edge-ai-transcript-shared-io-0.2.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-ai-transcript-shared-io/releases/download/v0.2.1/cc-edge-ai-transcript-shared-io-v0.2.1.crbl";
     extension = "tar.gz";
-    hash = "sha256-8wrO4b3/i01zKh5YfJzXMdhyri7pGM0geQjQiVSEvas=";
+    hash = "sha256-9aTSOA58B1Ehd+8foali7jtr+OOyp2vmy8gFBL9Q/I4=";
     stripRoot = false;
   };
   cc-edge-mlx-serving-io = pkgs.fetchzip {
