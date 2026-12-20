@@ -91,7 +91,7 @@
 
     # Cross-platform home-manager modules (git, zsh, vscode, monitoring, shells)
     nix-home = {
-      url = "github:dryvist/nix-home?ref=v1";
+      url = "github:jpe-nix/nix-home?ref=v1";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         nixpkgs-unstable.follows = "nixpkgs-unstable";
@@ -111,7 +111,7 @@
     };
 
     # Official Determinate Nix module; automated updates are tracked by Renovate.
-    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/=3.24.5";
 
     # Legacy bridge while remaining consumers move to OpenBao.
     sops-nix = {
