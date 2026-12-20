@@ -624,9 +624,9 @@ in
             ${lib.optionalString (agentQuotaWriteUrl != null) ''
               # Prometheus remote-write destination for Codex quota gauges.
               # The base URL comes from the same AI Stack option as quota reads.
-              cribl_agent_quota_metrics:
-                type: prometheus
-                url: ${agentQuotaWriteUrl}
+                cribl_agent_quota_metrics:
+                  type: prometheus
+                  url: ${agentQuotaWriteUrl}
             ''}
             cribl_agy:
               type: tcpjson
