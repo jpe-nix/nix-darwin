@@ -498,6 +498,14 @@
               src = ./.;
             };
 
+            cribl-edge-yaml = import ./lib/checks/cribl-edge-yaml.nix {
+              pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+              configs = configs // {
+                default = configs.${primaryHost.hostName};
+              };
+              inherit userConfig;
+            };
+
             homebrew-availability =
               assert self.lib.homebrewAvailable { meta.platforms = [ "aarch64-darwin" ]; };
               assert

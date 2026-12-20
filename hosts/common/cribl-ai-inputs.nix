@@ -70,7 +70,7 @@ let
         maxAgeDur: 3d
         checkFileModTime: true
         filenames:
-          - "history.jsonl"
+          - "*/history.jsonl"
         recurse: false
         tailOnly: false
         sendToRoutes: false
@@ -91,7 +91,7 @@ let
         maxAgeDur: 3d
         checkFileModTime: true
         filenames:
-          - "ai-delegation.log"
+          - "*/ai-delegation.log"
         recurse: false
         tailOnly: false
         sendToRoutes: false
@@ -128,7 +128,7 @@ let
             output: cribl_codex
           ${lib.optionalString agentQuotaEnabled ''
             - pipeline: codex_quota_metrics
-              output: cribl_agent_quota_metrics
+                  output: cribl_agent_quota_metrics
           ''}
       in_codex_history_${user}:
         type: file
