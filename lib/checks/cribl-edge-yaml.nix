@@ -44,6 +44,10 @@ pkgs.runCommand "check-cribl-edge-yaml"
     jq -e '(.inputs | type == "object")' inputs.json > /dev/null
     jq -e '(.outputs | type == "object")' outputs.json > /dev/null
 
+    input_key_count=$(grep -Ec '^  in_[A-Za-z0-9_-]+:$' ${inputsFile})
+    parsed_input_count=$(jq '.inputs | length' inputs.json)
+    test "$input_key_count" -eq "$parsed_input_count"
+
     output_names=$(jq -c '.outputs | keys' outputs.json)
     jq -e --argjson outputs "$output_names" '
       [.inputs[] | (.connections // [])[]] as $connections
