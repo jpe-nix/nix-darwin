@@ -202,7 +202,6 @@ installed cask or formula not declared in the Nix configuration; it removes noth
 | claude | yes | Anthropic Claude desktop app (workstation capability) |
 | chatgpt | yes | OpenAI ChatGPT desktop app (workstation capability) |
 | antigravity | yes | Google Antigravity 2.0 standalone agent command center (workstation capability) |
-| antigravity-ide | yes | Google Antigravity IDE (workstation capability) |
 | postman | yes | API development environment (moved from nixpkgs — version lag caused schema mismatch) |
 | microsoft-teams | yes | Teams desktop app (not available on Mac App Store) |
 | libreoffice | yes | Office suite and `soffice` conversion tools |
