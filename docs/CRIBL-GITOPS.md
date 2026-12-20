@@ -115,6 +115,9 @@ Two file-input details that bite here:
   routinely exceed Cribl's stock 51200-byte limit (codex rollout lines >1 MiB
   observed), which would otherwise split one JSON line into unparseable
   fragments.
+- The per-user `in_claude_delegation_<user>` input tails
+  `.claude/ai-delegation.log` and sends events through the
+  `claude_delegation_stamp` pipeline.
 
 ## Where the data goes
 
@@ -127,3 +130,11 @@ single-instance substitute. The receiving side (contracts port
 `cribl_tcpjson`, HAProxy frontend, Stream `tcpjson` source) is tracked in
 ansible-proxmox-apps#525; until it lands, the Edge persistent queue buffers
 events locally and flushes when the port comes up.
+
+When `services.aiStack.agentQuotaQueryUrl` is set, Codex session inputs also
+connect to `codex_quota_metrics`. That worker-level pipeline publishes primary
+and optional secondary rate-limit readings as the three `agent_quota_*`
+gauges, with `executor`, `window`, and `plan` labels. The
+`cribl_agent_quota_metrics` output sends them using Prometheus remote write to
+the base URL plus `/api/v1/write`. The existing `codex_sessions` connection to
+`cribl_codex` continues to ship transcript events over TCP JSON.
