@@ -9,9 +9,9 @@
 
 {
   cc-edge-codex-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-codex-io/releases/download/v0.1.6/cc-edge-codex-io-v0.1.6.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-codex-io/releases/download/v0.1.7/cc-edge-codex-io-v0.1.7.crbl";
     extension = "tar.gz";
-    hash = "sha256-DChtoKstYiMTMVKtXO1R+vffawYSbdyWzuo3VLq3cdE=";
+    hash = "sha256-rq3uHITEcBoVy62dVs5+SKT51ANcGeUXMbBycnVyiaE=";
     stripRoot = false;
   };
   cc-edge-gemini-antigravity-io = pkgs.fetchzip {

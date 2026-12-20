@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.53.2](https://github.com/jpe-nix/nix-darwin/compare/v4.53.1...v4.53.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cribl:** pin cc-edge-codex-io v0.1.7 ([5fa289c](https://github.com/jpe-nix/nix-darwin/commit/5fa289ca9f422c1dec57e57b6bb278c2ab28f6f8))
+
 ## [4.53.1](https://github.com/jpe-nix/nix-darwin/compare/v4.53.0...v4.53.1) (2026-12-20)
 
 
