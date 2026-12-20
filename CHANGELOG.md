@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.53.1](https://github.com/jpe-nix/nix-darwin/compare/v4.53.0...v4.53.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cribl:** deliver Claude telemetry and agent quota gauges from the Edge config ([#3569](https://github.com/jpe-nix/nix-darwin/issues/3569)) ([5d4b2cb](https://github.com/jpe-nix/nix-darwin/commit/5d4b2cbfd569d0fad2afbbdef0284f7d6f934a93))
+
 ## [4.53.0](https://github.com/jpe-nix/nix-darwin/compare/v4.52.5...v4.53.0) (2026-12-20)
 
 
