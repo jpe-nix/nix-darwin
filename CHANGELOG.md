@@ -1,5 +1,69 @@
 # Changelog
 
+## [4.53.3](https://github.com/jpe-nix/nix-darwin/compare/v4.53.2...v4.53.3) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cribl:** pin cc-edge-codex-io v0.1.8 ([#3576](https://github.com/jpe-nix/nix-darwin/issues/3576)) ([a677bfe](https://github.com/jpe-nix/nix-darwin/commit/a677bfecf7cef05bbe5bb71ed03faeded540a387))
+
+## [4.53.2](https://github.com/jpe-nix/nix-darwin/compare/v4.53.1...v4.53.2) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cribl:** pin cc-edge-codex-io v0.1.7 ([5fa289c](https://github.com/jpe-nix/nix-darwin/commit/5fa289ca9f422c1dec57e57b6bb278c2ab28f6f8))
+
+## [4.53.1](https://github.com/jpe-nix/nix-darwin/compare/v4.53.0...v4.53.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **cribl:** deliver Claude telemetry and agent quota gauges from the Edge config ([#3569](https://github.com/jpe-nix/nix-darwin/issues/3569)) ([5d4b2cb](https://github.com/jpe-nix/nix-darwin/commit/5d4b2cbfd569d0fad2afbbdef0284f7d6f934a93))
+
+## [4.53.0](https://github.com/jpe-nix/nix-darwin/compare/v4.52.5...v4.53.0) (2026-12-20)
+
+
+### Features
+
+* **cribl:** publish Codex rate-limit readings as quota gauges ([#3563](https://github.com/jpe-nix/nix-darwin/issues/3563)) ([64ce4b5](https://github.com/jpe-nix/nix-darwin/commit/64ce4b5a467333354682702088a434e49fba61c6))
+
+## [4.52.5](https://github.com/jpe-nix/nix-darwin/compare/v4.52.4...v4.52.5) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update nix-ai to 8.81.2 ([#3556](https://github.com/jpe-nix/nix-darwin/issues/3556)) ([c4daaf6](https://github.com/jpe-nix/nix-darwin/commit/c4daaf66aef8fa3c149a241197eaa7baa85a99ef))
+
+## [4.52.4](https://github.com/jpe-nix/nix-darwin/compare/v4.52.3...v4.52.4) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ci:** remove the push-time PR Reconcile caller the hub sweep replaces ([#3554](https://github.com/jpe-nix/nix-darwin/issues/3554)) ([e02f448](https://github.com/jpe-nix/nix-darwin/commit/e02f448e5ccf5f1c1f053dcc1037732b3ae3651a))
+
+## [4.52.3](https://github.com/jpe-nix/nix-darwin/compare/v4.52.2...v4.52.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** lock nix-home at its current v1 release ([#3552](https://github.com/jpe-nix/nix-darwin/issues/3552)) ([3f07c5a](https://github.com/jpe-nix/nix-darwin/commit/3f07c5afb0ba5ad97d78dc64511e784feff50428))
+* **deps:** lock the plugin marketplace at v6.96.4 ([#3550](https://github.com/jpe-nix/nix-darwin/issues/3550)) ([36e5175](https://github.com/jpe-nix/nix-darwin/commit/36e5175930ed3d7e4629e848c0d60a23ea13f4a7))
+
+## [4.52.2](https://github.com/jpe-nix/nix-darwin/compare/v4.52.1...v4.52.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **dock:** update voice and utility tiles ([#3543](https://github.com/jpe-nix/nix-darwin/issues/3543)) ([64f743a](https://github.com/jpe-nix/nix-darwin/commit/64f743a29033f6bbd6e385491ba3921a96045162))
+
+## [4.52.1](https://github.com/jpe-nix/nix-darwin/compare/v4.52.0...v4.52.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **renovate:** track complete Cribl pack release URLs ([#3545](https://github.com/jpe-nix/nix-darwin/issues/3545)) ([497dccd](https://github.com/jpe-nix/nix-darwin/commit/497dccda27adfa65468a7dd8ab1571fc217a8b62))
+
 ## [4.52.0](https://github.com/jpe-nix/nix-darwin/compare/v4.51.2...v4.52.0) (2026-12-17)
 
 

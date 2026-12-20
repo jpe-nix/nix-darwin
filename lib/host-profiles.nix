@@ -12,7 +12,6 @@ let
       ghostty = false;
       ai = {
         antigravityDesktop = false;
-        antigravityIde = false;
         chatgptDesktop = false;
         claudeDesktop = false;
         codexDesktop = false;
@@ -37,7 +36,6 @@ let
       ghostty = true;
       ai = {
         antigravityDesktop = true;
-        antigravityIde = true;
         chatgptDesktop = true;
         claudeDesktop = true;
         codexDesktop = true;

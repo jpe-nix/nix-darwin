@@ -5,7 +5,11 @@
 # entries of aiHomes below). The result is a plain YAML text fragment, spliced
 # verbatim into cribl.nix's `inputs.yml` body under `inputs:`.
 
-{ lib, userConfig }:
+{
+  lib,
+  userConfig,
+  agentQuotaEnabled,
+}:
 
 let
   # Every managed OS user whose home gets AI-CLI transcript collection.
@@ -66,7 +70,7 @@ let
         maxAgeDur: 3d
         checkFileModTime: true
         filenames:
-          - "history.jsonl"
+          - "*/history.jsonl"
         recurse: false
         tailOnly: false
         sendToRoutes: false
@@ -77,6 +81,27 @@ let
             value: "'${user}'"
         connections:
           - pipeline: claude_history_stamp
+            output: cribl_claude
+      in_claude_delegation_${user}:
+        type: file
+        disabled: false
+        mode: manual
+        interval: 30
+        path: ${homeDir}/.claude
+        maxAgeDur: 3d
+        checkFileModTime: true
+        filenames:
+          - "*/ai-delegation.log"
+        recurse: false
+        tailOnly: false
+        sendToRoutes: false
+        breakerRulesets:
+          - AI CLI JSONL
+        metadata:
+          - name: enduser_id
+            value: "'${user}'"
+        connections:
+          - pipeline: claude_delegation_stamp
             output: cribl_claude
       in_codex_sessions_${user}:
         type: file
@@ -101,6 +126,10 @@ let
         connections:
           - pipeline: codex_sessions
             output: cribl_codex
+          ${lib.optionalString agentQuotaEnabled ''
+            - pipeline: codex_quota_metrics
+                  output: cribl_agent_quota_metrics
+          ''}
       in_codex_history_${user}:
         type: file
         disabled: false

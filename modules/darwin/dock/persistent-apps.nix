@@ -81,6 +81,9 @@ let
     # Voice Intelligence
     (app "/Applications/Wispr Flow.app" { cask = "wispr-flow"; })
     (app "${hmApps}/OpenWhispr.app" { nixpkgs = "openwhispr"; })
+    (app "/Applications/Eloquent.app" {
+      manual = "Google AI Edge Eloquent installed outside this configuration";
+    })
 
     # Meeting Assistants
     (app "/Applications/Foresight.app" {
@@ -93,16 +96,12 @@ let
   ++ [
     # Development & Editors
     (app "${hmApps}/Visual Studio Code.app" { nixpkgs = "vscode"; })
-    (app "/Applications/ProxMan.app" {
-      manual = "iPhone and iPad app installed through the App Store interface on Apple Silicon";
-    })
   ]
   ++ lib.optional (builtins.elem sheprdCask declared.casks) (
     app "/Applications/Sheprd.app" { cask = sheprdCask; }
   )
-  ++ [
-    # Orca is always present in the Dock.
-    (app "${hmApps}/Orca.app" { nixpkgs = "orca"; })
+  ++ lib.optionals hostConfig.homebrew.ai.antigravityDesktop [
+    (app "/Applications/Antigravity.app" { cask = "antigravity"; })
   ]
   ++ lib.optionals hostConfig.homebrew.ai.claudeDesktop [
     (app "/Applications/Claude.app" { cask = "claude"; })

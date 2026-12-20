@@ -146,7 +146,7 @@
     # nixpkgs is not followed: upstream builds against its own pinned nixpkgs.
     # renovate: datasource=github-releases depName=NousResearch/hermes-agent versioning=semver
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.0.0";
+      url = "github:NousResearch/hermes-agent/v1.0.4";
     };
 
     # Renovate tracks these pinned tap sources through the flake lock.
@@ -496,6 +496,14 @@
                 default = configs.${primaryHost.hostName};
               };
               src = ./.;
+            };
+
+            cribl-edge-yaml = import ./lib/checks/cribl-edge-yaml.nix {
+              pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+              configs = configs // {
+                default = configs.${primaryHost.hostName};
+              };
+              inherit userConfig;
             };
 
             homebrew-availability =

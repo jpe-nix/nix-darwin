@@ -122,8 +122,15 @@ let
 
   # One full claude/codex/gemini/antigravity input set per managed OS user
   # (split out for the repo file-size gate — see ./cribl-ai-inputs.nix).
-  aiCliInputsBlock = import ./cribl-ai-inputs.nix { inherit lib userConfig; };
   macosMonitorInputsBlock = import ./cribl-macos-monitor-inputs.nix { inherit lib; };
+  aiStack = config.home-manager.users.${userConfig.user.name}.services.aiStack;
+  inherit (aiStack) agentQuotaQueryUrl;
+  agentQuotaWriteUrl =
+    if agentQuotaQueryUrl == null then null else "${agentQuotaQueryUrl}/api/v1/write";
+  aiCliInputsBlock = import ./cribl-ai-inputs.nix {
+    inherit lib userConfig;
+    agentQuotaEnabled = agentQuotaWriteUrl != null;
+  };
 in
 {
   programs = {
@@ -614,6 +621,13 @@ in
               port: 10312
               pqEnabled: true
               pipeline: transcript_mask
+            ${lib.optionalString (agentQuotaWriteUrl != null) ''
+              # Prometheus remote-write destination for Codex quota gauges.
+              # The base URL comes from the same AI Stack option as quota reads.
+                cribl_agent_quota_metrics:
+                  type: prometheus
+                  url: ${agentQuotaWriteUrl}
+            ''}
             cribl_agy:
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
