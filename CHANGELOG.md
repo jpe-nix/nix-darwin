@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.53.0](https://github.com/jpe-nix/nix-darwin/compare/v4.52.5...v4.53.0) (2026-12-20)
+
+
+### Features
+
+* **cribl:** publish Codex rate-limit readings as quota gauges ([#3563](https://github.com/jpe-nix/nix-darwin/issues/3563)) ([64ce4b5](https://github.com/jpe-nix/nix-darwin/commit/64ce4b5a467333354682702088a434e49fba61c6))
+
 ## [4.52.5](https://github.com/jpe-nix/nix-darwin/compare/v4.52.4...v4.52.5) (2026-12-19)
 
 
