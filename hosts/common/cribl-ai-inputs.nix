@@ -78,6 +78,27 @@ let
         connections:
           - pipeline: claude_history_stamp
             output: cribl_claude
+      in_claude_delegation_${user}:
+        type: file
+        disabled: false
+        mode: manual
+        interval: 30
+        path: ${homeDir}/.claude
+        maxAgeDur: 3d
+        checkFileModTime: true
+        filenames:
+          - "ai-delegation.log"
+        recurse: false
+        tailOnly: false
+        sendToRoutes: false
+        breakerRulesets:
+          - AI CLI JSONL
+        metadata:
+          - name: enduser_id
+            value: "'${user}'"
+        connections:
+          - pipeline: claude_delegation_stamp
+            output: cribl_claude
       in_codex_sessions_${user}:
         type: file
         disabled: false
