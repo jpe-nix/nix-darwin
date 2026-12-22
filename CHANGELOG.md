@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.55.3](https://github.com/jpe-nix/nix-darwin/compare/v4.55.2...v4.55.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **time:** let macOS set the time zone on every host ([#3596](https://github.com/jpe-nix/nix-darwin/issues/3596)) ([bcd574f](https://github.com/jpe-nix/nix-darwin/commit/bcd574f83620e98f7a1c7aeacbfcc67e64838e2d))
+
 ## [4.55.2](https://github.com/jpe-nix/nix-darwin/compare/v4.55.1...v4.55.2) (2026-12-22)
 
 

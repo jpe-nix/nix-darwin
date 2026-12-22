@@ -47,12 +47,6 @@ in
     ./networking.nix
   ];
 
-  # Workstations keep macOS' automatic timezone behavior. Server hosts pin GMT
-  # (UTC-equivalent, no DST) so the Friday 00:00 launchd schedule lands at 00:00
-  # there. macOS `systemsetup -settimezone` rejects bare "UTC" (not in its
-  # listtimezones); "GMT" is the accepted +00:00 value.
-  time.timeZone = if hostConfig.isServer then "GMT" else null;
-
   services = {
     # SSH/Remote Login — macOS Remote Login via launchd (Settings > General > Sharing).
     openssh.enable = true;
