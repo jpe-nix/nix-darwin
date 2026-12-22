@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.55.2](https://github.com/jpe-nix/nix-darwin/compare/v4.55.1...v4.55.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **homebrew:** declare Home Assistant in masApps ([#3590](https://github.com/jpe-nix/nix-darwin/issues/3590)) ([a73d5dc](https://github.com/jpe-nix/nix-darwin/commit/a73d5dc5bae285942da7f0256f74bdbf349287bf))
+
 ## [4.55.1](https://github.com/jpe-nix/nix-darwin/compare/v4.55.0...v4.55.1) (2026-12-22)
 
 
