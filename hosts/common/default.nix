@@ -119,14 +119,18 @@ in
       background.enable = false;
     };
 
-    # Dedicated APFS volumes for logical data separation (AI model caches,
-    # container data). Created identically on every host that declares them in
-    # lib/hosts.nix — no quota, logical partitions sharing the container's free
-    # space. See modules/darwin/apps/apfs-volumes.nix.
-    apfsVolumes = lib.mkIf (hostConfig ? apfsVolumes) {
+    # Dedicated APFS volumes for logical data separation. Every host gets the
+    # same volumes without a quota, sharing the container's free space; a host
+    # adds its own through `apfsVolumes` in its lib/hosts file.
+    # See modules/darwin/apps/apfs-volumes.nix.
+    apfsVolumes = lib.mkIf (hostConfig ? apfsContainer) {
       enable = true;
       inherit (hostConfig) apfsContainer;
-      volumes = hostConfig.apfsVolumes;
+      volumes = [
+        "git"
+        "HuggingFace"
+      ]
+      ++ (hostConfig.apfsVolumes or [ ]);
     };
 
     # Per-AI-CLI log directories (~/Library/Logs/<cli>/), newsyslog rotation,
