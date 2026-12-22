@@ -13,6 +13,7 @@
   lib,
   config,
   pkgs,
+  launchdTrampolineArgs,
   ...
 }:
 
@@ -128,7 +129,8 @@ in
     launchd.daemons.set-resource-limits = {
       serviceConfig = {
         Label = "dev.local.set-resource-limits";
-        ProgramArguments = [ (lib.getExe applyScript) ];
+        # At boot launchd loads this job before /nix is mounted; the trampoline waits for it.
+        ProgramArguments = launchdTrampolineArgs "set-resource-limits" [ (lib.getExe applyScript) ];
         EnvironmentVariables = limitsEnv;
         RunAtLoad = true;
         KeepAlive = false;

@@ -10,6 +10,7 @@ let
     (darwin.lib.darwinSystem {
       system = "aarch64-darwin";
       modules = [
+        (src + "/modules/darwin/launchd-trampolines.nix")
         (src + "/modules/darwin/system-limits.nix")
         {
           nix.enable = false;
@@ -20,7 +21,8 @@ let
     }).config;
   enabled = render true;
   disabled = render false;
-  env = enabled.launchd.daemons.set-resource-limits.serviceConfig.EnvironmentVariables;
+  daemon = enabled.launchd.daemons.set-resource-limits.serviceConfig;
+  env = daemon.EnvironmentVariables;
   activation = enabled.system.activationScripts.script.text;
 in
 assert nofile > 0;
@@ -30,6 +32,7 @@ assert pkgs.lib.hasInfix "LAUNCHCTL_MAXFILES_SOFT=${pkgs.lib.escapeShellArg (toS
   activation;
 assert pkgs.lib.hasInfix "LAUNCHCTL_MAXFILES_HARD=${pkgs.lib.escapeShellArg (toString nofile)}"
   activation;
+assert !(pkgs.lib.hasPrefix "/nix/" (builtins.head daemon.ProgramArguments));
 assert !(pkgs.lib.hasInfix "system-limits-apply" disabled.system.activationScripts.script.text);
 pkgs.runCommand "check-agent-nofile" { } ''
   touch "$out"
