@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.55.0](https://github.com/jpe-nix/nix-darwin/compare/v4.54.1...v4.55.0) (2026-12-22)
+
+
+### Features
+
+* **volumes:** give every Mac the same volume list, with git on it ([#3584](https://github.com/jpe-nix/nix-darwin/issues/3584)) ([086134b](https://github.com/jpe-nix/nix-darwin/commit/086134b0ab12393cf42b7d87258e4e1653bbf439))
+
+
+### Bug Fixes
+
+* **ssh:** read certificate principals through a command ([#3585](https://github.com/jpe-nix/nix-darwin/issues/3585)) ([b893a66](https://github.com/jpe-nix/nix-darwin/commit/b893a6634e7cad44a610c41a018660da111c7ef5))
+
 ## [4.54.1](https://github.com/jpe-nix/nix-darwin/compare/v4.54.0...v4.54.1) (2026-12-20)
 
 
