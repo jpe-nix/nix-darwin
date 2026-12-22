@@ -85,8 +85,13 @@ Packs deploy declaratively via `programs.cribl-edge.packs` (GitHub-released
 `.crbl` archives pinned by hash). Standalone config and packs compose: instance
 config under `local/edge/`, packs under `default/<pack-name>/`.
 
-But on a standalone Edge a pack does **not** run end-to-end on its own (verified
-live via the local API):
+A standalone Edge runs a pack's own Sources and Routes when the contents of the
+pack's `default/` folder sit directly in the pack directory, beside
+`package.json`. Its events leave through the `default` Destination, which sends
+them to `cribl_stream`.
+
+In the archive layout, with a `default/` folder inside the pack directory, a pack
+does **not** run end-to-end on its own (verified live via the local API):
 
 - The pack's own `default/inputs.yml` Sources are **never instantiated** — the
   worker only initializes worker-level inputs.
@@ -96,7 +101,7 @@ live via the local API):
   **unprocessed** (seen in Splunk as port-stamped sourcetype with no `llm.*`
   fields).
 
-So the deployed pattern (see `hosts/common/cribl.nix`) declares the **feeder
+So for those packs `hosts/common/cribl.nix` declares the **feeder
 file inputs at the worker level** and QuickConnects them straight into the pack
 **pipelines**, which are installed as worker-level `pipelines/<name>/conf.yml`
 read **verbatim** from the fetched pack derivations (`builtins.readFile
