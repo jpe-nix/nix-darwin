@@ -31,7 +31,6 @@ rules:
       - ci-fix.yml
       - code-simplifier.yml
       - issue-auto-resolve.yml
-      - issue-backlog-sweep.yml
       - issue-hygiene.yml
       - issue-sweeper.yml
       - next-steps.yml
