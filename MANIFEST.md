@@ -218,6 +218,7 @@ installed cask or formula not declared in the Nix configuration; it removes noth
 | Microsoft PowerPoint | 462062816 |
 | Microsoft Outlook | 985367838 |
 | Yubico Authenticator | 1497506650 |
+| Home Assistant | 1099568401 |
 | OneDrive | 823766827 |
 
 ---
