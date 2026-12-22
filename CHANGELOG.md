@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.55.1](https://github.com/jpe-nix/nix-darwin/compare/v4.55.0...v4.55.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **limits:** raise the dispatch thread limit and apply limits at boot ([#3588](https://github.com/jpe-nix/nix-darwin/issues/3588)) ([8ada805](https://github.com/jpe-nix/nix-darwin/commit/8ada805cb96bd88e04ef5e617a1ce56d3b9de981))
+
 ## [4.55.0](https://github.com/jpe-nix/nix-darwin/compare/v4.54.1...v4.55.0) (2026-12-22)
 
 
