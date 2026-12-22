@@ -130,6 +130,7 @@ let
     "Microsoft PowerPoint" = 462062816;
     "Microsoft Outlook" = 985367838;
     "Yubico Authenticator" = 1497506650;
+    "Home Assistant" = 1099568401;
     # Apple developer tools; the App Store serves the Xcode release for the installed macOS.
     "Xcode" = 497799835;
     "Apple Developer" = 640199958;
