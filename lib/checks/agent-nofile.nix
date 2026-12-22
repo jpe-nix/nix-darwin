@@ -33,6 +33,8 @@ assert pkgs.lib.hasInfix "LAUNCHCTL_MAXFILES_SOFT=${pkgs.lib.escapeShellArg (toS
 assert pkgs.lib.hasInfix "LAUNCHCTL_MAXFILES_HARD=${pkgs.lib.escapeShellArg (toString nofile)}"
   activation;
 assert !(pkgs.lib.hasPrefix "/nix/" (builtins.head daemon.ProgramArguments));
+assert env.MAXCONSTRAINEDTHREADS == "400";
+assert pkgs.lib.hasInfix "MAXCONSTRAINEDTHREADS=400" activation;
 assert !(pkgs.lib.hasInfix "system-limits-apply" disabled.system.activationScripts.script.text);
 pkgs.runCommand "check-agent-nofile" { } ''
   touch "$out"
