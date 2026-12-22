@@ -96,11 +96,6 @@
   apfsContainer = "disk3";
   apfsVolumes = [
     "HuggingFace"
-    # Holds every local checkout and worktree; the quota applies only when the volume is created.
-    {
-      name = "git";
-      quota = "100g";
-    }
     # Capped: holds a continuously-appended local data set bounded only by
     # time-based retention, which does not bound a burst. The ceiling keeps it
     # from consuming the container however those retention settings drift.
