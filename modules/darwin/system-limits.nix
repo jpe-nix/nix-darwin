@@ -13,6 +13,7 @@
   lib,
   config,
   pkgs,
+  launchdTrampolineArgs,
   ...
 }:
 
@@ -33,6 +34,7 @@ let
     MAXFILESPERPROC = optStr cfg.maxFilesPerProc;
     MAXPROC = optStr cfg.maxProc;
     MAXPROCPERUID = optStr cfg.maxProcPerUid;
+    MAXCONSTRAINEDTHREADS = optStr cfg.maxConstrainedThreads;
     LAUNCHCTL_MAXFILES_SOFT = optStr cfg.launchctlMaxFiles.soft;
     LAUNCHCTL_MAXFILES_HARD = optStr cfg.launchctlMaxFiles.hard;
   };
@@ -84,6 +86,19 @@ in
       '';
     };
 
+    maxConstrainedThreads = lib.mkOption {
+      type = lib.types.nullOr (lib.types.ints.between 1 512);
+      default = 400;
+      description = ''
+        kern.wq_max_constrained_threads — dispatch worker threads one process
+        may have scheduled, blocked ones included. macOS sets 5 per core. A
+        service whose threads all wait for a reply cannot start one to handle
+        that reply, so many simultaneous program launches need headroom. 512 is
+        the total per process (kern.wq_max_threads). null = leave the macOS
+        default untouched.
+      '';
+    };
+
     launchctlMaxFiles = {
       soft = lib.mkOption {
         type = lib.types.nullOr lib.types.ints.positive;
@@ -128,7 +143,8 @@ in
     launchd.daemons.set-resource-limits = {
       serviceConfig = {
         Label = "dev.local.set-resource-limits";
-        ProgramArguments = [ (lib.getExe applyScript) ];
+        # At boot launchd loads this job before /nix is mounted; the trampoline waits for it.
+        ProgramArguments = launchdTrampolineArgs "set-resource-limits" [ (lib.getExe applyScript) ];
         EnvironmentVariables = limitsEnv;
         RunAtLoad = true;
         KeepAlive = false;
@@ -143,6 +159,7 @@ in
       MAXFILESPERPROC=${lib.escapeShellArg limitsEnv.MAXFILESPERPROC} \
       MAXPROC=${lib.escapeShellArg limitsEnv.MAXPROC} \
       MAXPROCPERUID=${lib.escapeShellArg limitsEnv.MAXPROCPERUID} \
+      MAXCONSTRAINEDTHREADS=${lib.escapeShellArg limitsEnv.MAXCONSTRAINEDTHREADS} \
       LAUNCHCTL_MAXFILES_SOFT=${lib.escapeShellArg limitsEnv.LAUNCHCTL_MAXFILES_SOFT} \
       LAUNCHCTL_MAXFILES_HARD=${lib.escapeShellArg limitsEnv.LAUNCHCTL_MAXFILES_HARD} \
         ${lib.getExe applyScript}
