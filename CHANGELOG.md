@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.55.4](https://github.com/jpe-nix/nix-darwin/compare/v4.55.3...v4.55.4) (2026-12-22)
+
+
+### Bug Fixes
+
+* fetch the antigravity pack from its current repository ([#3600](https://github.com/jpe-nix/nix-darwin/issues/3600)) ([2c2e0be](https://github.com/jpe-nix/nix-darwin/commit/2c2e0be67d490455d10a7c67bd1a5016f184f21a))
+
 ## [4.55.3](https://github.com/jpe-nix/nix-darwin/compare/v4.55.2...v4.55.3) (2026-12-22)
 
 

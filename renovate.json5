@@ -15,7 +15,7 @@
       "customType": "regex",
       "managerFilePatterns": ["/hosts/common/cribl-packs\\.nix$/"],
       "matchStrings": [
-        "https://github\\.com/(?<depName>jpe-cribl/[^/\"\\s]+|JacobPEvans-personal/cc-edge-gemini-antigravity-io)/releases/download/v(?<currentValue>[^/\"\\s]+)/[^/\"\\s]+\\.crbl"
+        "https://github\\.com/(?<depName>jpe-cribl/[^/\"\\s]+|vct-cribl/cc-edge-gemini-antigravity-io)/releases/download/v(?<currentValue>[^/\"\\s]+)/[^/\"\\s]+\\.crbl"
       ],
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "loose"
