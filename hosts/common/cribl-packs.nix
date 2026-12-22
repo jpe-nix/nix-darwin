@@ -15,7 +15,7 @@
     stripRoot = false;
   };
   cc-edge-gemini-antigravity-io = pkgs.fetchzip {
-    url = "https://github.com/JacobPEvans-personal/cc-edge-gemini-antigravity-io/releases/download/v0.4.1/cc-edge-gemini-antigravity-io-v0.4.1.crbl";
+    url = "https://github.com/vct-cribl/cc-edge-gemini-antigravity-io/releases/download/v0.4.1/cc-edge-gemini-antigravity-io-v0.4.1.crbl";
     extension = "tar.gz";
     hash = "sha256-VzRPBode10yLdDqmcaOhwWnTpUVmF10OwVkXZtyjGJ4=";
     stripRoot = false;
