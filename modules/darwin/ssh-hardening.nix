@@ -47,8 +47,11 @@ let
   + lib.optionalString (cfg != null) ''
     TrustedUserCAKeys ${cfg}
   ''
+  # sshd refuses an AuthorizedPrincipalsFile whose real path is in the group-writable
+  # Nix store, so a command prints it, as nix-darwin does for authorized keys.
   + lib.optionalString (cfg != null && principals != { }) ''
-    AuthorizedPrincipalsFile /etc/ssh/principals/%u
+    AuthorizedPrincipalsCommand /bin/cat /etc/ssh/principals/%u
+    AuthorizedPrincipalsCommandUser _sshd
   '';
 in
 {
@@ -67,7 +70,7 @@ in
     default = { };
     description = ''
       Map SSH certificate principals to the macOS login accounts that accept
-      them. Each login account receives its own AuthorizedPrincipalsFile.
+      them. Each login account receives its own file under /etc/ssh/principals.
     '';
   };
 

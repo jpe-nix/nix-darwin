@@ -19,7 +19,7 @@
 # `quota` is a MAXIMUM, not a reservation: the volume consumes only what it
 # actually uses and still shares the container's free space — it simply cannot
 # grow past the ceiling. It applies at CREATE time only; changing the value does
-# not resize an existing volume (use `diskutil apfs resizeVolume` by hand).
+# not resize an existing volume, and `diskutil` has no verb that does.
 #
 # Native, no wrapper script and no inline shell: macOS exposes no declarative
 # APFS-volume primitive, so `diskutil apfs addVolume` is invoked directly from a

@@ -32,8 +32,9 @@ assert
   studio.config.environment.etc."ssh/principals/${studioPrimaryUser}".text
   == "${studioPrimaryUser}\n";
 assert studio.config.environment.etc."ssh/principals/host-admin".text == "ai-agent\n";
-assert pkgs.lib.hasInfix "AuthorizedPrincipalsFile /etc/ssh/principals/%u" studioSshdConfig;
+assert pkgs.lib.hasInfix "AuthorizedPrincipalsCommand /bin/cat /etc/ssh/principals/%u"
+  studioSshdConfig;
 assert pkgs.lib.hasInfix "TrustedUserCAKeys /etc/ssh/trusted-user-ca-keys.pem"
   studioWithoutPrincipalsSshdConfig;
-assert !pkgs.lib.hasInfix "AuthorizedPrincipalsFile" studioWithoutPrincipalsSshdConfig;
+assert !pkgs.lib.hasInfix "AuthorizedPrincipals" studioWithoutPrincipalsSshdConfig;
 pkgs.runCommand "check-ssh-principals" { } "touch $out"

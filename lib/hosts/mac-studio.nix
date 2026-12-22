@@ -93,10 +93,7 @@ in
   # OrbStack.
   orbstack.enable = false;
 
-  # Same dedicated APFS volumes as the workstation, created identically.
-  # Container id confirmed via `diskutil apfs list` (single 4TB internal).
+  # Container of the shared volumes (hosts/common/default.nix); id confirmed via
+  # `diskutil apfs list` (single 4TB internal).
   apfsContainer = "disk3";
-  apfsVolumes = [
-    "HuggingFace"
-  ];
 }

@@ -90,12 +90,11 @@
     };
   };
 
-  # Dedicated APFS volumes on the internal container (disk3). diskutil apfs list
-  # to find the container. A bare name is logical separation only; an attrset
-  # with `quota` adds a hard size ceiling (a maximum, not a reservation).
+  # Container of the shared volumes (hosts/common/default.nix) and of the ones
+  # below. diskutil apfs list to find it. A `quota` is a hard size ceiling (a
+  # maximum, not a reservation).
   apfsContainer = "disk3";
   apfsVolumes = [
-    "HuggingFace"
     # Capped: holds a continuously-appended local data set bounded only by
     # time-based retention, which does not bound a burst. The ceiling keeps it
     # from consuming the container however those retention settings drift.
