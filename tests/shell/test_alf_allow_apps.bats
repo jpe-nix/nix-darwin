@@ -41,11 +41,13 @@ ALF: total number of apps = 4
 EOF
 }
 
-@test "removes the stale entry with the same name and leaves an allowed app alone" {
+@test "removes the stale entry with the same name, then allows the current path" {
   run bash "$SCRIPT_UNDER_TEST" "$CURRENT"
 
   [ "$status" -eq 0 ]
-  [ "$(cat "$ALF_CALL_LOG")" = "--remove $STALE" ]
+  [ "$(cat "$ALF_CALL_LOG")" = "--remove $STALE
+--add $CURRENT
+--unblockapp $CURRENT" ]
   [[ "$output" == *"removed stale $STALE"* ]]
 }
 

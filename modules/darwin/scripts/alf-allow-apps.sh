@@ -9,9 +9,11 @@
 #
 # One `--listapps` read decides what each allowed app needs: missing from the
 # list, `--add` then `--unblockapp`; listed but blocked, `--unblockapp` only;
-# listed and allowed, no firewall call. Paths outside the store (uv CPython)
-# follow the same rule without stale removal. Every call is idempotent, so
-# running this on each activation is safe.
+# listed and allowed, no firewall call. A removal can take the permission of its
+# executable name with it, so the allowed store path of that name then counts as
+# missing. Paths outside the store (uv CPython) follow the same rule without
+# stale removal. Every call is idempotent, so running this on each activation is
+# safe.
 SFW=${ALF_SOCKETFILTERFW:-/usr/libexec/ApplicationFirewall/socketfilterfw}
 declare -A allowed=() names=()
 for app in "$@"; do
@@ -38,6 +40,9 @@ while IFS= read -r line; do
   # stdout is success noise; stderr stays visible in the activation log.
   if "$SFW" --remove "$listed" >/dev/null; then
     echo "alf-allow-apps: removed stale $listed"
+    for app in "$@"; do
+      if [[ $app == /nix/store/* && ${app##*/} == "${listed##*/}" ]]; then state[$app]=""; fi
+    done
   else
     echo "alf-allow-apps: could not remove stale $listed"
   fi
