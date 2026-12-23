@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.59.0](https://github.com/jpe-nix/nix-darwin/compare/v4.58.0...v4.59.0) (2026-12-23)
+
+
+### Features
+
+* **agent:** qwen-code-local run j-14f1cb2a93306269 ([f6fce36](https://github.com/jpe-nix/nix-darwin/commit/f6fce36bf967de3f8b8b7640af60738edae09400))
+
 ## [4.58.0](https://github.com/jpe-nix/nix-darwin/compare/v4.57.0...v4.58.0) (2026-12-23)
 
 
