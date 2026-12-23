@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.58.0](https://github.com/jpe-nix/nix-darwin/compare/v4.57.0...v4.58.0) (2026-12-23)
+
+
+### Features
+
+* **llm-gate:** answer GET /health without a token ([#3613](https://github.com/jpe-nix/nix-darwin/issues/3613)) ([88831f8](https://github.com/jpe-nix/nix-darwin/commit/88831f835d888f9c2d386a3ce92c584b76cdf25f))
+
 ## [4.57.0](https://github.com/jpe-nix/nix-darwin/compare/v4.56.0...v4.57.0) (2026-12-23)
 
 
