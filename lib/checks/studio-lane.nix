@@ -120,6 +120,7 @@ pkgs.runCommand "check-studio-lane"
     grep -Fq 'reverse_proxy 127.0.0.1:${toString gate.apiUpstreamPort}' ${caddyfile}
     grep -Fq 'versions 1.1' ${caddyfile}
     grep -Fq 'max_conns_per_host ${toString gate.apiMaxUpstreamConnections}' ${caddyfile}
+    grep -Fq 'rewrite * /health' ${caddyfile}
 
     export HOME=$PWD LLM_LARGE_BEARER_TOKEN=probe
     caddy respond --listen 127.0.0.1:18427 & upstream=$!

@@ -46,6 +46,7 @@ pkgs.writeText "llm-gate.Caddyfile" ''
       path /health
     }
     handle @health {
+      rewrite * /health
       reverse_proxy 127.0.0.1:${toString cfg.apiUpstreamPort}
     }
     @unauthorized not header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"
