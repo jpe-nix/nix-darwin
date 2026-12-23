@@ -39,8 +39,8 @@ let
   ] packPins;
 
   # Every pipeline conf a pack ships, keyed as Edge's worker-level config tree
-  # expects. Edge resolves pipelines by id from this tree; a pack's own routes
-  # are not loaded on this node.
+  # expects. Edge resolves pipelines by id from this tree; the routes of a pack
+  # in the archive layout are not loaded.
   packPipelineFiles = lib.foldl' (
     acc: pack:
     acc
@@ -57,24 +57,11 @@ let
     pack: builtins.readFile "${pack}/default/breakers.yml"
   ) (lib.filter (pack: builtins.pathExists "${pack}/default/breakers.yml") workerPacks);
 
-  # Exec command text lives in the power/thermal pack. Each file holds the decoded
-  # command; JSON encoding gives a YAML double-quoted scalar that decodes to the
-  # same bytes, since the commands contain quotes and backslashes.
-  powerThermalPack = packPins.cc-edge-macos-power-thermal-io;
-  powermetricsCommand = builtins.toJSON (
-    builtins.readFile "${powerThermalPack}/default/exec/macos-powermetrics.cmd"
-  );
+  # The wired-memory command text lives in the power/thermal pack. JSON encoding
+  # gives a YAML double-quoted scalar that decodes to the same bytes, since the
+  # command contains quotes and backslashes.
   wiredMemoryCommand = builtins.toJSON (
-    builtins.readFile "${powerThermalPack}/default/exec/macos-wired-memory.cmd"
-  );
-  thermalCommand = builtins.toJSON (
-    builtins.readFile "${powerThermalPack}/default/exec/macos-thermal.cmd"
-  );
-  macmonCommand = builtins.toJSON (
-    builtins.readFile "${powerThermalPack}/default/exec/macos-macmon.cmd"
-  );
-  batteryCommand = builtins.toJSON (
-    builtins.readFile "${powerThermalPack}/default/exec/macos-battery.cmd"
+    builtins.readFile "${packPins.cc-edge-macos-power-thermal-io}/default/exec/macos-wired-memory.cmd"
   );
   mlxModels = config.home-manager.users.${userConfig.user.name}.services.aiStack.models or { };
   # launchd log files of the root guard daemons, each where its module is enabled.
@@ -241,35 +228,11 @@ in
                 - pipeline: llm_metrics
                   output: cribl_stream
               ${workstationLoadConnectionYaml}
-            # Critical macOS logs + power/thermal telemetry. Each input connects to
-            # the released pack pipeline that stamps its index and sourcetype.
-            # Native Sources where Edge 4.18 has them; the exec sources below
-            # (powermetrics, wired memory, pmset thermal) have no native 4.18
-            # equivalent. Edge runs as root here, so powermetrics and
-            # DiagnosticReports reads succeed.
+            # macOS logs and wired memory. Each input connects to the released
+            # pack pipeline that stamps its index and sourcetype. Edge runs as
+            # root here, so DiagnosticReports reads succeed.
             #
             ${macosMonitorInputsBlock.unifiedLogs}
-            # powermetrics: the only path to CPU/GPU/ANE power. Exec, 300s
-            # (expensive sampler). One JSON doc per sample.
-            # Performance sampling, not event telemetry -> index=mac_perf.
-            #
-            # The `-replace timestamp -string ""` hop is load-bearing:
-            # `plutil -convert json` cannot represent the <date> plist type and
-            # powermetrics' fixed per-sample header always emits
-            # <key>timestamp</key><date>, so every sample failed to convert.
-            # `-replace` and not `-remove`: -remove hard-fails with "No value
-            # to remove at key path timestamp" whenever the key is absent,
-            # while -replace creates it and cannot fail.
-            # The per-process energy option (--show-process-energy) is not passed.
-            in_macos_powermetrics:
-              type: exec
-              disabled: false
-              interval: 300
-              command: ${powermetricsCommand}
-              sendToRoutes: false
-              connections:
-                - pipeline: macos_powermetrics
-                  output: cribl_stream
             # Wired memory + the GPU wired ceiling (iogpu.wired_limit_mb):
             # system_metrics exposes memory_percent only, neither of these. At
             # wired has been observed at 91.3 GiB against a 100 GiB ceiling,
@@ -288,36 +251,6 @@ in
                 - pipeline: macos_wired_memory
                   output: cribl_stream
             ${macosMonitorInputsBlock.eslogger}
-            # Thermal/perf pressure levels (pmset -g therm) — not in the native
-            # System Metrics Source on macOS. Exec, 60s.
-            in_macos_thermal:
-              type: exec
-              disabled: false
-              interval: 60
-              command: ${thermalCommand}
-              sendToRoutes: false
-              connections:
-                - pipeline: macos_thermal
-                  output: cribl_stream
-            # macmon and battery exec, 60s; command text is read from the pinned power/thermal pack.
-            in_macos_macmon:
-              type: exec
-              disabled: false
-              interval: 60
-              command: ${macmonCommand}
-              sendToRoutes: false
-              connections:
-                - pipeline: macos_macmon
-                  output: cribl_stream
-            in_macos_battery:
-              type: exec
-              disabled: false
-              interval: 60
-              command: ${batteryCommand}
-              sendToRoutes: false
-              connections:
-                - pipeline: macos_battery
-                  output: cribl_stream
             # Crash/panic reports. File Source (manual mode: path + "*/"-led glob,
             # per the #1623 lesson). System + user DiagnosticReports dirs.
             # tailOnly: true — only NEW reports after Edge start. false backfilled
@@ -398,9 +331,10 @@ in
             # in_codex_logs/in_agy_logs inputs tailed ~/Library/Logs/{codex,agy}
             # and were removed. copilot + vscode below still use the banner path.
             #
-            # Pack-feeder inputs: this standalone Edge never instantiates a
-            # pack's own default/inputs.yml Sources (live-verified — the worker
-            # only initializes worker-level inputs), and QuickConnecting into
+            # Pack-feeder inputs: Edge runs a pack's own Sources only when the
+            # contents of its default/ sit directly in the pack directory. These
+            # packs keep the archive layout, where the worker only initializes
+            # worker-level inputs, and QuickConnecting into
             # `pack:<id>` ships events UNPROCESSED (the pack-internal routing
             # layer never loads here; the live API serves every pack a
             # fallback filter:true -> pipeline:main route). So the pack file
@@ -590,6 +524,10 @@ in
         '';
         "outputs.yml" = ''
           outputs:
+            # Events from a pack's own Routes leave through this Destination.
+            default:
+              type: default
+              defaultId: cribl_stream
             cribl_stream:
               type: tcpjson
               # Homelab syslog CNAME for the Cribl Stream workers, service port 10300.

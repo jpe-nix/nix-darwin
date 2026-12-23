@@ -45,6 +45,13 @@
       "enabled": false
     },
     {
+      // hosts/common/cribl.nix reads the wired-memory command from this pack's
+      // 0.2.x archive; later releases do not ship it.
+      "matchDatasources": ["github-releases"],
+      "matchPackageNames": ["jpe-cribl/cc-edge-macos-power-thermal-io"],
+      "allowedVersions": "<0.3.0"
+    },
+    {
       // Upstream Hermes Agent releases are reviewed before they merge.
       "matchDatasources": ["github-releases"],
       "matchPackageNames": ["NousResearch/hermes-agent"],

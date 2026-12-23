@@ -4,6 +4,11 @@ SCRIPT_UNDER_TEST="$BATS_TEST_DIRNAME/../../modules/darwin/scripts/alf-allow-app
 CURRENT=/nix/store/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-caddy-2.11.7/bin/caddy
 STALE=/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-caddy-2.11.4/bin/caddy
 OTHER=/nix/store/cccccccccccccccccccccccccccccccc-macmon-0.10.0/bin/macmon
+BLOCKED=/nix/store/dddddddddddddddddddddddddddddddd-nginx-1.27.4/bin/nginx
+MISSING=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-postgres-16.9/bin/postgres
+# The real socketfilterfw prints a space after the path in --listapps output;
+# emit it at runtime because the trailing-whitespace hook strips literal ones.
+SPACE=' '
 
 setup() {
   export ALF_SOCKETFILTERFW="$BATS_TEST_TMPDIR/socketfilterfw"
@@ -22,16 +27,16 @@ STUB
   cat >"$ALF_LISTAPPS" <<EOF
 ALF: total number of apps = 4
 
-1 : /usr/bin/nc
+1 : /usr/bin/nc$SPACE
  	 (Allow incoming connections)
 
-2 : $STALE
+2 : $STALE$SPACE
  	 (Allow incoming connections)
 
-3 : $OTHER
+3 : $OTHER$SPACE
  	 (Allow incoming connections)
 
-4 : $CURRENT
+4 : $CURRENT$SPACE
  	 (Allow incoming connections)
 EOF
 }
@@ -50,8 +55,7 @@ EOF
   run bash "$SCRIPT_UNDER_TEST" "$CURRENT" "$STALE" "$OTHER"
 
   [ "$status" -eq 0 ]
-  ! grep -q -- '--remove' "$ALF_CALL_LOG"
-  [ "$(grep -c -- '--add' "$ALF_CALL_LOG")" -eq 3 ]
+  [ ! -s "$ALF_CALL_LOG" ]
 }
 
 @test "a path outside the store removes nothing" {
@@ -60,6 +64,25 @@ EOF
   [ "$status" -eq 0 ]
   ! grep -q -- '--remove' "$ALF_CALL_LOG"
   grep -Fqx -- "--add $BATS_TEST_TMPDIR/uv/bin/caddy" "$ALF_CALL_LOG"
+}
+
+@test "only calls the firewall for apps missing or blocked in the list" {
+  cat >"$ALF_LISTAPPS" <<EOF
+ALF: total number of apps = 2
+
+1 : $CURRENT$SPACE
+ 	 (Allow incoming connections)
+
+2 : $BLOCKED$SPACE
+ 	 (Block incoming connections)
+EOF
+
+  run bash "$SCRIPT_UNDER_TEST" "$CURRENT" "$BLOCKED" "$MISSING"
+
+  [ "$status" -eq 0 ]
+  [ "$(cat "$ALF_CALL_LOG")" = "--unblockapp $BLOCKED
+--add $MISSING
+--unblockapp $MISSING" ]
 }
 
 @test "cluster-alf-allow passes every uv interpreter to alf-allow-apps" {
@@ -81,14 +104,23 @@ EOF
 
 @test "a failed removal is reported as not removed" {
   printf '#!%s\nprintf "%%s\\n" "$*" >>"$ALF_CALL_LOG"\n[ "$1" = --listapps ] && cat "$ALF_LISTAPPS"\n[ "$1" != --remove ]\n' "$BASH" >"$ALF_SOCKETFILTERFW"
+  cat >"$ALF_LISTAPPS" <<EOF
+ALF: total number of apps = 2
+
+1 : $CURRENT$SPACE
+ 	 (Block incoming connections)
+
+2 : $STALE$SPACE
+ 	 (Allow incoming connections)
+EOF
 
   run bash "$SCRIPT_UNDER_TEST" "$CURRENT"
 
   [ "$status" -eq 0 ]
   [[ $output == *"could not remove stale $STALE"* ]]
   [[ $output != *"removed stale $STALE"* ]]
-  grep -Fqx -- "--add $CURRENT" "$ALF_CALL_LOG"
   grep -Fqx -- "--unblockapp $CURRENT" "$ALF_CALL_LOG"
+  ! grep -q -- '--add' "$ALF_CALL_LOG"
 }
 
 @test "a failing firewall call does not stop the remaining apps" {
