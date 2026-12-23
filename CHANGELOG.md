@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.56.0](https://github.com/jpe-nix/nix-darwin/compare/v4.55.4...v4.56.0) (2026-12-23)
+
+
+### Features
+
+* **cribl:** let packs run their own Sources on the Macs ([#3605](https://github.com/jpe-nix/nix-darwin/issues/3605)) ([8c0eec4](https://github.com/jpe-nix/nix-darwin/commit/8c0eec4e6d42b83e2a0fe73a71b13c7067fac1b4))
+
+
+### Bug Fixes
+
+* **alf-allow-apps:** only call the firewall for apps missing or blocked ([#3604](https://github.com/jpe-nix/nix-darwin/issues/3604)) ([135e033](https://github.com/jpe-nix/nix-darwin/commit/135e0336551ace6552a6511479dee5f8c103d808))
+
 ## [4.55.4](https://github.com/jpe-nix/nix-darwin/compare/v4.55.3...v4.55.4) (2026-12-22)
 
 
