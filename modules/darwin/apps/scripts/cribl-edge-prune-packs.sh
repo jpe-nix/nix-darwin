@@ -22,9 +22,10 @@ for marker in "$DATA_DIR"/default/*/.nix-store-path; do
   done
 
   if [ -f "$REGISTRY" ]; then
-    # Written in place, which keeps the file's owner and mode.
-    updated=$(jq --arg n "$name" 'del(.dependencies[$n]?)' "$REGISTRY")
-    printf '%s\n' "$updated" > "$REGISTRY"
+    # The copy keeps the owner and mode; Edge never sees a half-written file.
+    cp -p "$REGISTRY" "$REGISTRY.tmp"
+    jq --arg n "$name" 'del(.dependencies[$n]?)' "$REGISTRY" > "$REGISTRY.tmp"
+    mv "$REGISTRY.tmp" "$REGISTRY"
   fi
   rm -rf "$pack_dir"
   echo "[cribl-edge-prune-packs] removed $name"

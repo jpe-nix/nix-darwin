@@ -214,7 +214,7 @@ in
       ${./scripts/cribl-edge-activate.sh} "${cfg.dataDir}" "${cfg.serviceUser}:${cfg.serviceGroup}" "${cfg.mode}"
       ${lib.optionalString (cfg.mode == "standalone") standaloneConfigInstall}
       /bin/rm -f "${cfg.dataDir}/logs/cribl-stdout.log"
-      ${prunePacksScript}/bin/cribl-prune-packs ${cfg.dataDir} ${lib.concatStringsSep " " (lib.attrNames cfg.packs)}
+      ${prunePacksScript}/bin/cribl-prune-packs "${cfg.dataDir}" ${lib.escapeShellArgs (lib.attrNames cfg.packs)}
       ${lib.optionalString (cfg.packs != { }) (
         lib.concatStringsSep "\n" (
           lib.mapAttrsToList (name: src: ''
