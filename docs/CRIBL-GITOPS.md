@@ -83,7 +83,8 @@ fleet identity remains recoverable.
 
 Packs deploy declaratively via `programs.cribl-edge.packs` (GitHub-released
 `.crbl` archives pinned by hash). Standalone config and packs compose: instance
-config under `local/edge/`, packs under `default/<pack-name>/`.
+config under `local/edge/`, packs under `default/<pack-name>/`. A pack that is
+no longer declared is removed at the next activation.
 
 A standalone Edge runs a pack's own Sources and Routes when the contents of the
 pack's `default/` folder sit directly in the pack directory, beside
