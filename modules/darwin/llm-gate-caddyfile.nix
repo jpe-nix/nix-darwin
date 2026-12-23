@@ -39,6 +39,16 @@ pkgs.writeText "llm-gate.Caddyfile" ''
       output file ${cfg.logDir}/access.json
       format json
     }
+    # Status probe without a token: this method and exact path only. It has its
+    # own upstream connections, so running generations never delay it.
+    @health {
+      method GET
+      path /health
+    }
+    handle @health {
+      rewrite * /health
+      reverse_proxy 127.0.0.1:${toString cfg.apiUpstreamPort}
+    }
     @unauthorized not header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"
     respond @unauthorized 401
     reverse_proxy 127.0.0.1:${toString cfg.apiUpstreamPort} {
