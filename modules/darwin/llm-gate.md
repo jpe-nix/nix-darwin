@@ -11,6 +11,10 @@ server stays bound to 127.0.0.1; this Caddy front terminates TLS on the host's
 LAN address and enforces a bearer token (the OpenAI `api_key` field, native in
 every consumer). It is the only network path to the model port.
 
+One request needs no token: `GET /health` on the API site, for status checks. It
+answers 200 when the model server is ready, 503 while it loads its models, and
+502 when it is not running. Every other method and path answers 401.
+
 API-only: the chat UI moved to the single cluster-hosted Open WebUI, so this
 gate no longer fronts a local web UI. `extraHostnames` lets the one API site
 also answer for service aliases (e.g. an `llm-large.<subdomain>` CNAME) so the

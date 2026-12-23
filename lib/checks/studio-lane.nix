@@ -29,6 +29,19 @@ let
     else
       findArgValue flag (builtins.tail values);
   caddyfile = findArgValue "--config" args;
+  # The same template on loopback ports without TLS, for the live auth probe.
+  probeCaddyfile = import ../../modules/darwin/llm-gate-caddyfile.nix {
+    inherit pkgs;
+    cfg = gate // {
+      logDir = ".";
+      apiUpstreamPort = 18427;
+    };
+    apiSiteAddresses = "http://127.0.0.1:18434";
+    bindDirective = "";
+    tlsDirective = "";
+    requestBodyDirective = "";
+    clusterSite = "";
+  };
   # The Qwen resident runs oMLX under mlx-model-server; MiMo has its own static agent.
   qwenServerArgs = home.launchd.agents.mlx-model-server.config.ProgramArguments;
   mimoServerArgs = home.launchd.agents.mlx-static-resident-mimo-9b.config.ProgramArguments;
@@ -92,11 +105,38 @@ assert
     }
   ];
 assert lib.hasInfix expectedSourceRule sourceProbeAnchor;
-pkgs.runCommand "check-studio-lane" { nativeBuildInputs = [ pkgs.gnugrep ]; } ''
-  grep -Fq 'header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"' ${caddyfile}
-  grep -Fq 'respond @unauthorized 401' ${caddyfile}
-  grep -Fq 'reverse_proxy 127.0.0.1:${toString gate.apiUpstreamPort}' ${caddyfile}
-  grep -Fq 'versions 1.1' ${caddyfile}
-  grep -Fq 'max_conns_per_host ${toString gate.apiMaxUpstreamConnections}' ${caddyfile}
-  touch $out
-''
+pkgs.runCommand "check-studio-lane"
+  {
+    nativeBuildInputs = [
+      pkgs.caddy
+      pkgs.curl
+      pkgs.gnugrep
+    ];
+    __darwinAllowLocalNetworking = true;
+  }
+  ''
+    grep -Fq 'header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"' ${caddyfile}
+    grep -Fq 'respond @unauthorized 401' ${caddyfile}
+    grep -Fq 'reverse_proxy 127.0.0.1:${toString gate.apiUpstreamPort}' ${caddyfile}
+    grep -Fq 'versions 1.1' ${caddyfile}
+    grep -Fq 'max_conns_per_host ${toString gate.apiMaxUpstreamConnections}' ${caddyfile}
+
+    export HOME=$PWD LLM_LARGE_BEARER_TOKEN=probe
+    caddy respond --listen 127.0.0.1:18427 & upstream=$!
+    caddy run --adapter caddyfile --config ${probeCaddyfile} & proxy=$!
+    trap 'kill $upstream $proxy' EXIT
+    expect() {
+      want=$1
+      shift
+      got=$(curl -s -o /dev/null -w '%{http_code}' --path-as-is --retry 20 --retry-delay 1 --retry-connrefused "$@")
+      [ "$got" = "$want" ] || { echo "expected $want, got $got: $*"; exit 1; }
+    }
+    base=http://127.0.0.1:18434
+    expect 200 $base/health
+    expect 401 -X POST $base/health
+    expect 401 $base/health/
+    expect 401 $base/health/../v1/models
+    expect 401 $base/v1/models
+    expect 200 -H 'Authorization: Bearer probe' $base/v1/models
+    touch $out
+  ''
