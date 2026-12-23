@@ -15,5 +15,5 @@ permissions:
 
 jobs:
   sweep:
-    uses: JacobPEvans/.github-ai/.github/workflows/issue-sweeper.yml@v2
+    uses: JacobPEvans/.github-ai/.github/workflows/issue-sweeper.yml@v4
     secrets: inherit
