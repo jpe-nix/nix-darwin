@@ -533,7 +533,9 @@ in
               # Homelab syslog CNAME for the Cribl Stream workers, service port 10300.
               host: ${userConfig.logging.syslog.server}
               port: 10300
-              pqEnabled: true
+              # Edge drops pack events while this connection is down, unless the queue is always on.
+              onBackpressure: queue
+              pqMode: always
             # Dedicated LLM service ports (Stream routes/enriches off the
             # port). Same syslog CNAME; cribl_gate idles without its input.
             # cribl_llm also idles for now: its :10321 frontend is not yet
@@ -544,12 +546,12 @@ in
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
               port: 10321
-              pqEnabled: true
+              onBackpressure: queue
             cribl_gate:
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
               port: 10322
-              pqEnabled: true
+              onBackpressure: queue
             # Per-AI-CLI service ports (one port per CLI so Stream keys
             # routing/enrichment off the frontend). Same syslog CNAME as
             # cribl_stream; PQ buffers locally until each frontend is live.
@@ -557,7 +559,7 @@ in
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
               port: 10312
-              pqEnabled: true
+              onBackpressure: queue
               pipeline: transcript_mask
             ${lib.optionalString (agentQuotaWriteUrl != null) ''
               # Prometheus remote-write destination for Codex quota gauges.
@@ -570,7 +572,7 @@ in
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
               port: 10313
-              pqEnabled: true
+              onBackpressure: queue
               pipeline: transcript_mask
             # The copilot destination is removed with its input: nothing feeds
             # it, and a persistent-queue output with no source is a place for
@@ -581,13 +583,13 @@ in
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
               port: 10315
-              pqEnabled: true
+              onBackpressure: queue
               pipeline: transcript_mask
             cribl_claude:
               type: tcpjson
               host: ${userConfig.logging.syslog.server}
               port: 10311
-              pqEnabled: true
+              onBackpressure: queue
               pipeline: transcript_mask
         '';
       }
