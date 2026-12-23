@@ -27,7 +27,7 @@
     stripRoot = false;
   };
   cc-edge-macos-power-thermal-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/releases/download/v0.2.0/cc-edge-macos-power-thermal-io-0.2.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/releases/download/v0.3.0/cc-edge-macos-power-thermal-io-0.3.0.crbl";
     extension = "tar.gz";
     hash = "sha256-kj3EBCdIcjTmsNwuJpzOwzP0QpjGgVR0rf4BfCrORAk=";
     stripRoot = false;
