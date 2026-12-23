@@ -29,7 +29,7 @@ Minimal nix-darwin configuration with home-manager for macOS system management.
 
 ## Configuration Structure
 
-See [CLAUDE.md](CLAUDE.md) for complete directory structure with all files and descriptions.
+See [ARCHITECTURE.md](ARCHITECTURE.md#directory-structure) for complete directory structure with all files and descriptions.
 
 ## Issues Solved
 
