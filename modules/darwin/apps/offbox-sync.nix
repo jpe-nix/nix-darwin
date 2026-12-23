@@ -22,15 +22,16 @@
 #
 # sqlite3_rsync compares the whole database on both sides, so a job whose
 # source has not changed since its last successful run still pays the full
-# comparison every interval. The runner keeps a marker per job in the log
-# folder, stamped with the START time of the last run that exited 0, so a write
-# during a run counts as new on the next one. A WAL-mode database appends rows
-# to the side file SOURCE-wal and leaves the main file's own time alone until a
-# checkpoint, so the marker must be newer than both SOURCE and SOURCE-wal for a
-# skip. A skip emits status "ok" with the detail "source unchanged": an alert
-# outside this repo counts only status "ok" as a healthy run, and would report
-# a job that has been quiet for days. A missing marker or source just runs the
-# job.
+# comparison every interval. The runner keeps a marker per job, stamped with
+# the START time of the last run that exited 0 (so a write during a run
+# counts as new), and skips while it is newer than both SOURCE and SOURCE-wal:
+# WAL writes leave the main file's own time alone until a checkpoint. A
+# missing marker or source just runs the job. A skip emits status "ok" with
+# detail "source unchanged": an alert outside this repo counts only status
+# "ok" as healthy. A skip is allowed only while the marker is less than a day
+# old, because the target's copy can be lost or damaged while the source stays
+# unchanged; at least once a day the job runs the full comparison and renews
+# the marker.
 #
 # WHY THE AGENT IS DECLARED HERE AND NOT INSTALLED BY A SCRIPT
 #
@@ -227,15 +228,14 @@ let
       ${
         if job.engine == "sqlite3_rsync" then
           ''
-            # A WAL-mode source appends to SOURCE-wal without touching the
-            # main file's time, so both must be older than the marker; the
-            # marker carries the last run's start time, so a write during the
-            # run still counts as new (module header). -nt is false when the
-            # marker is missing, so that case needs no test of its own.
+            # Marker must beat SOURCE, SOURCE-wal, and the one-day age limit,
+            # so a full comparison still runs daily (module header). -nt is
+            # false when the marker is missing.
             start_t=$(date +%Y%m%d%H%M.%S)
             marker="$LOG/${job.name}.marker"
             src=${lib.escapeShellArg job.source}
-            if [ -f "$src" ] && [ "$marker" -nt "$src" ] && [ "$marker" -nt "$src-wal" ]; then
+            if [ -f "$src" ] && [ "$marker" -nt "$src" ] && [ "$marker" -nt "$src-wal" ] && \
+              [ -n "$(/usr/bin/find "$marker" -mmin -1440 2>/dev/null)" ]; then
               rc=0; detail="source unchanged"
             else
               ${sqliteRsyncArgs job} >> "$LOG/${job.name}.log" 2>&1
