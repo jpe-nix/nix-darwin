@@ -1,6 +1,11 @@
 # mac-studio nix-prebuild
 
-{ lib, hostConfig, ... }:
+{
+  lib,
+  hostConfig,
+  launchdTrampolineArgs,
+  ...
+}:
 
 let
   userConfig = import ../../lib/user-config.nix;
@@ -19,9 +24,12 @@ in
   # default profile; nothing links it into /run/current-system/sw/bin). A
   # program path that does not exist makes launchd fail the spawn with
   # EX_CONFIG and the agent never runs.
+  #
+  # launchd starts the named trampoline, which starts nix, because launchd
+  # refuses this binary as a job's first program.
   launchd.user.agents.nix-prebuild.serviceConfig = {
     Label = "com.nix-darwin.nix-prebuild";
-    ProgramArguments = [
+    ProgramArguments = launchdTrampolineArgs "nix-prebuild" [
       "/nix/var/nix/profiles/default/bin/nix"
       "build"
       "github:jpe-nix/nix-darwin?ref=v4#darwinConfigurations.${hostConfig.hostName}.system"
@@ -31,7 +39,7 @@ in
     StartCalendarInterval = [
       {
         Hour = 4;
-        Minute = 30;
+        Minute = 37;
       }
     ];
     ProcessType = "Background";
