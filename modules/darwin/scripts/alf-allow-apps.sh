@@ -22,7 +22,9 @@ listapps=$("$SFW" --listapps) || true
 declare -A state=()
 current=""
 while IFS= read -r line; do
-  if [[ $line =~ ^[0-9]+[[:space:]]*:[[:space:]]*(.+)$ ]]; then
+  # The real tool prints a trailing space after each path; capture the path
+  # without it, but keep spaces inside the path.
+  if [[ $line =~ ^[0-9]+[[:space:]]*:[[:space:]]*(.*[^[:space:]])[[:space:]]*$ ]]; then
     current=${BASH_REMATCH[1]}
   elif [[ -n $current && $line =~ \((Allow|Block)[[:space:]]+incoming ]]; then
     state[$current]=${BASH_REMATCH[1]}

@@ -6,6 +6,9 @@ STALE=/nix/store/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-caddy-2.11.4/bin/caddy
 OTHER=/nix/store/cccccccccccccccccccccccccccccccc-macmon-0.10.0/bin/macmon
 BLOCKED=/nix/store/dddddddddddddddddddddddddddddddd-nginx-1.27.4/bin/nginx
 MISSING=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-postgres-16.9/bin/postgres
+# The real socketfilterfw prints a space after the path in --listapps output;
+# emit it at runtime because the trailing-whitespace hook strips literal ones.
+SPACE=' '
 
 setup() {
   export ALF_SOCKETFILTERFW="$BATS_TEST_TMPDIR/socketfilterfw"
@@ -24,16 +27,16 @@ STUB
   cat >"$ALF_LISTAPPS" <<EOF
 ALF: total number of apps = 4
 
-1 : /usr/bin/nc
+1 : /usr/bin/nc$SPACE
  	 (Allow incoming connections)
 
-2 : $STALE
+2 : $STALE$SPACE
  	 (Allow incoming connections)
 
-3 : $OTHER
+3 : $OTHER$SPACE
  	 (Allow incoming connections)
 
-4 : $CURRENT
+4 : $CURRENT$SPACE
  	 (Allow incoming connections)
 EOF
 }
@@ -65,10 +68,10 @@ EOF
   cat >"$ALF_LISTAPPS" <<EOF
 ALF: total number of apps = 2
 
-1 : $CURRENT
+1 : $CURRENT$SPACE
  	 (Allow incoming connections)
 
-2 : $BLOCKED
+2 : $BLOCKED$SPACE
  	 (Block incoming connections)
 EOF
 
@@ -102,10 +105,10 @@ EOF
   cat >"$ALF_LISTAPPS" <<EOF
 ALF: total number of apps = 2
 
-1 : $CURRENT
+1 : $CURRENT$SPACE
  	 (Block incoming connections)
 
-2 : $STALE
+2 : $STALE$SPACE
  	 (Allow incoming connections)
 EOF
 
