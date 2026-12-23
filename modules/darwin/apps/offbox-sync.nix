@@ -18,6 +18,16 @@
 # target is a FAILURE: non-zero exit, and a fact with status="misconfigured".
 # Silence must never be indistinguishable from success.
 #
+# WHY AN UNCHANGED SQLITE SOURCE IS SKIPPED
+#
+# sqlite3_rsync compares the whole database on both sides, so a job whose
+# source file has not changed since its last successful run still pays the
+# full comparison every interval. The runner keeps a marker per job in the
+# log folder, stamped with the START time of the last run that exited 0, and
+# skips the job while the source is no newer than the marker — a write during
+# a run therefore counts as new on the next one. A skip still emits a fact
+# with status "unchanged"; a missing marker or source just runs the job.
+#
 # WHY THE AGENT IS DECLARED HERE AND NOT INSTALLED BY A SCRIPT
 #
 # A launchd plist written by an installer points into /nix/store without being
@@ -212,18 +222,35 @@ let
       ${
         if job.engine == "sqlite3_rsync" then
           ''
-            ${sqliteRsyncArgs job} >> "$LOG/${job.name}.log" 2>&1
-            rc=$?
+            # Skip while the source is no newer than the marker left by the
+            # last successful run; the marker carries that run's start time,
+            # so a write during the run still counts as new (module header).
+            start_t=$(date +%Y%m%d%H%M.%S)
+            marker="$LOG/${job.name}.marker"
+            skipped=0
+            if [ -f "$marker" ] && [ -f ${lib.escapeShellArg job.source} ] && ! [ ${lib.escapeShellArg job.source} -nt "$marker" ]; then
+              skipped=1
+            fi
+            if [ "$skipped" -eq 0 ]; then
+              ${sqliteRsyncArgs job} >> "$LOG/${job.name}.log" 2>&1
+              rc=$?
+            else
+              rc=0
+            fi
           ''
         else
           ''
+            skipped=0
             ${pkgs.rclone}/bin/rclone ${mkJobArgs job} >> "$LOG/${job.name}.log" 2>&1
             rc=$?
           ''
       }
       dur=$(( $(date +%s) - start ))
-      if [ "$rc" -eq 0 ]; then
+      if [ "$skipped" -eq 1 ]; then
+        emit "${job.name}" "unchanged" "$dur" "source unchanged"
+      elif [ "$rc" -eq 0 ]; then
         emit "${job.name}" "ok" "$dur" ""
+        ${if job.engine == "sqlite3_rsync" then ''touch -t "$start_t" "$marker"'' else ""}
       else
         emit "${job.name}" "fail" "$dur" "${
           if job.engine == "sqlite3_rsync" then "sqlite3_rsync" else "rclone"
