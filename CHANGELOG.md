@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.59.1](https://github.com/jpe-nix/nix-darwin/compare/v4.59.0...v4.59.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cribl:** turn on the disk queue for the Edge Destinations ([#3619](https://github.com/jpe-nix/nix-darwin/issues/3619)) ([2fe2f2c](https://github.com/jpe-nix/nix-darwin/commit/2fe2f2c9632aa9c0a05809ecde0e90ab1d72ce9d))
+
 ## [4.59.0](https://github.com/jpe-nix/nix-darwin/compare/v4.58.0...v4.59.0) (2026-12-23)
 
 
