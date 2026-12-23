@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.57.0](https://github.com/jpe-nix/nix-darwin/compare/v4.56.0...v4.57.0) (2026-12-23)
+
+
+### Features
+
+* **offbox-sync:** skip sqlite3_rsync jobs while the source is unchanged ([#3609](https://github.com/jpe-nix/nix-darwin/issues/3609)) ([bc7d0d2](https://github.com/jpe-nix/nix-darwin/commit/bc7d0d21fd055561cc9b07a5fc145af93edcc1cc))
+
 ## [4.56.0](https://github.com/jpe-nix/nix-darwin/compare/v4.55.4...v4.56.0) (2026-12-23)
 
 
