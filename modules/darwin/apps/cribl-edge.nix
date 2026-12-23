@@ -50,6 +50,12 @@ let
     text = builtins.readFile ./scripts/cribl-edge-deploy-pack.sh;
   };
 
+  prunePacksScript = pkgs.writeShellApplication {
+    name = "cribl-prune-packs";
+    runtimeInputs = [ pkgs.jq ];
+    text = builtins.readFile ./scripts/cribl-edge-prune-packs.sh;
+  };
+
   # Same shape as deployPackScript above: the .sh IS the program, not a payload
   # a second store script execs. writeShellApplication supplies bash + a
   # coreutils PATH and runs shellcheck over it; arguments come from the launchd
@@ -208,6 +214,7 @@ in
       ${./scripts/cribl-edge-activate.sh} "${cfg.dataDir}" "${cfg.serviceUser}:${cfg.serviceGroup}" "${cfg.mode}"
       ${lib.optionalString (cfg.mode == "standalone") standaloneConfigInstall}
       /bin/rm -f "${cfg.dataDir}/logs/cribl-stdout.log"
+      ${prunePacksScript}/bin/cribl-prune-packs "${cfg.dataDir}" ${lib.escapeShellArgs (lib.attrNames cfg.packs)}
       ${lib.optionalString (cfg.packs != { }) (
         lib.concatStringsSep "\n" (
           lib.mapAttrsToList (name: src: ''
