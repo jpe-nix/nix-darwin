@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.60.0](https://github.com/jpe-nix/nix-darwin/compare/v4.59.2...v4.60.0) (2026-12-23)
+
+
+### Features
+
+* **agent:** qwen-code-qwencloud run j-46429aeeceb4cb28 ([fa074a7](https://github.com/jpe-nix/nix-darwin/commit/fa074a761c3d109515d2d1268a06a7fa6e3db8af))
+
+
+### Bug Fixes
+
+* **nix-prebuild:** start the job through the launchd wrapper ([#3625](https://github.com/jpe-nix/nix-darwin/issues/3625)) ([fa074a7](https://github.com/jpe-nix/nix-darwin/commit/fa074a761c3d109515d2d1268a06a7fa6e3db8af))
+
 ## [4.59.2](https://github.com/jpe-nix/nix-darwin/compare/v4.59.1...v4.59.2) (2026-12-23)
 
 
