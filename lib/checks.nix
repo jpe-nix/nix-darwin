@@ -128,6 +128,7 @@ in
           test_cluster_maintenance_window.bats \
           test_comin_confirmer.bats \
           test_cribl_llm_classifier.bats \
+          test_cribl_prune_packs.bats \
           test_cribl_session_mask.bats \
           test_dock_apps_present.bats \
           test_hm_collision_clear.bats \
