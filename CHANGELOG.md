@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.59.2](https://github.com/jpe-nix/nix-darwin/compare/v4.59.1...v4.59.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **cribl-edge:** remove packs that are no longer declared ([#3622](https://github.com/jpe-nix/nix-darwin/issues/3622)) ([8126c7f](https://github.com/jpe-nix/nix-darwin/commit/8126c7f005349cb1c66bdf0bd970a51e6cb75111))
+
 ## [4.59.1](https://github.com/jpe-nix/nix-darwin/compare/v4.59.0...v4.59.1) (2026-12-23)
 
 
