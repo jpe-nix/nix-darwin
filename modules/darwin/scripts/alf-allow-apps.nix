@@ -2,5 +2,6 @@
 { pkgs }:
 pkgs.writeShellApplication {
   name = "alf-allow-apps";
+  runtimeInputs = [ pkgs.coreutils ];
   text = builtins.readFile ./alf-allow-apps.sh;
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.61.1](https://github.com/jpe-nix/nix-darwin/compare/v4.61.0...v4.61.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **macmon:** install macmon outside the store's hard links ([#3635](https://github.com/jpe-nix/nix-darwin/issues/3635)) ([044f329](https://github.com/jpe-nix/nix-darwin/commit/044f3297cd25a8f7f902067d02e3637e891703b2))
+
 ## [4.61.0](https://github.com/jpe-nix/nix-darwin/compare/v4.60.1...v4.61.0) (2026-12-24)
 
 

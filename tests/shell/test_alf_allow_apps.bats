@@ -58,12 +58,21 @@ EOF
   [ ! -s "$ALF_CALL_LOG" ]
 }
 
+@test "a symlink is allowed under the path it points to" {
+  ln -s "$CURRENT" "$BATS_TEST_TMPDIR/caddy"
+
+  run bash "$SCRIPT_UNDER_TEST" "$BATS_TEST_TMPDIR/caddy"
+
+  [ "$status" -eq 0 ]
+  grep -Fqx -- "--add $CURRENT" "$ALF_CALL_LOG"
+}
+
 @test "a path outside the store removes nothing" {
   run bash "$SCRIPT_UNDER_TEST" "$BATS_TEST_TMPDIR/uv/bin/caddy"
 
   [ "$status" -eq 0 ]
   ! grep -q -- '--remove' "$ALF_CALL_LOG"
-  grep -Fqx -- "--add $BATS_TEST_TMPDIR/uv/bin/caddy" "$ALF_CALL_LOG"
+  grep -Fqx -- "--add $(realpath -m "$BATS_TEST_TMPDIR/uv/bin/caddy")" "$ALF_CALL_LOG"
 }
 
 @test "only calls the firewall for apps missing or blocked in the list" {
