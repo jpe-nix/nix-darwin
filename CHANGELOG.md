@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.60.1](https://github.com/jpe-nix/nix-darwin/compare/v4.60.0...v4.60.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **containers:** end the runtime agent at once for other accounts ([#3629](https://github.com/jpe-nix/nix-darwin/issues/3629)) ([dba2abc](https://github.com/jpe-nix/nix-darwin/commit/dba2abc4d19c119328d829ca9ceb0141a05011e8))
+
 ## [4.60.0](https://github.com/jpe-nix/nix-darwin/compare/v4.59.2...v4.60.0) (2026-12-23)
 
 
