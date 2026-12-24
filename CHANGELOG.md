@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.64.0](https://github.com/jpe-nix/nix-darwin/compare/v4.63.0...v4.64.0) (2026-12-24)
+
+
+### Features
+
+* **cribl:** collect the port and link messages of macOS ([#3645](https://github.com/jpe-nix/nix-darwin/issues/3645)) ([954cba3](https://github.com/jpe-nix/nix-darwin/commit/954cba30d07614d517cc4605c110468dd8f455e1))
+
+
+### Bug Fixes
+
+* **cluster:** use the same GPU memory limit on both Macs ([#3647](https://github.com/jpe-nix/nix-darwin/issues/3647)) ([ffeaf27](https://github.com/jpe-nix/nix-darwin/commit/ffeaf270610542f65be49bf398e6621a5fd352b8))
+
 ## [4.63.0](https://github.com/jpe-nix/nix-darwin/compare/v4.62.0...v4.63.0) (2026-12-24)
 
 
