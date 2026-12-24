@@ -190,10 +190,9 @@ in
     clusterLinkPrep = lib.mkIf (hostConfig ? mlx && hostConfig.mlx ? clusterMode) {
       enable = true;
       role = hostConfig.mlx.clusterMode.role;
-      # GPU memory limit while both Macs share one model. The server keeps its normal limit; the
-      # workstation gives almost all of its memory, because its apps are closed then.
-      clusterWiredLimitMb =
-        if hostConfig.isServer then config.system.appleSiliconTunables.wiredLimitMb else 116000;
+      # GPU memory limit while both Macs share one model. It is the same on both, and MLX gives buffers
+      # back at 95 % of it, so four long prompts at once leave more than 10 GB free on each Mac.
+      clusterWiredLimitMb = 100 * 1024;
     };
     energy.wakeOnMagicPacket = lib.mkIf hostConfig.isServer (lib.mkDefault true); # Wake-on-LAN for a headless box
     appleSiliconTunables.energyMode = lib.mkIf hostConfig.isServer (lib.mkDefault "unmanaged"); # no High Power Mode on a desktop
