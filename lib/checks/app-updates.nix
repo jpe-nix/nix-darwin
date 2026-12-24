@@ -30,6 +30,9 @@ assert prefs."/Library/Preferences/com.apple.commerce".AutoUpdate;
 assert prefs."/Library/Preferences/com.apple.SoftwareUpdate".AutomaticCheckEnabled;
 assert prefs."/Library/Preferences/com.apple.SoftwareUpdate".AutomaticDownload;
 assert prefs."/Library/Preferences/com.apple.SoftwareUpdate".AutomaticallyInstallAppUpdates;
+assert builtins.all (
+  c: c.config.system.defaults.SoftwareUpdate.AutomaticallyInstallMacOSUpdates == false
+) (builtins.attrValues configs);
 assert !(workstation.environment.etc ? "sudoers.d/app-updates");
 assert !(workstation.launchd.user.agents ? app-store-upgrade);
 assert !(server.launchd.user.agents ? app-store-upgrade);

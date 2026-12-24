@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.62.0](https://github.com/jpe-nix/nix-darwin/compare/v4.61.1...v4.62.0) (2026-12-24)
+
+
+### Features
+
+* **cluster:** give mac-cluster its profile path and memory limits ([#3638](https://github.com/jpe-nix/nix-darwin/issues/3638)) ([8a70f78](https://github.com/jpe-nix/nix-darwin/commit/8a70f7826f93c8becc5349212f0e8e11a2b2719b))
+
 ## [4.61.1](https://github.com/jpe-nix/nix-darwin/compare/v4.61.0...v4.61.1) (2026-12-24)
 
 

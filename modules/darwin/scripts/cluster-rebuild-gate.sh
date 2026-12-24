@@ -16,8 +16,7 @@
 #
 # THERE IS NO OVERRIDE. No environment variable, no flag, no marker to delete.
 # Cluster teardown is the unlock, and teardown is a real action with real
-# consequences the operator should be taking deliberately: unplug the
-# Thunderbolt cable, or turn cluster mode off. An override would be used, and
+# consequences the operator should be taking deliberately: mac-cluster off. An override would be used, and
 # the domains it spent would not come back.
 #
 # A host is clustered when either of these holds:
@@ -48,7 +47,7 @@ armed_re='"armed"[[:space:]]*:[[:space:]]*(true|false)[[:space:]]*[,}]'
 
 refuse_link() {
   echo "cluster-rebuild-gate: REFUSING to activate — $1." >&2
-  echo "cluster-rebuild-gate: Unlock by running cluster-detach, which writes link-state down, then rebuild." >&2
+  echo "cluster-rebuild-gate: Unlock by running mac-cluster off, which writes link-state down, then rebuild." >&2
   echo "cluster-rebuild-gate: There is deliberately no override." >&2
   exit 1
 }
@@ -61,8 +60,8 @@ case "$rc" in
     echo "cluster-rebuild-gate: REFUSING to activate — a cluster rank is live on this host." >&2
     echo "cluster-rebuild-gate: Activating now would replace the stack this rank rendezvoused on and end the" >&2
     echo "cluster-rebuild-gate: cluster mid-session; re-forming costs RDMA protection domains a reboot alone returns." >&2
-    echo "cluster-rebuild-gate: Unlock by tearing the cluster down — unplug the Thunderbolt cable, or turn cluster" >&2
-    echo "cluster-rebuild-gate: mode off — then rebuild. There is deliberately no override." >&2
+    echo "cluster-rebuild-gate: Unlock by tearing the cluster down with mac-cluster off," >&2
+    echo "cluster-rebuild-gate: then rebuild. There is deliberately no override." >&2
     exit 1
     ;;
   1)

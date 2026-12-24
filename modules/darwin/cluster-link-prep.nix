@@ -4,9 +4,7 @@
 # JACCL's rendezvous parser is IPv4-only (verified 2026-07-11: every IPv6
 # form, including [::1]:port, fails with "Can't parse address"), so the link
 # uses role-derived synthetic IPv4 addresses. They are module-defined
-# defaults on a deliberately-non-LAN /24 — not site topology; the canonical
-# copy lives in nix-ai `programs.mlx.clusterMode.staticLinkIps` and these
-# defaults must match it.
+# defaults on a deliberately-non-LAN /24, not site topology.
 #
 # Everything is applied by one idempotent root pass, triggered at rebuild
 # (postActivation), at boot, and every 127 seconds (a LaunchDaemon). The
@@ -22,9 +20,9 @@
 #      services install no routes, so whichever port the cable lands in
 #      carries the address — moving the cable needs no config change.
 #
-# Manual `cluster-join` and `cluster-detach` apply the wired-memory ceiling
-# around rank start and stop; sysctl needs root, so this module emits
-# exact-value sudoers grants for those commands.
+# `mac-cluster` sets the wired-memory ceiling before a start and after a stop;
+# sysctl needs root, so this module emits exact-value sudoers grants for it.
+# It activates the Home Manager generation behind /etc/mac-cluster/home.
 
 {
   lib,
@@ -88,18 +86,9 @@ in
       default = null;
       example = 90000;
       description = ''
-        iogpu.wired_limit_mb to hold while a cluster rank is serving — sized
-        for this node's pipeline SHARD plus KV headroom, never the whole
-        pooled model, and low enough that the GUI working set stays unwirable.
-        A shard sized above this ceiling can wire out WindowServer.
-        `cluster-join` applies it before rank start and `cluster-detach` restores
-        the standalone value (appleSiliconTunables.wiredLimitMb, else the
-        macOS default), via the exact-value sudoers grants this module emits.
-        null = no grants and the lifecycle commands leave the sysctl unchanged.
-
-        Fed into nix-ai programs.mlx.clusterMode.wiredLimitMb by
-        hosts/common/home.nix so the manual lifecycle-command environment
-        carries CLUSTER_WIRED_LIMIT_MB — without that wiring the pin is inert.
+        iogpu.wired_limit_mb while this Mac shares a model with the other one.
+        `mac-cluster` sets it through the exact-value sudo rule this module emits;
+        null emits no rule.
       '';
     };
 
@@ -108,18 +97,16 @@ in
       readOnly = true;
       default = if tunables.enable then tunables.wiredLimitMb else 0;
       description = ''
-        Computed standalone-serving wired ceiling `cluster-detach` restores:
-        appleSiliconTunables.wiredLimitMb when that module is
-        enabled, else 0 (= macOS default ceiling). Read-only — the single
-        source consumed by BOTH the exact-value sudoers grant emitted here and
-        nix-ai programs.mlx.clusterMode.standaloneWiredLimitMb (wired in
-        hosts/common/home.nix), so the granted value and the value detach
-        restores can never drift.
+        iogpu.wired_limit_mb outside cluster mode: appleSiliconTunables.wiredLimitMb
+        when that module is enabled, else 0 (the macOS default).
       '';
     };
   };
 
   config = lib.mkIf cfg.enable {
+    environment.etc."mac-cluster/home".source =
+      config.home-manager.users.${userConfig.user.name}.home.activationPackage;
+
     # Exact-value grants only: a wildcard on the value would let any user
     # process wire arbitrary amounts (and sudoers globs can span spaces,
     # opening injection of additional sysctl assignments).
