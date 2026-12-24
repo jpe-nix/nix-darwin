@@ -178,19 +178,20 @@ in
               connections:
                 - pipeline: llm_logs
                   output: cribl_stream
-            # Clustered-mode logs (rank, lifecycle commands and the schedule's
-            # guard decisions, both hosts).
+            # Everything cluster mode writes to its log folder, on both hosts.
             # Same proven path and pipeline as in_llm_logs above; the "*/"
-            # lead on every pattern is the #1623 lesson.
+            # lead on every pattern is the #1623 lesson. Files that nothing
+            # has written to for three days are skipped.
             in_cluster_logs:
               type: file
               disabled: false
               mode: manual
               interval: 10
               path: ${userConfig.user.homeDir}/Library/Logs/mlx-cluster/
+              maxAgeDur: 3d
+              checkFileModTime: true
               filenames:
-                - "*/cluster-*.log"
-                - "*/schedule-*.log"
+                - "*/*.log"
               tailOnly: false
               sendToRoutes: false
               connections:
