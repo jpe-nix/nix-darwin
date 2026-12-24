@@ -83,21 +83,9 @@ in
     touch $out
   '';
 
-  # Run the BATS (Bash Automated Testing System) test suite
-  # Runs specific shell integration tests from tests/shell/
-  #
-  # THIS LIST DRIFTS, AND THE DRIFT IS SILENT. It is maintained by hand while
-  # the files it names live in a directory anyone can add to, so a new test is
-  # inert until someone remembers this line — nothing fails, nothing warns, the
-  # check just quietly covers less than it appears to. As of this commit four
-  # files on disk were absent from it, one of which is currently failing; that
-  # failure had gone unnoticed precisely because it never ran.
-  #
-  # The real fix is to glob tests/shell/*.bats so the list cannot disagree with
-  # the directory. That is deliberately NOT done here: globbing immediately
-  # turns those pre-existing failures red, which belongs in its own change with
-  # the failures actually fixed — not smuggled into an unrelated one, and
-  # certainly not "fixed" by excluding the file that fails.
+  # Run every BATS file directly in tests/shell. The files in tests/shell/darwin
+  # need macOS or a rendered host; ./checks/cluster-link-prep.nix and
+  # ./checks/claude-managed-settings.nix run them.
   shell-tests =
     pkgs.runCommand "check-shell-tests"
       {
@@ -118,27 +106,7 @@ in
       }
       ''
         cd ${src}
-        for f in \
-          test_alf_allow_apps.bats \
-          test_bats_framework.bats \
-          test_check_ci_invariants.bats \
-          test_check_file_sizes.bats \
-          test_cluster_rebuild_gate.bats \
-          test_cluster_maintenance_window.bats \
-          test_comin_confirmer.bats \
-          test_cribl_llm_classifier.bats \
-          test_cribl_prune_packs.bats \
-          test_cribl_session_mask.bats \
-          test_dock_apps_present.bats \
-          test_hm_collision_clear.bats \
-          test_openbao_run.bats \
-          test_pf_hardening_load.bats \
-          test_pf_hardening_trial.bats \
-          test_system_limits.bats \
-          test_validate_nix_before_all.bats \
-          test_verify_symlinks.bats; do
-          bats --print-output-on-failure tests/shell/$f
-        done
+        bats --print-output-on-failure tests/shell
         touch $out
       '';
 

@@ -38,6 +38,6 @@ pkgs.runCommand "check-claude-managed-settings"
   }
   ''
     cd ${src}
-    bats --print-output-on-failure tests/shell/test_claude_managed_plugins_check.bats
+    bats --print-output-on-failure tests/shell/darwin/test_claude_managed_plugins_check.bats
     touch "$out"
   ''

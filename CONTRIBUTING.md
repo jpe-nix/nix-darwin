@@ -129,10 +129,10 @@ Shell scripts in this repository are tested using **BATS** (Bash Automated Testi
 
 ```bash
 # Run all shell script tests
-./tests/run-shell-tests.sh
+bats tests/shell
 
-# Run tests matching a pattern
-bats tests/shell/test_*.bats
+# Run one file
+bats tests/shell/test_openbao_run.bats
 ```
 
 #### Writing New Tests
