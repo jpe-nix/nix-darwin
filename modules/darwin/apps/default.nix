@@ -20,7 +20,6 @@ _:
     ./macos-vm-runner.nix
     ./offbox-sync.nix
     ./openbao-run.nix
-    ./orbstack.nix
     ./raycast.nix
     ./screen-sharing.nix
     ./streamline-login.nix

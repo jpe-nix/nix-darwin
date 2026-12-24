@@ -4,8 +4,7 @@
 # programs.claude.brewCask names the cask: the host must declare it, and Nix
 # must not also install the claude-code package.
 #
-# Pass the REAL evaluated host configurations; lib/checks.nix receives
-# `darwinConfigurations = { }` and would pass vacuously.
+# Pass the REAL evaluated host configurations; lib/checks.nix receives none.
 { pkgs, configs }:
 let
   inherit (pkgs.lib)

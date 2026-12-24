@@ -55,7 +55,6 @@ in
     ./eslogger.nix
     ./apple-silicon-tunables.nix
     ./system-limits.nix
-    ./network-tuning.nix
     ./credential-residue-scan.nix # Reports loose credential material; never deletes
   ];
 

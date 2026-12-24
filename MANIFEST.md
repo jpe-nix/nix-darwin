@@ -250,7 +250,6 @@ Managed by nix-darwin modules but installed externally (not via nixpkgs or Homeb
 | Energy | `modules/darwin/energy.nix` | Power management (sleep/wake timers) |
 | Apple Silicon Tunables | `modules/darwin/apple-silicon-tunables.nix` | GPU wired limit, pmset perf, App Nap, Spotlight/TM excludes, Metal env |
 | Resource Limits | `modules/darwin/system-limits.nix` | `kern.maxfiles*` / `maxproc` + `launchctl limit maxfiles` (524288) |
-| Network Tuning | `modules/darwin/network-tuning.nix` | TCP/socket-buffer sysctls (exposed, off by default) |
 | Boot | `modules/darwin/boot-activation.nix` | Creates /run/current-system at boot |
 | Logging | `modules/darwin/logging.nix` | Syslog forwarding to remote server |
 | File Extensions | `modules/darwin/file-extensions.nix` | File type associations |

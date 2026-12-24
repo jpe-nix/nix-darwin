@@ -1,7 +1,7 @@
 # Shared darwin (system-level) configuration
 #
 # Imported by every host's default.nix. Holds host-agnostic system config and
-# consumes registry parameters (networking.hostName, OrbStack). Inference hosts
+# consumes registry parameters (networking.hostName). Inference hosts
 # (those that declare `mlx` in the registry) also get the shared MLX model-server Cribl
 # log-shipping pipeline (./cribl.nix) — it is identical across machines.
 # Host-specific system config — streamline-login lists, energy /
@@ -94,23 +94,6 @@ in
         "public.plain-text" = "com.microsoft.VSCode";
         "net.daringfireball.markdown" = "com.microsoft.VSCode";
       };
-    };
-
-    # --- OrbStack ---
-    # Container runtime as a system-level application on a dedicated APFS volume.
-    # Only configured when the host enables it (headless hosts may not).
-    # package.enable = false: OrbStack is installed via Homebrew cask (greedy) in
-    # modules/darwin/homebrew.nix — a real /Applications copy, so TCC permissions
-    # (Docker socket, Linux VM) persist across darwin-rebuild rather than breaking
-    # on every /nix/store path change.
-    # background.enable = false: `orb start` exits 0 in <1s; KeepAlive=true was
-    # throttle-respawning it into a runningboardd assertion flood. OrbStack.app
-    # manages its own startup.
-    # `enable or false` tolerates a host that omits `orbstack` entirely.
-    orbstack = lib.mkIf (hostConfig.orbstack.enable or false) {
-      enable = true;
-      package.enable = false;
-      background.enable = false;
     };
 
     # Dedicated APFS volumes for logical data separation. Every host gets the
@@ -222,7 +205,6 @@ in
         if hostConfig.isServer then config.system.appleSiliconTunables.wiredLimitMb else 116000;
     };
     energy.wakeOnMagicPacket = lib.mkIf hostConfig.isServer (lib.mkDefault true); # Wake-on-LAN for a headless box
-    networkTuning.enable = lib.mkIf hostConfig.isServer (lib.mkDefault true); # socket buffers for LAN serving
     appleSiliconTunables.energyMode = lib.mkIf hostConfig.isServer (lib.mkDefault "unmanaged"); # no High Power Mode on a desktop
   };
 
