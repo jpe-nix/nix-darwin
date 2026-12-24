@@ -81,8 +81,24 @@ let
         - pipeline: macos_process_lifecycle
           output: cribl_stream
   '';
+
+  # Application firewall, its network extension and the packet filter.
+  firewallRaw = ''
+    in_firewall_logs:
+      type: apple_unified_logs
+      disabled: false
+      interval: 60
+      predicate: >-
+        process == "socketfilterfw" OR subsystem == "com.apple.alf" OR subsystem == "com.apple.pf" OR
+        (subsystem == "com.apple.networkextension" AND category CONTAINS[c] "firewall")
+      sendToRoutes: false
+      connections:
+        - pipeline: firewall_logs
+          output: cribl_stream
+  '';
 in
 {
   unifiedLogs = indentInputFragment unifiedLogsRaw;
   eslogger = indentInputFragment esloggerRaw;
+  firewall = indentInputFragment firewallRaw;
 }
