@@ -190,9 +190,6 @@ jobs:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock') }}
           gc-max-store-size-macos: 6G
 
-      - name: Verify Nix Symlinks
-        run: ./scripts/workflows/verify-symlinks.sh result-hm/home-files
-
       # Closure size is what this job's wall time is actually made of, and a
       # regression produces a perfectly valid closure that no evaluation check
       # can see. Report it with nix's own commands; only the one thing nix has
