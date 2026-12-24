@@ -57,32 +57,12 @@
     # prevent, and the shape that let mac-studio admit 4 while claiming 1.
     # This host wants the base value, so it says nothing and inherits it.
 
-    # Clustered mode: this Mac is rank 0, coordinator, and HTTP endpoint. It
-    # drives the Mac Studio worker over SSH when the Thunderbolt cable is in.
-    # Off: nix-ai's catalog holds no model that is eligible for the cluster.
+    # Cluster mode: this Mac runs the server and drives the worker over SSH.
+    # The apps and agents that stop are listed by the consumer of this flake.
     clusterMode = {
       enable = false;
       role = "coordinator";
       peerSsh = "jevans@jevans-ms";
-      quiesce = {
-        apps = [
-          "com.tinyspeck.slackmacgap"
-          "com.apple.Safari"
-          "com.apple.MobileSMS"
-          "com.apple.iCal"
-          "com.apple.reminders"
-          "com.apple.podcasts"
-          "com.apple.clock"
-          "com.granola.app"
-          "dev.kdrag0n.MacVirt"
-          "com.microsoft.teams2"
-        ];
-        launchdLabels = [
-          "com.microsoft.teams2.agent"
-          "dev.dryvist.meeting-transcriber"
-          "dev.litellm-local"
-        ];
-      };
     };
   };
 

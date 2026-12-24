@@ -54,18 +54,10 @@ in
       concurrencyLimit = serveConcurrency;
     };
 
-    # Clustered mode: the MacBook Pro is rank 0, coordinator, and HTTP
-    # endpoint. This Studio is rank 1, worker, adding memory to the model.
-    # Standalone serving above remains configured while detached.
+    # Cluster mode: this Mac is the worker, and the coordinator drives it over SSH.
     clusterMode = {
-      # The coordinator drives this rank over SSH when joining the pair.
-      # Off: nix-ai's catalog holds no model that is eligible for the cluster.
       enable = false;
       role = "worker";
-      quiesce.launchdLabels = [
-        "dev.mlx-model-server"
-        "dev.mlx-model-server.mimo-9b"
-      ];
     };
   };
 
