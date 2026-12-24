@@ -7,7 +7,7 @@ why the node is standalone rather than fleet-managed.
 
 - **Cribl Cloud fleets are reserved for Linux machines** (VMs, containers,
   servers). macOS hosts run Cribl Edge in **standalone** mode with
-  configuration owned by this repo (`programs.cribl-edge.mode = "standalone"`).
+  configuration owned by this repo (`programs.cribl-edge`).
 - Configuration is declarative: `programs.cribl-edge.standalone.configFiles`
   renders files from the Nix store into `<dataDir>/local/edge/` on every
   `darwin-rebuild switch`.
@@ -71,13 +71,6 @@ derivation paths), so a pack-only version bump still triggers a restart — an
 earlier plist-only sha hashed just the config files and missed pack changes.
 The brief restart gap is covered by the Edge persistent queue and
 `services.launchdSelfHeal` (see `docs/LAUNCHD-SELF-HEAL.md`).
-
-## Managed-mode remnants
-
-On the first standalone start, any fleet-enrollment state (`.enrolled`,
-`local/_system/instance.yml`, `local/edge/instance.yml`) is moved into
-`<dataDir>/retired-managed-state/` — retained, never deleted — so a prior
-fleet identity remains recoverable.
 
 ## Packs
 

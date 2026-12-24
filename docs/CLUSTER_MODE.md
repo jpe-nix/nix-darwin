@@ -6,11 +6,14 @@
 | Command | What it does |
 | --- | --- |
 | `mac-cluster on` | Checks both Macs, closes the listed apps, activates the profile `cluster` on both, asks the model one question. |
-| `mac-cluster off` | Unloads the model, checks that its memory is free, activates the normal profile on both Macs. |
+| `mac-cluster off` | Unloads the model, waits until its memory is free, activates the normal profile, on this Mac first. |
 | `mac-cluster status` | Shows the mode, free memory on both Macs and tokens per second. |
 
 The profile is a Home Manager `specialisation`. A failed start goes back by itself. Every refusal says its reason.
-`mac-cluster on --force` goes on anyway and logs that.
+`--force` goes on anyway and logs that, but never beside a cluster process that still runs.
+
+After a restart in cluster mode, run `mac-cluster off`. A Mac without Home Manager app copies (`targets.darwin.copyApps`)
+does that step for itself at boot.
 
 ## What this repository adds
 

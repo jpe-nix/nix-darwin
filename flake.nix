@@ -474,7 +474,6 @@
             (import ./lib/checks.nix {
               inherit pkgs;
               src = ./.;
-              darwinConfigurations = { };
             })
             // {
               agent-nofile = import ./lib/checks/agent-nofile.nix {
@@ -495,8 +494,7 @@
           # silently broken (see modules/darwin/pf-hardening.nix).
           # One owner per AI CLI: a Claude Code brew cask (programs.claude.brewCask)
           # must be declared, and its binary not also built by Nix. Placed here, not in lib/checks.nix, because that call
-          # receives `darwinConfigurations = { }` — a check there would never
-          # evaluate a host and would pass vacuously.
+          # receives no host configuration.
           aarch64-darwin = {
             app-updates = import ./lib/checks/app-updates.nix {
               pkgs = nixpkgs.legacyPackages.aarch64-darwin;
@@ -517,7 +515,6 @@
               configs = configs // {
                 default = configs.${primaryHost.hostName};
               };
-              src = ./.;
             };
 
             cribl-edge-yaml = import ./lib/checks/cribl-edge-yaml.nix {

@@ -59,4 +59,15 @@ if [ -n "${VM_COMPRESSOR_MODE:-}" ]; then
   fi
 fi
 
+# A restart ends a shared model, but the cluster profile stays active. The boot job gives the normal model servers back.
+if [ -n "${CLUSTER_LINK_STATE:-}" ] && [ "$(cat "$CLUSTER_LINK_STATE")" = up ]; then
+  # Launch agents belong to the login session, and without it the activation stops halfway.
+  until launchctl print "gui/$(id -u "$CLUSTER_USER")" >/dev/null 2>&1; do sleep 5; done
+  if sudo -H -u "$CLUSTER_USER" /etc/mac-cluster/home/activate --driver-version 1; then
+    log "restarted in cluster mode; the normal profile is active again"
+  else
+    warn "restarted in cluster mode; the normal profile is not active, run mac-cluster off"
+  fi
+fi
+
 exit 0

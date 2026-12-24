@@ -54,21 +54,9 @@ bypasses all security checks. Always use `/flake-rebuild` for flake updates.
 
 ### 3. Update ALL Flake Inputs
 
-**IMPORTANT**: Update the root flake AND all shell/module flakes throughout the repository.
-
-Use the centralized update script to avoid DRY violations:
-
 ```bash
-./scripts/update-all-flakes.sh
+nix flake update --refresh
 ```
-
-**Script reference**: See `scripts/update-all-flakes.sh` in the repository root.
-
-The script updates:
-
-- Root flake.lock (darwin, home-manager, nixpkgs, AI tools)
-- Shell environment flakes (shells/**/flake.lock)
-- Host-specific flakes (hosts/**/flake.lock)
 
 **On failure**: Report the error and stop.
 
@@ -84,17 +72,8 @@ git status --short
 ### 5. Commit the Updates
 
 ```bash
-# Add all modified and new flake.lock files
-git add */flake.lock flake.lock 2>/dev/null || true
-git add shells/*/flake.lock hosts/*/flake.lock 2>/dev/null || true
-
-# Create a descriptive commit message
-git commit -m "chore(deps): update all flake inputs
-
-Updated nixpkgs and other inputs across:
-- Root flake
-- Shell environments
-- Host configurations"
+git add flake.lock
+git commit -m "chore(deps): update all flake inputs"
 ```
 
 ### 6. Run Quality Checks and Rebuild

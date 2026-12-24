@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.63.0](https://github.com/jpe-nix/nix-darwin/compare/v4.62.0...v4.63.0) (2026-12-24)
+
+
+### Features
+
+* **darwin:** native log sources, model server restore, less own code ([#3643](https://github.com/jpe-nix/nix-darwin/issues/3643)) ([cb26f88](https://github.com/jpe-nix/nix-darwin/commit/cb26f88165200b22717fd44629ec6b33bb7e480a))
+
 ## [4.62.0](https://github.com/jpe-nix/nix-darwin/compare/v4.61.1...v4.62.0) (2026-12-24)
 
 

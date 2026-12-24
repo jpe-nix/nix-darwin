@@ -159,14 +159,6 @@ Workstation GUI apps are Homebrew casks and Mac App Store apps under
 | rapidapi | Full-featured HTTP client |
 | swiftbar | Menu bar customization |
 
-## Darwin User CLI Packages
-
-Source: nix-home (`modules/home-manager/darwin/default.nix` via flake input)
-
-| Package | Description |
-| --- | --- |
-| langgraph-cli | LangGraph CLI |
-
 ---
 
 ## Homebrew
@@ -229,7 +221,7 @@ Managed by nix-darwin modules but installed externally (not via nixpkgs or Homeb
 
 | Service | Source | Description |
 | --- | --- | --- |
-| Cribl Edge | `modules/darwin/apps/cribl-edge.nix` | Log collection agent (installed via .pkg, Nix manages LaunchDaemon + ACLs) |
+| Cribl Edge | `modules/darwin/apps/cribl-edge.nix` | Log collection agent (Nix package, launchd daemon, declarative configuration) |
 | llm-gate (Caddy) | `modules/darwin/llm-gate.nix` | API-only TLS + bearer gate for the LLM API (llm-large tier) on server hosts; sops-rendered Caddyfile |
 | Apple container runtime | `nix-apple-container` input (`services.containerization`) | Apple `container` CLI, kernel and runtime; a launchd job per container |
 | GitHub Actions Runner | `hosts/mac-studio/gh-runner.nix` (`containers.gh-runner`) | Ephemeral org runner in an Apple `container` VM; env-file token; stopped |
@@ -249,8 +241,7 @@ Managed by nix-darwin modules but installed externally (not via nixpkgs or Homeb
 | Security | `modules/darwin/security.nix` | System security policies |
 | Energy | `modules/darwin/energy.nix` | Power management (sleep/wake timers) |
 | Apple Silicon Tunables | `modules/darwin/apple-silicon-tunables.nix` | GPU wired limit, pmset perf, App Nap, Spotlight/TM excludes, Metal env |
-| Resource Limits | `modules/darwin/system-limits.nix` | `kern.maxfiles*` / `maxproc` + `launchctl limit maxfiles` (524288) |
-| Network Tuning | `modules/darwin/network-tuning.nix` | TCP/socket-buffer sysctls (exposed, off by default) |
+| Resource Limits | `modules/darwin/system-limits.nix` | `kern.maxfiles*` (524288), dispatch threads, `launchctl limit maxfiles` (65536) |
 | Boot | `modules/darwin/boot-activation.nix` | Creates /run/current-system at boot |
 | Logging | `modules/darwin/logging.nix` | Syslog forwarding to remote server |
 | File Extensions | `modules/darwin/file-extensions.nix` | File type associations |

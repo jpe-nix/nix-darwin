@@ -135,7 +135,6 @@ in
     # when the port returns. See docs/CRIBL-GITOPS.md.
     cribl-edge = lib.mkIf (hostConfig ? mlx) {
       enable = true;
-      mode = "standalone";
       standalone.configFiles = {
         # Edge's default worker heap is 1024 MB; the worker peaked at 949 MB
         # before each out-of-memory abort, so it runs against that cap.
@@ -178,19 +177,20 @@ in
               connections:
                 - pipeline: llm_logs
                   output: cribl_stream
-            # Clustered-mode logs (rank, lifecycle commands and the schedule's
-            # guard decisions, both hosts).
+            # Everything cluster mode writes to its log folder, on both hosts.
             # Same proven path and pipeline as in_llm_logs above; the "*/"
-            # lead on every pattern is the #1623 lesson.
+            # lead on every pattern is the #1623 lesson. Files that nothing
+            # has written to for three days are skipped.
             in_cluster_logs:
               type: file
               disabled: false
               mode: manual
               interval: 10
               path: ${userConfig.user.homeDir}/Library/Logs/mlx-cluster/
+              maxAgeDur: 3d
+              checkFileModTime: true
               filenames:
-                - "*/cluster-*.log"
-                - "*/schedule-*.log"
+                - "*/*.log"
               tailOnly: false
               sendToRoutes: false
               connections:
@@ -319,18 +319,6 @@ in
               connections:
                 - pipeline: macos_crash_reports
                   output: cribl_stream
-            # Per-AI-CLI session logs. Directories + rotation + the opt-in
-            # capture wrappers come from programs.ai-cli-log-shipping
-            # (enabled in ./default.nix). One input -> one dedicated tcpjson
-            # output per CLI so Stream routes/enriches per service port; no
-            # local pipeline — index/sourcetype stamping is Stream-side.
-            # `*.log` matches the wrapper typescript plus anything a CLI's
-            # own config drops into its directory.
-            # codex + gemini transcripts now ship via their cc-edge packs (see
-            # the packs block below), not banner-log file inputs — the old
-            # in_codex_logs/in_agy_logs inputs tailed ~/Library/Logs/{codex,agy}
-            # and were removed. copilot + vscode below still use the banner path.
-            #
             # Pack-feeder inputs: Edge runs a pack's own Sources only when the
             # contents of its default/ sit directly in the pack directory. These
             # packs keep the archive layout, where the worker only initializes
@@ -409,26 +397,9 @@ in
             # only, don't re-ingest months of transcripts. Generated per OS
             # user (in_claude_logs_<user>, see aiCliInputsBlock above) together
             # with the codex/gemini/antigravity inputs.
-            # Firewall unified-log tail (modules/darwin/logging.nix daemon
-            # writes ndjson here). Stamped index=firewall locally; Stream's
-            # in_cribl_s2s force_splunk_meta is fill-if-missing, so the stamp
-            # survives to Splunk. ULS ndjson timestamps carry a UTC offset —
-            # the Mac staying on local time is skew-safe. _time is arrival
-            # time (live tail, bounded by the 10s poll); parse the embedded
-            # timestamp field instead if backfill accuracy ever matters.
-            in_firewall_logs:
-              type: file
-              disabled: false
-              mode: manual
-              interval: 10
-              path: ${userConfig.user.homeDir}/Library/Logs/firewall/
-              filenames:
-                - "*.log"
-              tailOnly: false
-              sendToRoutes: false
-              connections:
-                - pipeline: firewall_logs
-                  output: cribl_stream
+            # Stamped index=firewall locally; Stream's in_cribl_s2s
+            # force_splunk_meta is fill-if-missing, so the stamp survives.
+            ${macosMonitorInputsBlock.firewall}
             # offboxSync per-job facts (modules/darwin/apps/offbox-sync.nix).
             in_offload_facts:
               type: file
