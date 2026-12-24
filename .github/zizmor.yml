@@ -27,15 +27,7 @@ rules:
     ignore:
       - ai-merge-gate.yml
       - ai-pr-care.yml
-      - best-practices.yml
       - ci-fix.yml
-      - code-simplifier.yml
-      - issue-auto-resolve.yml
-      - issue-hygiene.yml
-      - issue-sweeper.yml
-      - next-steps.yml
-      - post-merge-docs-review.yml
-      - post-merge-tests.yml
 
   # IGNORED: Low-confidence credential persistence warnings
   # Most checkouts don't need persist-credentials: false unless
