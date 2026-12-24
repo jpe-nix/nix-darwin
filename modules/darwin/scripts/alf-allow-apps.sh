@@ -15,6 +15,9 @@
 # stale removal. Every call is idempotent, so running this on each activation is
 # safe.
 SFW=${ALF_SOCKETFILTERFW:-/usr/libexec/ApplicationFirewall/socketfilterfw}
+# The firewall sees the real path of a running program, never a symlink to it.
+mapfile -t apps < <(realpath -m -- "$@")
+set -- "${apps[@]}"
 declare -A allowed=() names=()
 for app in "$@"; do
   allowed[$app]=1
