@@ -59,8 +59,9 @@
 
     # Clustered mode: this Mac is rank 0, coordinator, and HTTP endpoint. It
     # drives the Mac Studio worker over SSH when the Thunderbolt cable is in.
+    # Off: nix-ai's catalog holds no model that is eligible for the cluster.
     clusterMode = {
-      enable = true;
+      enable = false;
       role = "coordinator";
       peerSsh = "jevans@jevans-ms";
       quiesce = {
@@ -82,11 +83,6 @@
           "dev.litellm-local"
         ];
       };
-      # Catalog-selected cluster model, identical on both ranks.
-      # shardMemoryMb (the memory-headroom rank-start precondition) is set once
-      # for both ranks in hosts/common/cluster-wired-limit.nix, from a measured
-      # shard size. Change it there alongside this key.
-      modelCatalogKey = "glm47-reap50";
     };
   };
 

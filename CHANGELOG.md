@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.61.0](https://github.com/jpe-nix/nix-darwin/compare/v4.60.1...v4.61.0) (2026-12-24)
+
+
+### Features
+
+* **ci:** remove the unused agent jobs ([#3632](https://github.com/jpe-nix/nix-darwin/issues/3632)) ([2b67b65](https://github.com/jpe-nix/nix-darwin/commit/2b67b658073d71aa5fa48dd3ad04d740a7feb363))
+
+
+### Bug Fixes
+
+* **mlx:** switch cluster mode off and update nix-ai to 8.87.0 ([#3628](https://github.com/jpe-nix/nix-darwin/issues/3628)) ([6d9c6a2](https://github.com/jpe-nix/nix-darwin/commit/6d9c6a219356900340a5113cf59480b3f7945f32))
+
 ## [4.60.1](https://github.com/jpe-nix/nix-darwin/compare/v4.60.0...v4.60.1) (2026-12-24)
 
 
