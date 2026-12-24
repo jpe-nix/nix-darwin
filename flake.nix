@@ -314,12 +314,37 @@
             # Items entry after that file, store hash included; building the
             # same scripts under bin/ makes the entry the script's own name.
             (
-              { pkgs, ... }@args:
+              { config, pkgs, ... }@args:
+              let
+                user = config.services.containerization.user;
+              in
               import "${nix-apple-container}/module/default.nix" (
                 args
                 // {
                   pkgs = pkgs // {
-                    writeShellScript = name: text: "${pkgs.writeShellScriptBin name text}/bin/${name}";
+                    # launchd loads the runtime agent for every account on the Mac. Only root (activation) and the runtime's own user
+                    # have work to do; any other account leaves with status 0, so KeepAlive does not start the job again.
+                    writeShellScript =
+                      name: text:
+                      let
+                        guard = nixpkgs.lib.optionalString (name == "bootstrap-managed-containers") ''
+                          [ "$(id -u)" -eq 0 ] || [ "$(id -un)" = "${user}" ] || exit 0
+                        '';
+                      in
+                      "${pkgs.writeShellScriptBin name (guard + text)}/bin/${name}";
+                    # A log file below the user's home cannot be opened by another account, and launchd then fails the job before the
+                    # script runs.
+                    writeText =
+                      name: text:
+                      pkgs.writeText name (
+                        if nixpkgs.lib.hasSuffix ".runtime.plist" name then
+                          builtins.replaceStrings
+                            [ "${userConfig.user.homeDir}/Library/Logs/container-runtime." ]
+                            [ "/Library/Logs/container-runtime." ]
+                            text
+                        else
+                          text
+                      );
                   };
                 }
               )
@@ -538,6 +563,13 @@
                 default = configs.${primaryHost.hostName};
               };
               inherit userConfig;
+            };
+
+            # The container runtime agent must leave at once for an account that is not its
+            # own user, with its log pair in the machine-wide log folder.
+            container-runtime-agent = import ./lib/checks/container-runtime-agent.nix {
+              pkgs = nixpkgs.legacyPackages.aarch64-darwin;
+              inherit configs;
             };
 
             # Roles declared per host class resolve; an empty model id fails the assertion.

@@ -148,6 +148,13 @@ in
   };
 
   system = {
+    # Every account's copy of the container runtime agent opens these two files.
+    # mkBefore: the upstream module writes the agent's file in preActivation with mkAfter.
+    activationScripts.preActivation.text = lib.mkBefore ''
+      touch /Library/Logs/container-runtime.log /Library/Logs/container-runtime.err
+      chmod 666 /Library/Logs/container-runtime.log /Library/Logs/container-runtime.err
+    '';
+
     # --- Remove unused Apple iWork/iLife apps (all hosts) ---
     # There is no declarative nix primitive to remove a macOS-preinstalled app:
     # nix is additive, and `homebrew.onActivation.cleanup = "zap"` provably leaves
