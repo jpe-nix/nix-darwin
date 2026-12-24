@@ -146,7 +146,7 @@ cluster_state() {
 
 @test "gate names cluster teardown as the unlock and offers no override" {
   LAUNCHCTL_MODE=running gate
-  [[ "$output" == *"Thunderbolt cable"* ]]
+  [[ "$output" == *"mac-cluster off"* ]]
   [[ "$output" == *"no override"* ]]
 }
 

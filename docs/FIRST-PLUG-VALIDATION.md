@@ -1,8 +1,8 @@
 # RDMA and Thunderbolt link checks
 
-Use these checks to confirm RDMA and link preparation before a manual join.
+Use these checks to confirm RDMA and link preparation before the first start.
 For physical setup and Recovery-mode RDMA enablement, see
-[TB5-RDMA-CLUSTER.md](TB5-RDMA-CLUSTER.md). For join and detach, see
+[TB5-RDMA-CLUSTER.md](TB5-RDMA-CLUSTER.md). For the command, see
 [CLUSTER_MODE.md](CLUSTER_MODE.md).
 
 ## RDMA
@@ -19,4 +19,4 @@ For physical setup and Recovery-mode RDMA enablement, see
 - Confirm Thunderbolt interfaces are up. The carrier-active interface carries
   the address for its configured cluster role; inactive interfaces do not.
 - `system.clusterLinkPrep` applies these settings during activation and at
-  boot. The manual join checks link preparation before starting ranks.
+  boot.
