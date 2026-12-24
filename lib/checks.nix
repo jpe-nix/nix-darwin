@@ -84,8 +84,7 @@ in
   '';
 
   # Run every BATS file directly in tests/shell. The files in tests/shell/darwin
-  # need macOS or a rendered host; ./checks/cluster-link-prep.nix and
-  # ./checks/claude-managed-settings.nix run them.
+  # need macOS; ./checks/cluster-link-prep.nix runs them.
   shell-tests =
     pkgs.runCommand "check-shell-tests"
       {

@@ -515,7 +515,6 @@
               configs = configs // {
                 default = configs.${primaryHost.hostName};
               };
-              src = ./.;
             };
 
             cribl-edge-yaml = import ./lib/checks/cribl-edge-yaml.nix {
