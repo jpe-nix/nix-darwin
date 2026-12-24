@@ -150,12 +150,8 @@ in
     # so a host with cluster mode off installs nothing.
     launchd.daemons.cluster-link-prep.serviceConfig = {
       Label = "com.nix-darwin.cluster-link-prep";
-      # The named trampoline waits for /nix/store before execing this argument vector.
-      ProgramArguments = launchdTrampolineArgs "cluster-link-prep" [
-        "/bin/sh"
-        "-c"
-        "/bin/wait4path /nix/store && exec ${lib.getExe prepPkg}"
-      ];
+      # The trampoline waits for /nix/store.
+      ProgramArguments = launchdTrampolineArgs "cluster-link-prep" [ (lib.getExe prepPkg) ];
       EnvironmentVariables = {
         CLUSTER_LINK_IP = cfg.linkIps.${cfg.role};
         CLUSTER_PEER_LINK_IP = cfg.linkIps.${peerRole};

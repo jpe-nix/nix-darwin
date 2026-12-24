@@ -119,12 +119,8 @@ in
 
     launchd.daemons.comin-confirmer.serviceConfig = {
       Label = "com.nix-darwin.comin-confirmer";
-      # The named trampoline waits for /nix/store before execing this argument vector.
-      ProgramArguments = launchdTrampolineArgs "comin-confirmer" [
-        "/bin/sh"
-        "-c"
-        "/bin/wait4path /nix/store && exec ${lib.getExe confirmerPkg}"
-      ];
+      # The trampoline waits for /nix/store.
+      ProgramArguments = launchdTrampolineArgs "comin-confirmer" [ (lib.getExe confirmerPkg) ];
       StartInterval = cfg.confirmInterval;
       RunAtLoad = false;
       KeepAlive = false;
