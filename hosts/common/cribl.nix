@@ -320,18 +320,6 @@ in
               connections:
                 - pipeline: macos_crash_reports
                   output: cribl_stream
-            # Per-AI-CLI session logs. Directories + rotation + the opt-in
-            # capture wrappers come from programs.ai-cli-log-shipping
-            # (enabled in ./default.nix). One input -> one dedicated tcpjson
-            # output per CLI so Stream routes/enriches per service port; no
-            # local pipeline — index/sourcetype stamping is Stream-side.
-            # `*.log` matches the wrapper typescript plus anything a CLI's
-            # own config drops into its directory.
-            # codex + gemini transcripts now ship via their cc-edge packs (see
-            # the packs block below), not banner-log file inputs — the old
-            # in_codex_logs/in_agy_logs inputs tailed ~/Library/Logs/{codex,agy}
-            # and were removed. copilot + vscode below still use the banner path.
-            #
             # Pack-feeder inputs: Edge runs a pack's own Sources only when the
             # contents of its default/ sit directly in the pack directory. These
             # packs keep the archive layout, where the worker only initializes

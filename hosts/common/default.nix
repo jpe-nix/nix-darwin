@@ -110,15 +110,6 @@ in
       ++ (hostConfig.apfsVolumes or [ ]);
     };
 
-    # Per-AI-CLI log directories (~/Library/Logs/<cli>/), newsyslog rotation,
-    # and opt-in `<cli>-logged` session-capture wrappers. All hosts: the dirs
-    # and rotation are harmless where a CLI is absent; the Cribl Edge file
-    # inputs that tail them (./cribl.nix) stay gated on `hostConfig ? mlx`.
-    ai-cli-log-shipping = {
-      enable = true;
-      user = userConfig.user.name;
-    };
-
     # Rotation for the AI serving stack's logs (~/Library/Logs/<service>/), via
     # the root-run system newsyslog. Replaces three user LaunchAgents in nix-ai
     # that could never work — `newsyslog` requires root, so they sat at exit 1

@@ -20,10 +20,9 @@
 # The fix is the mechanism this estate already uses successfully for user-owned
 # logs: an /etc/newsyslog.d/ entry consumed by the SYSTEM newsyslog run, which
 # macOS invokes as root on its own schedule. `owner:group` keeps the rotated
-# files user-owned. Proven here already by logging.nix (firewall) and
-# ai-cli-log-shipping.nix, both of which rotate ~/Library/Logs paths.
+# files user-owned.
 #
-# Flags match those two: G glob, J bzip2, B no rotation banner injected into
+# Flags: G glob, J bzip2, B no rotation banner injected into
 # files Cribl Edge tails, N no signal to syslogd (nothing here is syslogd-written).
 {
   lib,

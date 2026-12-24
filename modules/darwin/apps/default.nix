@@ -10,7 +10,6 @@ _:
 {
   imports = [
     ./agent-log-rotation.nix
-    ./ai-cli-log-shipping.nix
     ./apfs-volumes.nix
     ./auto-update-prevention.nix
     ./claude-continuity.nix
