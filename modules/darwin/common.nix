@@ -30,7 +30,6 @@ in
     ./cluster-rebuild-gate.nix
     ./cluster-maintenance-window.nix
     ./comin.nix
-    ./mac-schedule.nix
     ./finder.nix
     ./homebrew.nix
     ./app-updates.nix
@@ -49,7 +48,6 @@ in
     ./pf-hardening.nix
     ./trackpad.nix
     ./system-ui.nix
-    ./activation-error-tracking.nix
     ./hm-activation-assert.nix # Fail the rebuild when home-manager did not apply
     ./dock-apps-present.nix # Warn when a declared Dock app path is missing
     ./llm-gate.nix
