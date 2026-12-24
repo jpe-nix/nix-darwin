@@ -39,9 +39,16 @@ in
         userConfig.user.name
       ];
 
-      # devenv binary cache — used by nix-ai devShells, avoids building from source
-      extra-substituters = [ "https://devenv.cachix.org" ];
-      extra-trusted-public-keys = [ "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw=" ];
+      # Publishers' binary caches, avoid building from source:
+      # devenv for the nix-ai devShells, numtide for the agent CLIs (llm-agents.nix)
+      extra-substituters = [
+        "https://devenv.cachix.org"
+        "https://cache.numtide.com"
+      ];
+      extra-trusted-public-keys = [
+        "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      ];
 
       # Parallelism caps: evaluation and builds otherwise take every core
       # (Determinate Nix defaults: eval-cores = 0, max-jobs = auto), which stalls the UI.
