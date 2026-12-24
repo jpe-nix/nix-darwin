@@ -84,18 +84,22 @@ in
       wiredLimitMb = linkPrep.clusterWiredLimitMb;
       inherit (linkPrep) standaloneWiredLimitMb;
 
-      # The cluster model (modelCatalogKey = "glm47-reap50") is a glm4_moe,
-      # which implements pipelining and NOT tensor parallelism. The nix-ai
-      # default is tensor-parallel, and picking it here is silent rather than
-      # fatal: mlx-lm's has_tensor_parallel predicate is simply false, so no
-      # split happens, every rank loads the FULL model, and generation wedges
-      # with both ranks at the wired ceiling. Measured with this unset: MBP
-      # 4.4 -> 83.5 GiB and Studio 21.8 -> 101.8 GiB resident, ~80 GiB per rank
-      # for a model that should shard to ~49 GiB.
+      # Cluster mode is off on both hosts and neither sets modelCatalogKey, so
+      # nothing below applies. Whoever sets clusterMode.modelCatalogKey also sets
+      # shardingMode and shardMemoryMb for that model. The values here fit
+      # GLM-4.7-REAP-50 (~98 GB).
       #
-      # Tied to the model, not the host: change this whenever modelCatalogKey
-      # moves to an architecture outside glm4_moe/glm4_moe_lite, or the ranks
-      # die at startup with "The model does not support pipelining".
+      # It is a glm4_moe, which implements pipelining and NOT tensor
+      # parallelism. The nix-ai default is tensor-parallel, and picking it here
+      # is silent rather than fatal: mlx-lm's has_tensor_parallel predicate is
+      # simply false, so no split happens, every rank loads the FULL model, and
+      # generation wedges with both ranks at the wired ceiling. Measured with
+      # this unset: MBP 4.4 -> 83.5 GiB and Studio 21.8 -> 101.8 GiB resident,
+      # ~80 GiB per rank for a model that should shard to ~49 GiB.
+      #
+      # Tied to the model, not the host: "pipeline" works only for glm4_moe and
+      # glm4_moe_lite. With any other architecture the ranks die at startup with
+      # "The model does not support pipelining".
       shardingMode = "pipeline";
 
       # Expected per-rank shard size for nix-ai's memory-headroom precondition
@@ -105,10 +109,8 @@ in
       # rank started into ~72 GiB of unreclaimed wired Metal memory left over
       # from a prior crashed rank, leaked an RDMA protection domain, repeated
       # 5x, halted. The nix-ai module default is 0 (disabled); this host sets
-      # it explicitly because a default-off rung protects nothing. Both hosts
-      # run the SAME catalog model (modelCatalogKey = "glm47-reap50", see
-      # lib/hosts/mac-studio.nix / macbook-m4.nix) at the same shard size, so
-      # one shared value covers both roles.
+      # it explicitly because a default-off rung protects nothing. Both
+      # ranks hold the same shard size, so one shared value covers both roles.
       #
       # Measured live (Studio, both ranks serving, verified by a real
       # completion): wired = 3271199 pages x 16384 bytes = ~49.9 GiB. 56000 MB

@@ -59,21 +59,13 @@ in
     # Standalone serving above remains configured while detached.
     clusterMode = {
       # The coordinator drives this rank over SSH when joining the pair.
-      enable = true;
+      # Off: nix-ai's catalog holds no model that is eligible for the cluster.
+      enable = false;
       role = "worker";
       quiesce.launchdLabels = [
         "dev.mlx-model-server"
         "dev.mlx-model-server.mimo-9b"
       ];
-      # Catalog-selected cluster model, identical on both ranks. The expert-pruned
-      # REAP-50 build (~98 GB, glm4_moe) halves the per-rank shard to ~49 GB
-      # so it fits under the cluster wired ceiling with real KV headroom; the
-      # full 198 GB GLM-4.7-4bit (module default) is reserved for supervised
-      # sessions until the ceiling values are validated.
-      # shardMemoryMb (the memory-headroom rank-start precondition) is set once
-      # for both ranks in hosts/common/cluster-wired-limit.nix, from a measured
-      # shard size. Change it there alongside this key.
-      modelCatalogKey = "glm47-reap50";
     };
   };
 
