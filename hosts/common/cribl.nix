@@ -135,7 +135,6 @@ in
     # when the port returns. See docs/CRIBL-GITOPS.md.
     cribl-edge = lib.mkIf (hostConfig ? mlx) {
       enable = true;
-      mode = "standalone";
       standalone.configFiles = {
         # Edge's default worker heap is 1024 MB; the worker peaked at 949 MB
         # before each out-of-memory abort, so it runs against that cap.
