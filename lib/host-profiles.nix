@@ -16,7 +16,6 @@ let
         claudeDesktop = false;
         codexDesktop = false;
         goose = false;
-        langgraphCli = false;
       };
     };
   };

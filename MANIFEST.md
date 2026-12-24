@@ -159,14 +159,6 @@ Workstation GUI apps are Homebrew casks and Mac App Store apps under
 | rapidapi | Full-featured HTTP client |
 | swiftbar | Menu bar customization |
 
-## Darwin User CLI Packages
-
-Source: nix-home (`modules/home-manager/darwin/default.nix` via flake input)
-
-| Package | Description |
-| --- | --- |
-| langgraph-cli | LangGraph CLI |
-
 ---
 
 ## Homebrew
