@@ -32,7 +32,6 @@ Detailed structure of the nix-darwin configuration.
 │       ├── common.nix             # macOS system packages, homebrew, settings
 │       ├── apps/                  # Application-specific modules
 │       │   ├── default.nix        # App module aggregator
-│       │   ├── orbstack.nix       # OrbStack APFS volume management
 │       │   ├── raycast.nix        # Raycast configuration
 │       │   ├── auto-update-prevention.nix # Prevent unwanted app updates
 │       │   └── scripts/           # App support scripts

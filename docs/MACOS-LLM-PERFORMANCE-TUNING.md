@@ -29,11 +29,10 @@ for completeness only.
 | --- | --- |
 | `system.appleSiliconTunables.*` | `modules/darwin/apple-silicon-tunables.nix` |
 | `system.resourceLimits.*` | `modules/darwin/system-limits.nix` |
-| `system.networkTuning.*` | `modules/darwin/network-tuning.nix` |
 | `system.energy.*` | `modules/darwin/energy.nix` (sleep/wake timer policy) |
 
-Volatile sysctls are applied by `scripts/apple-silicon-sysctls.sh`, `scripts/system-limits.sh`, and
-`scripts/network-tuning.sh`; the persistent/verify knobs by `scripts/apple-silicon-tunables.sh`.
+Volatile sysctls are applied by `scripts/apple-silicon-sysctls.sh` and `scripts/system-limits.sh`;
+the persistent/verify knobs by `scripts/apple-silicon-tunables.sh`.
 
 ---
 

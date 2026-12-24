@@ -11,8 +11,7 @@
 #   - the guard is present on every host, so a host cannot drop it by not
 #     importing the module.
 #
-# Pass the REAL evaluated host configurations: `lib/checks.nix` receives
-# `darwinConfigurations = { }`, so a check placed there would pass vacuously.
+# Pass the REAL evaluated host configurations: `lib/checks.nix` receives none.
 { pkgs, configs }:
 let
   inherit (pkgs) lib;

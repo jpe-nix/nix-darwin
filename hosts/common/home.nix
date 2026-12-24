@@ -279,7 +279,7 @@ in
   # OrbStack external-volume wiring (only when the host enables OrbStack)
   # ==========================================================================
   # Nix does NOT manage the volume contents — it only creates the symlink. The
-  # volume itself is created by a launchd daemon (modules/darwin/apps/orbstack.nix).
+  # volume itself is created by a launchd daemon (modules/darwin/apps/apfs-volumes.nix).
   home = {
     # Prefer the Dock bundle's native CLI within the same profile as pkgs.vscode.
     packages = lib.optionals config.targets.darwin.copyApps.enable [

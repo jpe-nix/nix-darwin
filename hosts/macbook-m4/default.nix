@@ -101,7 +101,7 @@ in
   };
 
   # ==========================================================================
-  # System-Level Tuning (inference performance, power, limits, network)
+  # System-Level Tuning (inference performance, power, limits)
   # ==========================================================================
   system = {
     # --- Apple Silicon Tunables ---
@@ -146,11 +146,6 @@ in
     # --- Resource Limits (file descriptors / processes) ---
     # Raise kern.maxfiles* + launchctl maxfiles to 524288 for large mmap'd models.
     resourceLimits.enable = true;
-
-    # --- Network Tuning (socket buffers) ---
-    # Exposed but OFF — enable + set buffers only if LAN model-serving becomes a
-    # measured bottleneck. Loopback inference does not need it.
-    networkTuning.enable = false;
 
     # --- Energy & Sleep Configuration ---
     energy = {

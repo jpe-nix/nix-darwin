@@ -23,21 +23,6 @@ Doc-only — no single-box knob.
 - `iogpu.wired_limit_mb` remains the Tahoe-era key (vs legacy `debug.iogpu.wired_limit`); no change
   to the 75%/66% default split.
 
-## Category 10 — Network stack (serving over LAN only)
-
-Off by default — loopback inference does not need it. Enable + set buffers only on a measured
-bottleneck. Constraint: `kern.ipc.maxsockbuf` ≥ `sendspace + recvspace` (module asserts it).
-
-| Parameter | nix option / cmd | Default | This host | Persist | Typical tuned |
-| --- | --- | --- | --- | --- | --- |
-| enable | `networkTuning.enable` | — | `false` | — | — |
-| `kern.ipc.maxsockbuf` | `networkTuning.maxSockBuf` | macOS default | `null` (leave) | VOLATILE | `8388608` |
-| `net.inet.tcp.sendspace` | `networkTuning.tcpSendSpace` | macOS default | `null` (leave) | VOLATILE | `1048576` |
-| `net.inet.tcp.recvspace` | `networkTuning.tcpRecvSpace` | macOS default | `null` (leave) | VOLATILE | `1048576` |
-| `net.inet.tcp.win_scale_factor` | `networkTuning.tcpWinScaleFactor` | macOS default | `null` (leave) | VOLATILE | `8` |
-| `net.inet.tcp.autorcvbufmax` | `networkTuning.tcpAutoRcvBufMax` | macOS default | `null` (leave) | VOLATILE | `33554432` |
-| `net.inet.tcp.autosndbufmax` | `networkTuning.tcpAutoSndBufMax` | macOS default | `null` (leave) | VOLATILE | `33554432` |
-
 ---
 
 ## Owned by the LLM-software layer (not OS config)
@@ -85,4 +70,3 @@ in activation output until High Power Mode is toggled in System Settings.
   <https://developer.apple.com/documentation/xcode/validating-your-apps-metal-shader-usage/>
 - AppleInsider — macOS Tahoe 26.2 M5 machine-learning speed boost:
   <https://appleinsider.com/articles/25/11/18/macos-tahoe-262-will-give-m5-macs-a-giant-machine-learning-speed-boost>
-- ESnet Fasterdata — macOS host (network) tuning: <https://fasterdata.es.net/host-tuning/osx/>
