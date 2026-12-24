@@ -26,8 +26,6 @@ apply_sysctl() {
 if [ "${SYSTEM_LIMITS_APPLY_SYSCTLS:-1}" = "1" ]; then
   apply_sysctl kern.maxfiles "${MAXFILES:-}"
   apply_sysctl kern.maxfilesperproc "${MAXFILESPERPROC:-}"
-  apply_sysctl kern.maxproc "${MAXPROC:-}"
-  apply_sysctl kern.maxprocperuid "${MAXPROCPERUID:-}"
   apply_sysctl kern.wq_max_constrained_threads "${MAXCONSTRAINEDTHREADS:-}"
 fi
 

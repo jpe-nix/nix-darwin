@@ -5,14 +5,8 @@
 # packages/cribl-edge.nix and is immutable in the Nix store. Mutable state
 # (config, queues, logs) lives under cfg.dataDir (default /opt/cribl-data).
 #
-# Two management modes — see the `mode` option below for the contract and
-# docs/CRIBL-GITOPS.md for the standalone (GitOps) config tree. In standalone
-# mode the declarative files render into <dataDir>/local/edge/ on every
-# activation, and any stale fleet enrollment state is retired at startup.
-#
-# Managed mode accepts a root-only (0400) KEY=value file from the caller's
-# secret provider. The startScript parses it line-by-line — no `source`, no
-# shell eval — and only exports recognized CRIBL_* keys.
+# This module owns the configuration: the declarative files render into
+# <dataDir>/local/edge/ on every activation (docs/CRIBL-GITOPS.md).
 #
 # Service runs as root (temporary — revert serviceUser/serviceGroup to cribl:cribl when ready).
 
@@ -55,26 +49,6 @@ let
     runtimeInputs = [ pkgs.jq ];
     text = builtins.readFile ./scripts/cribl-edge-prune-packs.sh;
   };
-
-  # Same shape as deployPackScript above: the .sh IS the program, not a payload
-  # a second store script execs. writeShellApplication supplies bash + a
-  # coreutils PATH and runs shellcheck over it; arguments come from the launchd
-  # argv below.
-  startScript = pkgs.writeShellApplication {
-    name = "cribl-edge-start";
-    runtimeInputs = [ pkgs.coreutils ];
-    text = builtins.readFile ./scripts/cribl-edge-start.sh;
-  };
-
-  startArgs = lib.concatStringsSep " " (
-    map (a: ''"${a}"'') [
-      (if cfg.cloud.secretsFile != null then cfg.cloud.secretsFile else "/dev/null")
-      cfg.dataDir
-      "${cfg.package}/opt/cribl"
-      cfg.cloud.group
-      cfg.mode
-    ]
-  );
 
   # Render each declarative standalone config file into the Nix store; the
   # activation script installs them under <dataDir>/local/edge/.
@@ -126,29 +100,15 @@ in
       description = "Group to run the Cribl Edge service as.";
     };
 
-    mode = lib.mkOption {
-      type = lib.types.enum [
-        "managed"
-        "standalone"
-      ];
-      default = "managed";
-      description = ''
-        managed = Cribl Cloud fleet owns runtime config (Linux-only fleet
-        policy — do not enroll macOS hosts). standalone = this module owns
-        config via standalone.configFiles (GitOps).
-      '';
-    };
-
     standalone = {
       configFiles = lib.mkOption {
         type = lib.types.attrsOf lib.types.lines;
         default = { };
         description = ''
-          Declarative Cribl config files for standalone mode, keyed by path
-          relative to <dataDir>/local/edge/ (the Edge-mode config tree that
-          Cribl Edge merges over default/edge/ — NOT Stream's local/cribl/,
-          which Edge ignores for I/O config). Installed on every activation.
-          Cribl reloads local config changes without a daemon restart.
+          Declarative Cribl config files, keyed by path relative to
+          <dataDir>/local/edge/ (the Edge-mode config tree that Cribl Edge
+          merges over default/edge/ — NOT Stream's local/cribl/, which Edge
+          ignores for I/O config). Installed on every activation.
         '';
         example = lib.literalExpression ''
           {
@@ -157,26 +117,6 @@ in
             "pipelines/llm_logs/conf.yml" = "output: default ...";
           }
         '';
-      };
-    };
-
-    cloud = {
-      secretsFile = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
-        default = null;
-        description = ''
-          Path to a root-readable KEY=value file containing
-          CRIBL_DIST_MASTER_URL or the legacy CRIBL_ORG_ID,
-          CRIBL_WORKSPACE_ID, and CRIBL_TOKEN fields. Required when mode =
-          "managed"; unused in standalone mode.
-        '';
-        example = "/run/credentials/cribl-edge.env";
-      };
-
-      group = lib.mkOption {
-        type = lib.types.str;
-        default = "default_fleet";
-        description = "Fleet group name (managed mode only).";
       };
     };
 
@@ -192,16 +132,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.mode != "managed" || cfg.cloud.secretsFile != null;
-        message = "programs.cribl-edge: cloud.secretsFile is required when mode = \"managed\".";
-      }
-    ];
-
     # Always ensure dataDir + logs subdir exist with correct ownership so the
-    # launchd job can write, whether or not any packs are declared. In
-    # standalone mode, also install the declarative config files.
+    # launchd job can write, whether or not any packs are declared, and
+    # install the declarative config files.
     #
     # extraActivation, NOT postActivation: nix-darwin's activation order is
     # preActivation → extraActivation → etc → defaults → launchd →
@@ -211,8 +144,9 @@ in
     # restart came up on the previous generation's config, and a config-only
     # change never reached the running daemon at all until the next reboot.
     system.activationScripts.extraActivation.text = ''
-      ${./scripts/cribl-edge-activate.sh} "${cfg.dataDir}" "${cfg.serviceUser}:${cfg.serviceGroup}" "${cfg.mode}"
-      ${lib.optionalString (cfg.mode == "standalone") standaloneConfigInstall}
+      /bin/mkdir -p "${cfg.dataDir}/logs"
+      /usr/sbin/chown -R "${cfg.serviceUser}:${cfg.serviceGroup}" "${cfg.dataDir}"
+      ${standaloneConfigInstall}
       /bin/rm -f "${cfg.dataDir}/logs/cribl-stdout.log"
       ${prunePacksScript}/bin/cribl-prune-packs "${cfg.dataDir}" ${lib.escapeShellArgs (lib.attrNames cfg.packs)}
       ${lib.optionalString (cfg.packs != { }) (
@@ -224,16 +158,42 @@ in
       )}
     '';
 
-    launchd.daemons.cribl-edge = import ./cribl-edge-daemon.nix {
-      inherit
-        lib
-        cfg
-        startScript
-        startArgs
-        declaredConfigSha
-        userConfig
-        launchdTrampolineArgs
-        ;
+    launchd.daemons.cribl-edge.serviceConfig = {
+      Label = "com.nix-darwin.cribl-edge";
+      # The trampoline waits for /nix/store: at boot launchd spawns this job before
+      # the store volume is mounted, and it does not retry a job whose program is
+      # missing. KeepAlive only covers restarts after an exit.
+      ProgramArguments = launchdTrampolineArgs "cribl-edge" [
+        "${cfg.package}/opt/cribl/bin/cribl"
+        "server"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+      # launchd sends SIGTERM to stop the daemon, waits ExitTimeOut seconds, then
+      # sends SIGKILL. Cribl Edge completes its own shutdown in about 3 seconds, so
+      # 10 lets it exit cleanly and caps how long a stop, restart or shutdown
+      # waits on it.
+      ExitTimeOut = 10;
+      ThrottleInterval = 10;
+      UserName = cfg.serviceUser;
+      GroupName = cfg.serviceGroup;
+      WorkingDirectory = cfg.dataDir;
+      # stdout repeats what Cribl already writes to its own rotated logs under
+      # log/; stderr keeps the FATAL traces and early-boot errors.
+      StandardOutPath = "/dev/null";
+      StandardErrorPath = "${cfg.dataDir}/logs/cribl-stderr.log";
+      EnvironmentVariables = {
+        # Cribl keeps its state in the volume directory; without it, it would write
+        # into the store path.
+        CRIBL_VOLUME_DIR = cfg.dataDir;
+        CRIBL_HOME = "${cfg.package}/opt/cribl";
+        # Inert to Cribl: a changed hash changes the plist when the config changes.
+        CRIBL_DECLARED_CONFIG_SHA256 = declaredConfigSha;
+        # Let the codex/gemini pack file inputs resolve their
+        # $CODEX_HOME/$GEMINI_HOME transcript paths from the Edge process env.
+        CODEX_HOME = "${userConfig.user.homeDir}/.codex";
+        GEMINI_HOME = userConfig.user.homeDir;
+      };
     };
 
     # Edge ships all Mac-origin telemetry; if it crash-loops into launchd's

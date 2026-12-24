@@ -6,8 +6,7 @@
 # AND at activation; `launchctl limit maxfiles` is set in the same pass.
 #
 # There is no first-class nix-darwin option for these — native sysctl/launchctl
-# surfaces only. Every value is exposed so it is documented even when left at a
-# default; a null value means "leave the macOS default untouched".
+# surfaces only.
 
 {
   lib,
@@ -30,74 +29,23 @@ let
 
   # Reused by the root daemon and activation.
   limitsEnv = {
-    MAXFILES = optStr cfg.maxFiles;
-    MAXFILESPERPROC = optStr cfg.maxFilesPerProc;
-    MAXPROC = optStr cfg.maxProc;
-    MAXPROCPERUID = optStr cfg.maxProcPerUid;
-    MAXCONSTRAINEDTHREADS = optStr cfg.maxConstrainedThreads;
+    # Open files, system-wide and per process: high enough for large mmap'd model
+    # shards. At or above INT_MAX (2147483647) macOS reads a negative number and
+    # panics.
+    MAXFILES = "524288";
+    MAXFILESPERPROC = "524288";
+    # Dispatch worker threads one process may have scheduled, blocked ones
+    # included. macOS sets 5 per core. A service whose threads all wait for a reply
+    # cannot start one to handle that reply, so many simultaneous program launches
+    # need headroom. 512 is the total per process (kern.wq_max_threads).
+    MAXCONSTRAINEDTHREADS = "400";
     LAUNCHCTL_MAXFILES_SOFT = optStr cfg.launchctlMaxFiles.soft;
     LAUNCHCTL_MAXFILES_HARD = optStr cfg.launchctlMaxFiles.hard;
   };
-
-  # INT_MAX guard — a kern.* limit at/above 2147483647 is read as a negative
-  # 32-bit int and panics macOS.
-  intMax = 2147483647;
-  belowIntMax = v: v == null || v < intMax;
 in
 {
   options.system.resourceLimits = {
     enable = lib.mkEnableOption "Raised file-descriptor / process limits for large-model workloads";
-
-    maxFiles = lib.mkOption {
-      type = lib.types.nullOr lib.types.ints.positive;
-      default = 524288;
-      description = ''
-        kern.maxfiles — system-wide maximum open files. 524288 is a safe high
-        value for large mmap'd model shards. Must stay below INT_MAX. null =
-        leave the macOS default untouched.
-      '';
-    };
-
-    maxFilesPerProc = lib.mkOption {
-      type = lib.types.nullOr lib.types.ints.positive;
-      default = 524288;
-      description = ''
-        kern.maxfilesperproc — per-process maximum open files. null = leave the
-        macOS default untouched.
-      '';
-    };
-
-    maxProc = lib.mkOption {
-      type = lib.types.nullOr lib.types.ints.positive;
-      default = null;
-      description = ''
-        kern.maxproc — system-wide maximum processes. Exposed for completeness;
-        the macOS default is adequate for a single serving process. null =
-        leave the macOS default untouched.
-      '';
-    };
-
-    maxProcPerUid = lib.mkOption {
-      type = lib.types.nullOr lib.types.ints.positive;
-      default = null;
-      description = ''
-        kern.maxprocperuid — per-user maximum processes. Exposed for
-        completeness. null = leave the macOS default untouched.
-      '';
-    };
-
-    maxConstrainedThreads = lib.mkOption {
-      type = lib.types.nullOr (lib.types.ints.between 1 512);
-      default = 400;
-      description = ''
-        kern.wq_max_constrained_threads — dispatch worker threads one process
-        may have scheduled, blocked ones included. macOS sets 5 per core. A
-        service whose threads all wait for a reply cannot start one to handle
-        that reply, so many simultaneous program launches need headroom. 512 is
-        the total per process (kern.wq_max_threads). null = leave the macOS
-        default untouched.
-      '';
-    };
 
     launchctlMaxFiles = {
       soft = lib.mkOption {
@@ -122,18 +70,6 @@ in
   config = lib.mkIf cfg.enable {
     assertions = [
       {
-        assertion = belowIntMax cfg.maxFiles;
-        message = "system.resourceLimits.maxFiles must stay below INT_MAX (2147483647) or macOS panics.";
-      }
-      {
-        assertion = belowIntMax cfg.maxFilesPerProc;
-        message = "system.resourceLimits.maxFilesPerProc must stay below INT_MAX (2147483647).";
-      }
-      {
-        assertion = belowIntMax cfg.maxProc;
-        message = "system.resourceLimits.maxProc must stay below INT_MAX (2147483647).";
-      }
-      {
         assertion = (cfg.launchctlMaxFiles.soft == null) == (cfg.launchctlMaxFiles.hard == null);
         message = "system.resourceLimits.launchctlMaxFiles soft and hard must both be set or both null.";
       }
@@ -155,13 +91,7 @@ in
 
     # darwin-rebuild switch: apply immediately (do not wait for next boot).
     system.activationScripts.postActivation.text = lib.mkAfter ''
-      MAXFILES=${lib.escapeShellArg limitsEnv.MAXFILES} \
-      MAXFILESPERPROC=${lib.escapeShellArg limitsEnv.MAXFILESPERPROC} \
-      MAXPROC=${lib.escapeShellArg limitsEnv.MAXPROC} \
-      MAXPROCPERUID=${lib.escapeShellArg limitsEnv.MAXPROCPERUID} \
-      MAXCONSTRAINEDTHREADS=${lib.escapeShellArg limitsEnv.MAXCONSTRAINEDTHREADS} \
-      LAUNCHCTL_MAXFILES_SOFT=${lib.escapeShellArg limitsEnv.LAUNCHCTL_MAXFILES_SOFT} \
-      LAUNCHCTL_MAXFILES_HARD=${lib.escapeShellArg limitsEnv.LAUNCHCTL_MAXFILES_HARD} \
+      ${lib.concatStringsSep " " (lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg v}") limitsEnv)} \
         ${lib.getExe applyScript}
     '';
   };

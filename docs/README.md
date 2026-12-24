@@ -17,14 +17,6 @@ them.
 
 ## Files
 
-- **[ANTHROPIC-ECOSYSTEM.md](ANTHROPIC-ECOSYSTEM.md)** - Complete reference for the integrated Anthropic Claude Code ecosystem
-  - Architecture overview and flake inputs
-  - Plugin marketplace management
-  - Commands, agents, and skills catalog
-  - SDK development shells usage
-  - GitHub Actions templates
-  - Troubleshooting and maintenance
-
 - **[LAUNCHD-SELF-HEAL.md](LAUNCHD-SELF-HEAL.md)** - Auto-reload of penalty-boxed critical KeepAlive daemons
   - The launchd penalty-box failure mode (loaded-but-not-running)
   - How the post-activation self-heal reloads dead daemons

@@ -111,7 +111,7 @@ jobs:
 
 | Workflow | Purpose | Runner |
 | --- | --- | --- |
-| `_nix-build.yml` | Nix format, build, symlink verify | macOS |
+| `_nix-build.yml` | Home Manager build, flake checks, closure size | macOS |
 | `_nix-validate.yml` | Flake lint and check | Linux |
 | `_markdown-lint.yml` | Markdown formatting | Linux |
 | `_claude-settings.yml` | Claude settings schema | Linux |

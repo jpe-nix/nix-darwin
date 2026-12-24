@@ -32,6 +32,19 @@ let
     VM_COMPRESSOR_MODE = optStr cfg.vmCompressorMode;
   };
 
+  # Home Manager checks its app copies for a permission that only a graphical session has, so a Mac with such copies
+  # goes back with `mac-cluster off` instead.
+  clusterEnv =
+    lib.optionalAttrs
+      (
+        config.system.clusterLinkPrep.enable
+        && !config.home-manager.users.${userConfig.user.name}.targets.darwin.copyApps.enable
+      )
+      {
+        CLUSTER_USER = userConfig.user.name;
+        CLUSTER_LINK_STATE = "${userConfig.user.homeDir}/Library/Application Support/mlx-cluster/link-state";
+      };
+
   # Persistent / verify-only knobs — activation only.
   applyScript = pkgs.writeShellApplication {
     name = "apple-silicon-tunables-apply";
@@ -61,7 +74,7 @@ in
         # launchd rejects empty-string EnvironmentVariables values and fails the
         # job at spawn with EX_CONFIG (78) — drop the empty keys (the script
         # treats unset the same as empty via ${VAR:-}).
-        EnvironmentVariables = lib.filterAttrs (_: v: v != "") sysctlsEnv;
+        EnvironmentVariables = lib.filterAttrs (_: v: v != "") (sysctlsEnv // clusterEnv);
         RunAtLoad = true;
         # Retry on non-zero exit AND on spawn failure (EX_CONFIG), so a transient
         # exec failure self-recovers instead of stranding the wired ceiling at

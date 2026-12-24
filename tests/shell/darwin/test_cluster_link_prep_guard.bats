@@ -6,7 +6,7 @@
 # always has it on its active port. Also: the cases that must run the full pass, the one-line-per-
 # change logging, and the activation path (guard switch unset) that always runs the full pass.
 
-SCRIPTS="$BATS_TEST_DIRNAME/../../modules/darwin/scripts"
+SCRIPTS="$BATS_TEST_DIRNAME/../../../modules/darwin/scripts"
 LINK_IP=192.0.2.1
 PEER_IP=192.0.2.2
 

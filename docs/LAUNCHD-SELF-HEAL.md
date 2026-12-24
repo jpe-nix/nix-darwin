@@ -1,6 +1,6 @@
 # LaunchDaemon self-heal
 
-Critical KeepAlive daemons (Cribl Edge, firewall-log-shipping) are kept running
+Critical KeepAlive daemons (Cribl Edge) are kept running
 automatically after every activation. This document explains the failure mode
 it prevents and the manual recovery to use if you ever hit it before the fix is
 deployed.
@@ -26,8 +26,8 @@ Mac-origin Splunk telemetry) goes dark silently, for days if unnoticed.
 `launchd-bootstrap.nix` does not cover this case either. It only bootstraps
 daemons whose `launchctl print` **fails** (never-loaded); a penalty-boxed daemon
 is loaded, so it is skipped. It also globs only `org.nixos.*` /
-`com.nix-darwin.*` plists, so a daemon labelled `com.<user>.*` (e.g.
-`com.jevans.firewall-log-shipping`) is invisible to it.
+`com.nix-darwin.*` plists, so a daemon labelled `com.<user>.*` is invisible to
+it.
 
 ## The automated fix
 
@@ -53,7 +53,7 @@ services.launchdSelfHeal.labels = [ "com.nix-darwin.cribl-edge" ];
 ```
 
 Currently registered: `com.nix-darwin.cribl-edge` (Cribl Edge, in
-`apps/cribl-edge.nix`) and `com.<user>.firewall-log-shipping` (in `logging.nix`).
+`apps/cribl-edge.nix`).
 Add a label only for a **KeepAlive** daemon that must always be running;
 registering a one-shot daemon would make every activation needlessly restart it.
 

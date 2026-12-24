@@ -38,7 +38,7 @@ Found a bug? Something unclear? Open an issue. Describe what you expected, what 
 educational. Comments help contributors understand the `nix-darwin` ecosystem. (Seriously,
 verbose comments are a feature here, not a bug.)
 
-See [docs/PRECOMMIT.md](docs/PRECOMMIT.md) for all automated checks that run on commit. They're there to protect you from yourself.
+See [.pre-commit-config.yaml](.pre-commit-config.yaml) for all automated checks that run on commit. They're there to protect you from yourself.
 
 ### What Might Not Get Accepted
 
@@ -92,12 +92,7 @@ pre-commit run --all-files
 git push
 ```
 
-For detailed pre-commit documentation (because these hooks are surprisingly powerful), see [docs/PRECOMMIT.md](docs/PRECOMMIT.md), which explains:
-
-- What each tool group does
-- How to run hooks manually
-- How to troubleshoot common issues
-- Tool reference and documentation
+For how to run and update the hooks, see [pre-commit.com](https://pre-commit.com/).
 
 ### Rebuilding System Configuration
 
@@ -128,11 +123,11 @@ Shell scripts in this repository are tested using **BATS** (Bash Automated Testi
 #### Running Tests
 
 ```bash
-# Run all shell script tests
-./tests/run-shell-tests.sh
+# Run all shell script tests, as CI does
+nix build .#checks.x86_64-linux.shell-tests
 
-# Run tests matching a pattern
-bats tests/shell/test_*.bats
+# Run one file
+bats tests/shell/test_openbao_run.bats
 ```
 
 #### Writing New Tests

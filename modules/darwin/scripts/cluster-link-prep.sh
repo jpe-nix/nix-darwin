@@ -225,8 +225,7 @@ done < <(tb_devices)
 
 # Say so when nothing was addressed. This prep is invoked from postActivation
 # with `|| echo "…non-fatal failure"` so it can never fail a rebuild — which
-# means a run that assigns NO address still reports a clean activation, and the
-# manual join refuses before ranks start if the local address is missing.
+# means a run that assigns NO address still reports a clean activation.
 # Still exit 0 — an uncabled host is the normal state and must not be an error
 # — but leave a greppable line for diagnosing an unconfigured link.
 if ! $assigned; then
