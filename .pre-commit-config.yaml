@@ -5,7 +5,7 @@
 #
 # PARALLELIZATION:
 # - Pre-commit runs hooks in parallel by default (one thread per hook)
-# - Most hooks run automatically on every commit; update-flake-inputs is manual-only
+# - Hooks run automatically on every commit
 # - Early issue detection outweighs any slowdown from network/IO operations
 # - darwin-rebuild build validation is handled by GitHub Actions CI (not pre-push)
 
@@ -155,13 +155,4 @@ repos:
         language: system
         files: '^flake\.lock$'
         types: [file]
-        pass_filenames: false
-
-      # Flake input updates - run manually to update critical inputs
-      # Use: pre-commit run --hook-stage manual update-flake-inputs
-      - id: update-flake-inputs
-        name: Update flake inputs (nixpkgs, nix-ai, nix-home, direct deps)
-        entry: nix flake update nixpkgs nix-ai nix-home jacobpevans-cc-plugins ai-llm-prompts claude-code-plugins pal-mcp-server
-        language: system
-        stages: [manual]
         pass_filenames: false
