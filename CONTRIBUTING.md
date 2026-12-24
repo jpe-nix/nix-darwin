@@ -123,8 +123,8 @@ Shell scripts in this repository are tested using **BATS** (Bash Automated Testi
 #### Running Tests
 
 ```bash
-# Run all shell script tests
-bats tests/shell
+# Run all shell script tests, as CI does
+nix build .#checks.x86_64-linux.shell-tests
 
 # Run one file
 bats tests/shell/test_openbao_run.bats
