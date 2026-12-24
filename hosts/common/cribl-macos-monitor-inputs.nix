@@ -47,6 +47,8 @@ let
       # eslogger's own events are excluded here; in_macos_eslogger collects them.
       # Time Machine: every event in subsystem com.apple.TimeMachine, plus the
       # timemachine-backup: lines the schedule guard writes through logger.
+      # Ports: a device that connects or disconnects, the link state of network
+      # interfaces, and the kernel's Thunderbolt and USB messages.
       predicate: >-
         process != "eslogger" AND (eventMessage CONTAINS[c] "synchronize timed out" OR
         (process == "WindowServer" AND (eventMessage CONTAINS[c] "failed to act" OR eventMessage CONTAINS[c] "Clearing datagram buffer")) OR
@@ -61,7 +63,10 @@ let
         (process == "launchd" AND (eventMessage CONTAINS[c] "Successfully spawned" OR eventMessage CONTAINS[c] "spawn deferred" OR eventMessage CONTAINS[c] "internal event: EXITED" OR eventMessage CONTAINS[c] "ran for" OR eventMessage CONTAINS[c] "exited due to" OR eventMessage CONTAINS[c] "did not exit" OR eventMessage CONTAINS[c] "throttl" OR eventMessage CONTAINS[c] "crash")) OR
         (process == "loginwindow" AND (eventMessage CONTAINS[c] "timed out" OR eventMessage CONTAINS[c] "timeout" OR eventMessage CONTAINS[c] "hang" OR eventMessage CONTAINS[c] "watchdog")) OR
         subsystem == "com.apple.TimeMachine" OR
-        (process == "logger" AND eventMessage BEGINSWITH "timemachine-backup: "))
+        (process == "logger" AND eventMessage BEGINSWITH "timemachine-backup: ") OR
+        (process == "accessoryd" AND eventMessage CONTAINS "SERVICE") OR
+        (process == "configd" AND (eventMessage CONTAINS "link status" OR eventMessage CONTAINS "interface detaching")) OR
+        (process == "kernel" AND (sender CONTAINS "Thunderbolt" OR sender CONTAINS "IOPort" OR sender CONTAINS "USB")))
       sendToRoutes: false
       connections:
         - pipeline: macos_unified_logs
