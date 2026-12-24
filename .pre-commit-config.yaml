@@ -113,16 +113,6 @@ repos:
         files: '\.claude/settings(\.local)?\.json$'
         types: [json]
 
-      # File size check — reads .file-size.yml (same config as CI shared workflow)
-      # Defaults: 6KB warn, 12KB error, exempt=[CHANGELOG], extended=[32KB]
-      - id: file-size-check
-        name: File size check (6KB warn, 12KB fail)
-        entry: scripts/workflows/check-file-sizes.sh
-        language: system
-        files: \.(md|nix)$
-        types: [file]
-        pass_filenames: false
-
       # Lychee link checker - validates links in markdown and HTML
       # Runs automatically on every commit (not manual-stage)
       # Lychee is fast with async validation and caching, minimal slowdown impact
