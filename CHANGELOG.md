@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.65.0](https://github.com/jpe-nix/nix-darwin/compare/v4.64.0...v4.65.0) (2026-12-24)
+
+
+### Features
+
+* **nix-storage:** fetch the agent CLIs from their publisher's cache ([#3650](https://github.com/jpe-nix/nix-darwin/issues/3650)) ([4f191cf](https://github.com/jpe-nix/nix-darwin/commit/4f191cf89918ea0c307e600dc50d77724b0a48d3))
+
 ## [4.64.0](https://github.com/jpe-nix/nix-darwin/compare/v4.63.0...v4.64.0) (2026-12-24)
 
 
