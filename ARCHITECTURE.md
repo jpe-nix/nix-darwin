@@ -51,7 +51,6 @@ Detailed structure of the nix-darwin configuration.
 │       ├── file-extensions.nix    # File type associations
 │       ├── file-associations.nix  # File association helpers
 │       ├── auto-recovery.nix      # Activation error recovery
-│       ├── activation-error-tracking.nix # Track activation errors
 │       └── homebrew.nix           # Homebrew casks and formulas
 │
 ├── lib/                           # Shared configuration variables

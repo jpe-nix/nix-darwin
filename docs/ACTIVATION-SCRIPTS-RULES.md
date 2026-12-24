@@ -170,4 +170,3 @@ trap cleanup INT TERM
 
 - `docs/ACTIVATION-EXIT-CODES.md` - Exit code meanings and diagnostics
 - `modules/darwin/common.nix` - Where `set +e` is implemented
-- `modules/darwin/activation-error-tracking.nix` - Phase tracking system
