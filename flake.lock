@@ -2436,11 +2436,11 @@
         "trailofbits-skills": "trailofbits-skills"
       },
       "locked": {
-        "lastModified": 1798166502,
-        "narHash": "sha256-+K8SD6nMcgjC1RfZ4gLPinknwsWYp0f0I+zyGV4cdDc=",
+        "lastModified": 1798235161,
+        "narHash": "sha256-qXz15oJctG2JqAgojVwtTKnOY1rgGbcmjwxXXJaNSj8=",
         "owner": "dryvist",
         "repo": "nix-ai",
-        "rev": "98fe263bae35d8e81f207c21d8df4dd231706496",
+        "rev": "842a473c656bdef612417258dae3c188f4eb1851",
         "type": "github"
       },
       "original": {
