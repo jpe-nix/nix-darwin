@@ -48,6 +48,9 @@ if [[ $cluster_verdict == *"ALLOWING WHILE CLUSTERED"* ]]; then
   launchctl() {
     local build=/etc/mac-cluster/home rank=LaunchAgents/dev.mlx-cluster.rank.plist
     local cluster=$build/specialisation/cluster
+    # The container module cuts the service's path at its space, takes the service for a stale one and ends it together
+    # with every running container. Without an answer it leaves the service alone.
+    [[ ${!#} != */com.apple.container.apiserver ]] || return 0
     if [[ ${!#} != /nix/store/*-activation-* ]]; then
       command launchctl "$@"
     elif [ ! -x "$cluster/activate" ] || { [ -e "@home@/Library/$rank" ] && ! cmp -s "$cluster/$rank" "@home@/Library/$rank"; }; then
