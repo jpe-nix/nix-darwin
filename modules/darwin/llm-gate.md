@@ -22,13 +22,12 @@ cert/SNI covers them alongside the host FQDN.
 
 ## Loopback bind
 
-Each gate site pins its listener to the host's LAN address via `bindAddresses`,
-never the wildcard socket. `apiPort`/`clusterPort` mirror their loopback
-upstream ports, so a wildcard listener would also own `127.0.0.1:PORT`; when
-llama-swap drops its specific loopback bind, Caddy would capture loopback
-traffic into its own TLS listener and clients would see "Client sent an HTTP
-request to an HTTPS server". Binding the LAN address guarantees `127.0.0.1:PORT`
-is answered by llama-swap or refused, never by the gate.
+Without `bindAddresses` a gate site listens on every interface, so it also owns
+`127.0.0.1:PORT`. Its loopback upstream port must then differ from its own port:
+with the same number and no server behind it, the gate would proxy to itself and
+answer "Client sent an HTTP request to an HTTPS server" in place of a 502. To
+use the same number for both, pin the listener to the host's LAN address with
+`bindAddresses`.
 
 ## Upstream connection cap
 

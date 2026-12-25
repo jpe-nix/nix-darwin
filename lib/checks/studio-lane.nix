@@ -108,6 +108,8 @@ assert
     }
   ];
 assert lib.hasInfix expectedSourceRule sourceProbeAnchor;
+# A gate that listens on every interface would proxy an unused mirrored port to itself.
+assert gate.clusterUpstreamPort != gate.clusterPort;
 pkgs.runCommand "check-studio-lane"
   {
     nativeBuildInputs = [

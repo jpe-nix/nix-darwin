@@ -198,19 +198,18 @@ in
       # service itself was healthy. Pinning one address means the bind list and
       # DNS are two places that must agree, and nothing detects them disagreeing.
       #
-      # The clustered site still mirrors its loopback service port. That
-      # service's specific loopback bind keeps local HTTP callers from being
-      # captured by Caddy's wildcard TLS listener. The regular API gate targets
-      # the catalog-selected Qwen resident on its worker port.
+      # The API gate targets the catalog-selected Qwen resident on its worker
+      # port.
       #
       # Keep the edge connection cap single-sourced from the Studio's local
       # proxy admission ceiling.
       apiMaxUpstreamConnections = hostConfig.mlx.proxy.concurrencyLimit;
       #
-      # Clustered-mode endpoint (mlx-lm rank 0 on loopback :11440, see
-      # lib/hosts/mac-studio.nix clusterMode): second gated site, same
-      # bearer token and cert, mirrored external:loopback port convention.
-      clusterUpstreamPort = 11440;
+      # Clustered-mode endpoint: second gated site on clusterPort, same bearer
+      # token and cert. The coordinator serves the model; `mac-cluster on` there
+      # opens this loopback port over SSH. It differs from clusterPort, because
+      # this gate's own listener would answer an unused mirrored port.
+      clusterUpstreamPort = 11442;
       # Worker port declared by the local AI stack.
       apiUpstreamPort = llmApiUpstreamPort;
     };

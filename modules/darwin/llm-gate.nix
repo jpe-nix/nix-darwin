@@ -192,7 +192,7 @@ in
     clusterUpstreamPort = lib.mkOption {
       type = lib.types.nullOr lib.types.port;
       default = null;
-      description = "Loopback cluster-mode (mlx-lm rank 0) port to gate; null renders no cluster site.";
+      description = "Loopback port that reaches the cluster-mode server; null renders no cluster site.";
     };
 
     user = lib.mkOption {
