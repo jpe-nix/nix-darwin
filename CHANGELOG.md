@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.65.3](https://github.com/jpe-nix/nix-darwin/compare/v4.65.2...v4.65.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **nix-storage:** keep store files at their own path ([#3661](https://github.com/jpe-nix/nix-darwin/issues/3661)) ([d112b8b](https://github.com/jpe-nix/nix-darwin/commit/d112b8b2b42615570771a917f7ee62124939ac84))
+
 ## [4.65.2](https://github.com/jpe-nix/nix-darwin/compare/v4.65.1...v4.65.2) (2026-12-25)
 
 

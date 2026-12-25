@@ -16,11 +16,6 @@ in
     # Nix Store Settings (written to /etc/nix/nix.custom.conf)
     # ============================================================================
     customSettings = {
-      # Hard-link identical files in the store to save disk space
-      # Runs during every build — slight build-time cost for ongoing savings
-      # Default: false
-      auto-optimise-store = true;
-
       # Minimum free disk space (bytes) before Nix triggers GC during builds
       # 1 GiB — if free space drops below this mid-build, Nix GCs until max-free
       # Default: 0 (disabled)
