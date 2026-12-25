@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.66.2](https://github.com/jpe-nix/nix-darwin/compare/v4.66.1...v4.66.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **macmon:** build the 0.12.3 source the overlay names ([#3672](https://github.com/jpe-nix/nix-darwin/issues/3672)) ([ef09866](https://github.com/jpe-nix/nix-darwin/commit/ef098666b76b0d244160a0cd7960040a385bd09a))
+
 ## [4.66.1](https://github.com/jpe-nix/nix-darwin/compare/v4.66.0...v4.66.1) (2026-12-25)
 
 
