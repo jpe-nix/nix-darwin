@@ -10,10 +10,10 @@
 #
 # The block window opens at RANK ACTIVATION — the moment the rank agent reports
 # running, which is before the pair has finished rendezvousing and long before
-# any health or generation-parity verdict exists. That is deliberate: the cost
-# being avoided (a protection domain, returned only by a reboot) is spent by a
-# failed re-formation, and a rank that is starting is exactly as expensive to
-# interrupt as one that is serving. Confirming the two hosts agree on a
+# any health or generation-parity verdict exists. That is deliberate: an
+# activation ends the running model on both hosts, and a rank that is starting
+# is exactly as expensive to interrupt as one that is serving, because the whole
+# model loads again. Confirming the two hosts agree on a
 # generation is the cluster health gate's job and is not repeated here.
 #
 # The link condition covers the case where no rank runs: while link-state reads

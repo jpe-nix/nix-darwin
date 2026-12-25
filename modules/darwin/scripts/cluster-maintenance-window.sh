@@ -12,9 +12,9 @@
 # tick. That choice buys two properties an edge hook cannot have:
 #
 #   1. It CANNOT delay a rank start or a teardown. It is not on that path at
-#      all. Protection domains are physics and the cluster's timing belongs to
-#      the watcher; a window is coordination, and coordination must never be
-#      able to hold the physics up. Nothing here blocks anything.
+#      all. The cluster's timing belongs to the watcher; a window is
+#      coordination, and coordination must never be able to hold the running
+#      model up. Nothing here blocks anything.
 #   2. It is self-healing. A window left open by a crashed process, a close
 #      that failed because the network was down, a create that never landed —
 #      all converge on the next tick. An edge hook gets exactly one chance at
