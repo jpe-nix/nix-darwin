@@ -85,7 +85,13 @@ let
       # Only what a router asks: other paths, also below /v1, manage the server without a login of their own.
       @other not path /v1/models /v1/chat/completions
       respond @other 404
-      reverse_proxy 127.0.0.1:${toString cfg.clusterUpstreamPort}
+      # A third request waits. See ./llm-gate.md.
+      reverse_proxy 127.0.0.1:${toString cfg.clusterUpstreamPort} {
+        transport http {
+          versions 1.1
+          max_conns_per_host 2
+        }
+      }
     }
   '';
 
