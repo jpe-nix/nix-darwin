@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.66.3](https://github.com/jpe-nix/nix-darwin/compare/v4.66.2...v4.66.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **macmon:** take the source from a flake input ([#3675](https://github.com/jpe-nix/nix-darwin/issues/3675)) ([848f01d](https://github.com/jpe-nix/nix-darwin/commit/848f01ded51ca50d43313da15da63b18e3be64dc))
+
 ## [4.66.2](https://github.com/jpe-nix/nix-darwin/compare/v4.66.1...v4.66.2) (2026-12-25)
 
 
