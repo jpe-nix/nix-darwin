@@ -4,8 +4,11 @@
 # still carries an older release without it. The homelab scrapes it for Mac
 # GPU busy %.
 #
-# TEMPORARY: remove version, src, cargoDeps and checkFlags when the pinned
-# nixpkgs carries macmon >= 0.9.0.
+# The source is a flake input, so flake.lock pins it and Cargo.lock pins its
+# crates: no hash stands here.
+#
+# TEMPORARY: remove the input, version, src, cargoDeps and checkFlags when the
+# pinned nixpkgs carries macmon >= 0.12.1 (correct Mac Studio power on macOS 27).
 #
 # The Nix store optimiser hard-links identical files into /nix/store/.links,
 # except below *.app/Contents on macOS. The application firewall identifies a
@@ -13,33 +16,22 @@
 # such a directory. Contents/Helpers holds plain executables; Contents/MacOS
 # would make codesign expect a complete app bundle.
 
-final: prev:
+src: final: prev:
 prev.lib.optionalAttrs prev.stdenv.isDarwin {
-  macmon = prev.macmon.overrideAttrs (
-    finalAttrs: _: {
-      # renovate: datasource=github-releases depName=vladkens/macmon
-      version = "0.12.3";
-      src = final.fetchFromGitHub {
-        owner = "vladkens";
-        repo = "macmon";
-        tag = "v${finalAttrs.version}";
-        hash = "sha256-8zrOtCTxD/4IUILctUmNqYWDO431ILcJxo7xSNo8lOQ=";
-      };
-      cargoDeps = final.rustPlatform.fetchCargoVendor {
-        inherit (finalAttrs) src;
-        hash = "sha256-/uAyMQqmBgF90klK9T3sLIp6HTxoizcBbdqWES/ieeQ=";
-      };
-      # The build sandbox cannot see launchd (pid 1), which these tests sample.
-      checkFlags = [
-        "--skip=procs::tests::samples_current_process"
-        "--skip=procs::tests::ps_rows_are_reused_until_the_next_run"
-      ];
-      postFixup = ''
-        helpers=$out/libexec/macmon.app/Contents/Helpers
-        mkdir -p "$helpers"
-        mv "$out/bin/macmon" "$helpers/macmon"
-        ln -s "$helpers/macmon" "$out/bin/macmon"
-      '';
-    }
-  );
+  macmon = prev.macmon.overrideAttrs (_: {
+    inherit src;
+    inherit ((prev.lib.importTOML "${src}/Cargo.toml").package) version;
+    cargoDeps = final.rustPlatform.importCargoLock { lockFile = "${src}/Cargo.lock"; };
+    # The build sandbox cannot see launchd (pid 1), which these tests sample.
+    checkFlags = [
+      "--skip=procs::tests::samples_current_process"
+      "--skip=procs::tests::ps_rows_are_reused_until_the_next_run"
+    ];
+    postFixup = ''
+      helpers=$out/libexec/macmon.app/Contents/Helpers
+      mkdir -p "$helpers"
+      mv "$out/bin/macmon" "$helpers/macmon"
+      ln -s "$helpers/macmon" "$out/bin/macmon"
+    '';
+  });
 }

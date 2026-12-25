@@ -142,6 +142,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Source of overlays/macmon-serve.nix. Tracks the default branch, so the
+    # lock refresh moves the revision and its hash together.
+    macmon = {
+      url = "github:vladkens/macmon";
+      flake = false;
+    };
+
     # Hermes agent. Its Home Manager module writes the agent's config.yaml.
     # nixpkgs is not followed: upstream builds against its own pinned nixpkgs.
     # renovate: datasource=github-releases depName=NousResearch/hermes-agent versioning=semver
@@ -373,6 +380,9 @@
 
             # Python package overlay from nix-home (replaces local overlays/python-packages.nix)
             { nixpkgs.overlays = [ nix-home.overlays.default ]; }
+
+            # macmon with `serve`, built from its flake input
+            { nixpkgs.overlays = [ (import ./overlays/macmon-serve.nix inputs.macmon) ]; }
 
             home-manager.darwinModules.home-manager
             {
