@@ -127,6 +127,7 @@ pkgs.runCommand "check-studio-lane"
     grep -Fq 'respond @other 404' ${caddyfile}
     grep -Fq 'versions 1.1' ${caddyfile}
     grep -Fq 'max_conns_per_host ${toString gate.apiMaxUpstreamConnections}' ${caddyfile}
+    grep -FA 4 'reverse_proxy 127.0.0.1:${toString gate.clusterUpstreamPort} {' ${caddyfile} | grep -Fq 'max_conns_per_host 2'
     grep -Fq 'rewrite * /health' ${caddyfile}
 
     export HOME=$PWD LLM_LARGE_BEARER_TOKEN=probe

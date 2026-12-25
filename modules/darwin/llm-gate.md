@@ -38,6 +38,11 @@ forwarded API requests. The model worker separately caps active decode
 concurrency; together they allow one active and one waiting request at the
 Studio lane.
 
+The cluster site forwards at most two requests at once. The model writes about
+as many tokens per second for one request as for two together, so more at once
+only slow each other. A third request waits until one of them ends. It gets no
+error, so a router goes on to its next model only after its own timeout.
+
 ## Secrets
 
 Secrets are NOT stored on this host. Nothing sensitive is baked into the

@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.66.1](https://github.com/jpe-nix/nix-darwin/compare/v4.66.0...v4.66.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **llm-gate:** forward at most two requests at once to the cluster model ([#3669](https://github.com/jpe-nix/nix-darwin/issues/3669)) ([c3b50ee](https://github.com/jpe-nix/nix-darwin/commit/c3b50ee55469f68fa389b95474a4a96e69355d0d))
+
 ## [4.66.0](https://github.com/jpe-nix/nix-darwin/compare/v4.65.3...v4.66.0) (2026-12-25)
 
 
