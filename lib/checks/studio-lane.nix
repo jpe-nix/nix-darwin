@@ -123,7 +123,7 @@ pkgs.runCommand "check-studio-lane"
     grep -Fq 'header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"' ${caddyfile}
     grep -Fq 'respond @unauthorized 401' ${caddyfile}
     grep -Fq 'reverse_proxy 127.0.0.1:${toString gate.apiUpstreamPort}' ${caddyfile}
-    grep -Fq '@other not path /v1/*' ${caddyfile}
+    grep -Fq '@other not path /v1/models /v1/chat/completions' ${caddyfile}
     grep -Fq 'respond @other 404' ${caddyfile}
     grep -Fq 'versions 1.1' ${caddyfile}
     grep -Fq 'max_conns_per_host ${toString gate.apiMaxUpstreamConnections}' ${caddyfile}
