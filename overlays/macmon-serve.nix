@@ -23,11 +23,11 @@ prev.lib.optionalAttrs prev.stdenv.isDarwin {
         owner = "vladkens";
         repo = "macmon";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-4Q+vabXL5wGezrM+APA2VtcGD+Yr9RyQOOv6Pt9NhA0=";
+        hash = "sha256-8zrOtCTxD/4IUILctUmNqYWDO431ILcJxo7xSNo8lOQ=";
       };
       cargoDeps = final.rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) src;
-        hash = "sha256-f30Q02d+EWJhuHlPV3SBtx8b8WLdlpOIo9jPOJw0kZI=";
+        hash = "sha256-/uAyMQqmBgF90klK9T3sLIp6HTxoizcBbdqWES/ieeQ=";
       };
       # The build sandbox cannot see launchd (pid 1), which these tests sample.
       checkFlags = [
