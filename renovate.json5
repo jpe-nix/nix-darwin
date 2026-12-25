@@ -52,6 +52,15 @@
       "allowedVersions": "<0.3.0"
     },
     {
+      // Renovate moves a pack's URL and leaves the fetchzip hash, and a store that holds the
+      // old hash then keeps the old pack without an error.
+      "matchFileNames": ["hosts/common/cribl-packs.nix"],
+      "automerge": false,
+      "prBodyNotes": [
+        "Before merge: build the pack with an empty `hash`, and commit the hash that Nix reports."
+      ]
+    },
+    {
       // Upstream Hermes Agent releases are reviewed before they merge.
       "matchDatasources": ["github-releases"],
       "matchPackageNames": ["NousResearch/hermes-agent"],
