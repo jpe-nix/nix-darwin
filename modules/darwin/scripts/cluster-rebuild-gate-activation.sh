@@ -56,7 +56,7 @@ if [[ $cluster_verdict == *"ALLOWING WHILE CLUSTERED"* ]]; then
       command launchctl "$@"
     elif [ ! -x "$cluster/activate" ] || { [ -e "@home@/Library/$rank" ] && ! cmp -s "$cluster/$rank" "@home@/Library/$rank"; }; then
       echo "cluster-rebuild-gate: the user profile waits for mac-cluster off" >&2
-      export hmExpected; hmExpected="$(readlink "@home@/.local/state/home-manager/gcroots/current-home")"
+      export hmExpected; hmExpected="$(readlink -f "@home@/.local/state/home-manager/gcroots/current-home")"
     else
       export hmExpected; hmExpected="$(readlink -f "$cluster")"
       command launchctl "${@:1:$#-1}" "$cluster/activate" --driver-version 1 >&2
