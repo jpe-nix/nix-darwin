@@ -82,6 +82,9 @@ let
       }
       @unauthorized not header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"
       respond @unauthorized 401
+      # Only what a router asks: other paths, also below /v1, manage the server without a login of their own.
+      @other not path /v1/models /v1/chat/completions
+      respond @other 404
       reverse_proxy 127.0.0.1:${toString cfg.clusterUpstreamPort}
     }
   '';
@@ -192,7 +195,7 @@ in
     clusterUpstreamPort = lib.mkOption {
       type = lib.types.nullOr lib.types.port;
       default = null;
-      description = "Loopback cluster-mode (mlx-lm rank 0) port to gate; null renders no cluster site.";
+      description = "Loopback port that reaches the cluster-mode server; null renders no cluster site.";
     };
 
     user = lib.mkOption {
