@@ -92,7 +92,7 @@ cluster_state() {
   # mkBefore (500) only orders against the default block; several modules here
   # already use mkBefore, and their relative order is merge order. Behind one
   # of them, the gate would refuse only after that chunk changed the machine.
-  run grep -F "lib.mkOrder 50" \
+  run grep -F "lib.mkOrder 50 activationSnippet" \
     "$BATS_TEST_DIRNAME/../../modules/darwin/cluster-rebuild-gate.nix"
   [ "$status" -eq 0 ]
 }

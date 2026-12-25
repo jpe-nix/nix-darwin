@@ -48,11 +48,16 @@ let
 
   # A file of its own, because nix-darwin lints the whole activation script and
   # takes a function named like a command for a mistake.
-  activationSnippet = pkgs.writeText "cluster-rebuild-gate-activation" (
-    lib.replaceStrings [ "@gate@" "@home@" ] [ (lib.getExe gatePkg) userConfig.user.homeDir ] (
-      builtins.readFile ./scripts/cluster-rebuild-gate-activation.sh
-    )
-  );
+  activationSnippet = ''
+    # shellcheck source=/dev/null
+    . ${
+      pkgs.writeText "cluster-rebuild-gate-activation" (
+        lib.replaceStrings [ "@gate@" "@home@" ] [ (lib.getExe gatePkg) userConfig.user.homeDir ] (
+          builtins.readFile ./scripts/cluster-rebuild-gate-activation.sh
+        )
+      )
+    }
+  '';
 in
 {
   # Declared unconditionally (options always are) so any consumer can reference
@@ -78,10 +83,7 @@ in
     # not a guarantee; the refusal must land before any of them has touched
     # the machine. See ./scripts/cluster-rebuild-gate-activation.sh for why
     # the snippet exits explicitly rather than relying on `set -e`.
-    system.activationScripts.preActivation.text = lib.mkOrder 50 ''
-      # shellcheck source=/dev/null
-      . ${activationSnippet}
-    '';
+    system.activationScripts.preActivation.text = lib.mkOrder 50 activationSnippet;
 
     # On PATH so the same detection an operator asks about ("why did my rebuild
     # refuse?") is the detection the gate used, rather than a second opinion.

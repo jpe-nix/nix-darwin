@@ -20,10 +20,9 @@
 #      all converge on the next tick. An edge hook gets exactly one chance at
 #      each transition and silently loses the ones it misses.
 #
-# CLUSTERED is the rebuild gate's definition (see cluster-rebuild-gate.sh): a
-# rank is live, or the link is up and the peer reports armed. Anything the gate
-# would refuse on counts as clustered here, so unreadable state keeps the window
-# open.
+# CLUSTERED here means a rank is live, or the link is up and the peer reports
+# armed. Anything the rebuild gate would refuse on counts as clustered here, so
+# unreadable state keeps the window open.
 #
 # Everything here is BEST EFFORT AND LOUD. Every tick logs the decision it
 # made, and every failed call logs why; nothing is retried forever and nothing
