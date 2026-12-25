@@ -6,6 +6,7 @@
 
     # The groups that sessions open in every kind of repository. Codex, Cursor,
     # OpenCode, qwen and Antigravity list this whole tree at each start.
+    # The private host maps domain groups to repositories with `originGroups`.
     activeGroups = [
       "core"
       "agentops-core"
@@ -13,18 +14,5 @@
       "review"
       "session"
     ];
-
-    # Domain groups follow the repository's owner, so a new repository needs no
-    # declaration. AGENTS.md `skill-groups:` adds to these for one repository.
-    originGroups = {
-      "^jpe-(ansible|opentofu)/" = [ "homelab" ];
-      "^jpe-siem-observability/" = [
-        "homelab"
-        "observability"
-      ];
-      "^jpe-splunk/" = [ "splunk" ];
-      "^jpe-nix/" = [ "nix" ];
-      "^(jacobpevans-ai|jpe-ai-agents|jpe-claude)/" = [ "authoring" ];
-    };
   };
 }
