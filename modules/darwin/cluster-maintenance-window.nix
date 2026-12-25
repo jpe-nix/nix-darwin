@@ -12,7 +12,7 @@
 # the window open.
 #
 # WHY A TIMER AND NOT A LINK-UP/LINK-DOWN HOOK. The window must never be able to
-# delay a rank start or a teardown — protection domains are physics, the window is
+# delay a rank start or a teardown — the running model comes first, the window is
 # coordination — and a reconciler off the cluster's critical path cannot delay it
 # even if the API is down, hung, or unreachable. It is also self-healing where an
 # edge hook is not: a window orphaned by a crash, or a close that failed on a flaky

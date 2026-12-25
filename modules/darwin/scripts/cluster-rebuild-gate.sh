@@ -10,14 +10,13 @@
 # Why refuse at all: activation restarts agents, rewrites the link
 # configuration and replaces the mlx/JACCL stack the two ranks agreed on when
 # they rendezvoused. A jaccl group cannot re-admit a rank, so a mid-session
-# activation does not degrade the cluster, it ends it — and each failed
-# re-formation afterwards costs a kernel RDMA protection domain that only a
-# reboot returns.
+# activation does not degrade the cluster, it ends it: the running model stops
+# on both hosts and has to load again.
 #
 # THERE IS NO OVERRIDE. No environment variable, no flag, no marker to delete.
 # Cluster teardown is the unlock, and teardown is a real action with real
 # consequences the operator should be taking deliberately: mac-cluster off. An override would be used, and
-# the domains it spent would not come back.
+# it would end the model under whoever is using it.
 #
 # A host is clustered when either of these holds:
 #   - the rank agent is live (mlx-cluster-rank-live exits 0), or
@@ -59,7 +58,7 @@ case "$rc" in
   0)
     echo "cluster-rebuild-gate: REFUSING to activate — a cluster rank is live on this host." >&2
     echo "cluster-rebuild-gate: Activating now would replace the stack this rank rendezvoused on and end the" >&2
-    echo "cluster-rebuild-gate: cluster mid-session; re-forming costs RDMA protection domains a reboot alone returns." >&2
+    echo "cluster-rebuild-gate: cluster mid-session; the running model would stop on both hosts." >&2
     echo "cluster-rebuild-gate: Unlock by tearing the cluster down with mac-cluster off," >&2
     echo "cluster-rebuild-gate: then rebuild. There is deliberately no override." >&2
     exit 1

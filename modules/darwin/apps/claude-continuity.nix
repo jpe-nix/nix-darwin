@@ -2,8 +2,7 @@
 #
 # A RunAtLoad launchd user agent that, on login, resumes an "armed" Claude
 # Code session inside a dedicated detached tmux session. Purpose: a planned
-# reboot (e.g. clearing leaked RDMA Protection Domains during cluster work)
-# must not lose an in-flight autonomous mission — the mission auto-continues
+# reboot (e.g. for a macOS update) must not lose an in-flight autonomous mission — the mission auto-continues
 # the moment the user logs back in.
 #
 # Human dependency: with FileVault on and auto-login off, NOTHING runs until
