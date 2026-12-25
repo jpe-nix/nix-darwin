@@ -20,6 +20,9 @@
 # generation whose user half never applied must not be advertised as live, or
 # the generation-parity preflight reports a deployment that is not running.
 #
+# While clustered the rebuild gate's snippet runs another profile, or none, and
+# names the generation that has to be live in `hmExpected`.
+#
 # Ordered after every other postActivation contributor (mkAfter is 1500) so the
 # system half is fully applied before the rebuild fails.
 
@@ -33,6 +36,7 @@ in
 {
   system.activationScripts.postActivation.text = lib.mkOrder 1600 ''
     hmGenLink="${homeDir}/.local/state/home-manager/gcroots/current-home"
+    hmExpected="''${hmExpected:-${hmGeneration}}"
     hmParentArgs="$(ps -p "$PPID" -ww -o args= || true)"
 
     isDryRunFlag() {
@@ -41,11 +45,11 @@ in
 
     if isDryRunFlag "''${DRY_RUN-}" || isDryRunFlag "''${dryRun-}" || [[ "$hmParentArgs" == *" --dry-run"* ]]; then
       echo "$(date '+%Y-%m-%d %H:%M:%S') [INFO] dry run — skipping home-manager generation check"
-    elif [ "$(readlink "$hmGenLink" 2>/dev/null)" = "${hmGeneration}" ]; then
-      echo "$(date '+%Y-%m-%d %H:%M:%S') [INFO] ✓ home-manager generation verified: ${hmGeneration}"
+    elif [ "$(readlink "$hmGenLink" 2>/dev/null)" = "$hmExpected" ]; then
+      echo "$(date '+%Y-%m-%d %H:%M:%S') [INFO] ✓ home-manager generation verified: $hmExpected"
     else
       echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR] home-manager activation did NOT complete for ${name}" >&2
-      echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR]   expected: ${hmGeneration}" >&2
+      echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR]   expected: $hmExpected" >&2
       echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR]   live:     $(readlink "$hmGenLink" 2>/dev/null || echo '<no current-home link>')" >&2
       echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR] User files and user LaunchAgent plists are stale or unwritten." >&2
       echo "$(date '+%Y-%m-%d %H:%M:%S') [ERROR] Scroll up to the home-manager output for the step that stopped." >&2

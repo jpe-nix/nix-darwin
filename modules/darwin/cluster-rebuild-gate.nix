@@ -1,23 +1,13 @@
-# Cluster rebuild gate — no system activation while this host is clustered.
+# Cluster rebuild gate — an activation leaves a running cluster alone.
 #
-# `darwin-rebuild switch` and a direct `/nix/var/nix/profiles/system/activate`
-# both refuse on a host whose cluster rank is running, or whose cluster link is
-# up and armed. Detection is live state on every call: launchd for the rank (see
-# ./scripts/mlx-cluster-rank-live.sh) and the link-state and peer-state files for
-# the link (see ./scripts/cluster-rebuild-gate.sh). Nothing is cached and no
-# marker is written, because a marker outliving the rank would be a latch that
-# blocks every future rebuild until a human clears it.
+# `darwin-rebuild switch` and a direct `/nix/var/nix/profiles/system/activate` run on a clustered host too, but
+# without the parts that would end the running model: the cluster link, the GPU memory limit and the deletion of
+# containers, and with the user's cluster profile in place of the normal one (see
+# ./scripts/cluster-rebuild-gate-activation.sh). The first activation after the cluster catches up.
 #
-# The block window opens at RANK ACTIVATION — the moment the rank agent reports
-# running, which is before the pair has finished rendezvousing and long before
-# any health or generation-parity verdict exists. That is deliberate: an
-# activation ends the running model on both hosts, and a rank that is starting
-# is exactly as expensive to interrupt as one that is serving, because the whole
-# model loads again. Confirming the two hosts agree on a
-# generation is the cluster health gate's job and is not repeated here.
-#
-# The link condition covers the case where no rank runs: while link-state reads
-# `up` and the peer reports armed, the gate refuses.
+# The gate refuses only while it cannot tell: a rank runs without an armed link, because the cluster is starting or
+# stopping, or a state file is unreadable (see ./scripts/cluster-rebuild-gate.sh). State is read live on every call;
+# no marker is written, because a marker outliving the cluster would block or thin out every later rebuild.
 #
 # KNOWN SEMANTICS — the profile moves before activation runs. `darwin-rebuild
 # switch` does `nix-env -p /nix/var/nix/profiles/system --set` and only THEN
@@ -56,9 +46,18 @@ let
     text = builtins.readFile ./scripts/cluster-rebuild-gate.sh;
   };
 
-  activationSnippet = lib.replaceStrings [ "@gate@" ] [ (lib.getExe gatePkg) ] (
-    builtins.readFile ./scripts/cluster-rebuild-gate-activation.sh
-  );
+  # A file of its own, because nix-darwin lints the whole activation script and
+  # takes a function named like a command for a mistake.
+  activationSnippet = ''
+    # shellcheck source=/dev/null
+    . ${
+      pkgs.writeText "cluster-rebuild-gate-activation" (
+        lib.replaceStrings [ "@gate@" "@home@" ] [ (lib.getExe gatePkg) userConfig.user.homeDir ] (
+          builtins.readFile ./scripts/cluster-rebuild-gate-activation.sh
+        )
+      )
+    }
+  '';
 in
 {
   # Declared unconditionally (options always are) so any consumer can reference

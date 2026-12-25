@@ -95,6 +95,8 @@ in
     # silently never executed and the ceiling only applied at boot via the
     # daemon. All values escaped via lib.escapeShellArg.
     system.activationScripts.postActivation.text = lib.mkAfter ''
+      # Set by the cluster rebuild gate: the running cluster has its own limit, and `mac-cluster off` sets this one.
+      [ -n "''${CLUSTERED:-}" ] || \
       WIRED_LIMIT_MB=${lib.escapeShellArg sysctlsEnv.WIRED_LIMIT_MB} \
       WIRED_LWM_MB=${lib.escapeShellArg sysctlsEnv.WIRED_LWM_MB} \
       VM_COMPRESSOR_MODE=${lib.escapeShellArg sysctlsEnv.VM_COMPRESSOR_MODE} \

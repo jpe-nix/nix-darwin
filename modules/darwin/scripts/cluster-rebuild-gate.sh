@@ -1,29 +1,16 @@
 # shellcheck shell=bash
-# Pre-activation gate — refuse to change this system while this host is clustered.
+# Pre-activation gate: says whether an activation may run, and whether this host is clustered.
 #
-# Runs first in `system.activationScripts.preActivation`, so it covers BOTH
-# entry points that can swap the running system out from under a rank:
-# `darwin-rebuild switch` and a direct `/nix/var/nix/profiles/system/activate`.
-# Both end in the same activate script, which is why the gate lives there
-# rather than in a wrapper around one command.
+# Runs first in `system.activationScripts.preActivation`, so it covers `darwin-rebuild switch` and a direct
+# `/nix/var/nix/profiles/system/activate` alike. The comin confirmer and other callers read only the exit code.
 #
-# Why refuse at all: activation restarts agents, rewrites the link
-# configuration and replaces the mlx/JACCL stack the two ranks agreed on when
-# they rendezvoused. A jaccl group cannot re-admit a rank, so a mid-session
-# activation does not degrade the cluster, it ends it: the running model stops
-# on both hosts and has to load again.
+#   not clustered           exit 0, "ALLOWING"
+#   clustered               exit 0, "ALLOWING WHILE CLUSTERED": the activation snippet leaves the cluster's parts alone
+#   cannot tell, or a rank
+#   without an armed link   exit 1, "REFUSING": the cluster is starting or stopping, or its state is unreadable
 #
-# THERE IS NO OVERRIDE. No environment variable, no flag, no marker to delete.
-# Cluster teardown is the unlock, and teardown is a real action with real
-# consequences the operator should be taking deliberately: mac-cluster off. An override would be used, and
-# it would end the model under whoever is using it.
-#
-# A host is clustered when either of these holds:
-#   - the rank agent is live (mlx-cluster-rank-live exits 0), or
-#   - link-state reads `up` and peer-state.json reports `"armed": true`.
-# Both files sit in the cluster state directory under CLUSTER_USER_HOME. The
-# link check allows only when link-state is missing, reads `down`, or reads `up`
-# with armed false. Any other link state refuses.
+# A host is clustered when link-state reads `up` and peer-state.json reports `"armed": true`. Both files sit in
+# the cluster state directory under CLUSTER_USER_HOME.
 #
 # Environment:
 #   MLX_CLUSTER_RANK_LIVE_BIN  path to mlx-cluster-rank-live (injected by the
@@ -44,10 +31,9 @@ object_re='^[[:space:]]*[{].*[}][[:space:]]*$'
 armed_key='"armed"'
 armed_re='"armed"[[:space:]]*:[[:space:]]*(true|false)[[:space:]]*[,}]'
 
-refuse_link() {
+refuse() {
   echo "cluster-rebuild-gate: REFUSING to activate — $1." >&2
-  echo "cluster-rebuild-gate: Unlock by running mac-cluster off, which writes link-state down, then rebuild." >&2
-  echo "cluster-rebuild-gate: There is deliberately no override." >&2
+  echo "cluster-rebuild-gate: Rebuild when the cluster has started, or after mac-cluster off. There is no override." >&2
   exit 1
 }
 
@@ -55,14 +41,7 @@ rc=0
 "$rank_live_bin" || rc=$?
 
 case "$rc" in
-  0)
-    echo "cluster-rebuild-gate: REFUSING to activate — a cluster rank is live on this host." >&2
-    echo "cluster-rebuild-gate: Activating now would replace the stack this rank rendezvoused on and end the" >&2
-    echo "cluster-rebuild-gate: cluster mid-session; the running model would stop on both hosts." >&2
-    echo "cluster-rebuild-gate: Unlock by tearing the cluster down with mac-cluster off," >&2
-    echo "cluster-rebuild-gate: then rebuild. There is deliberately no override." >&2
-    exit 1
-    ;;
+  0) rank_note="a cluster rank is live on this host" ;;
   1)
     rank_note="no cluster rank is live on this host"
     ;;
@@ -76,36 +55,40 @@ case "$rc" in
 esac
 
 if [ ! -d "$user_home" ]; then
-  echo "cluster-rebuild-gate: REFUSING to activate — CLUSTER_USER_HOME is not a directory, so cluster state cannot be read." >&2
-  exit 1
+  refuse "CLUSTER_USER_HOME is not a directory, so cluster state cannot be read"
 fi
 
 if [ ! -e "$link_file" ] && [ ! -L "$link_file" ]; then
   link_note="link-state file absent, so no cluster link is up"
 elif ! link_state="$(< "$link_file")"; then
-  refuse_link "link-state cannot be read"
+  refuse "link-state cannot be read"
 elif [ "$link_state" = "down" ]; then
   link_note="link-state down"
 elif [ "$link_state" = "up" ]; then
   if ! peer_state="$(< "$peer_file")"; then
-    refuse_link "link-state is up and peer-state.json cannot be read"
+    refuse "link-state is up and peer-state.json cannot be read"
   fi
   if ! [[ $peer_state =~ $object_re ]]; then
-    refuse_link "link-state is up and peer-state.json is not a JSON object"
+    refuse "link-state is up and peer-state.json is not a JSON object"
   fi
   stripped="${peer_state//"$armed_key"/}"
   if (( ${#peer_state} - ${#stripped} != ${#armed_key} )); then
-    refuse_link "link-state is up and peer-state.json does not hold exactly one armed key"
+    refuse "link-state is up and peer-state.json does not hold exactly one armed key"
   fi
   if ! [[ $peer_state =~ $armed_re ]]; then
-    refuse_link "link-state is up and peer-state.json armed is not a true or false literal"
+    refuse "link-state is up and peer-state.json armed is not a true or false literal"
   fi
   if [ "${BASH_REMATCH[1]}" = "true" ]; then
-    refuse_link "link-state is up and peer-state reports armed"
+    echo "cluster-rebuild-gate: ALLOWING WHILE CLUSTERED — link-state up and peer-state armed; the cluster's own parts stay as they are."
+    exit 0
   fi
   link_note="link-state up and peer-state armed is false"
 else
-  refuse_link "link-state holds an unrecognised value"
+  refuse "link-state holds an unrecognised value"
+fi
+
+if [ "$rc" = 0 ]; then
+  refuse "a cluster rank is live, but $link_note"
 fi
 
 echo "cluster-rebuild-gate: ALLOWING — $rank_note; $link_note."

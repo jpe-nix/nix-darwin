@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.67.0](https://github.com/jpe-nix/nix-darwin/compare/v4.66.3...v4.67.0) (2026-12-25)
+
+
+### Features
+
+* **cluster:** rebuild a clustered host without the parts of the cluster ([#3678](https://github.com/jpe-nix/nix-darwin/issues/3678)) ([7092b70](https://github.com/jpe-nix/nix-darwin/commit/7092b70d1e00c86e405bf5d3719179e861ae1273))
+
 ## [4.66.3](https://github.com/jpe-nix/nix-darwin/compare/v4.66.2...v4.66.3) (2026-12-25)
 
 
