@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.65.1](https://github.com/jpe-nix/nix-darwin/compare/v4.65.0...v4.65.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **cribl:** pin the hash of the released codex pack ([#3655](https://github.com/jpe-nix/nix-darwin/issues/3655)) ([2d49aa0](https://github.com/jpe-nix/nix-darwin/commit/2d49aa0ea31f9fcc06075800e8612f24c5047b81))
+
 ## [4.65.0](https://github.com/jpe-nix/nix-darwin/compare/v4.64.0...v4.65.0) (2026-12-24)
 
 
