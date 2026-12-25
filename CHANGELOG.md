@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.66.0](https://github.com/jpe-nix/nix-darwin/compare/v4.65.3...v4.66.0) (2026-12-25)
+
+
+### Features
+
+* **mlx:** keep the on-demand OCR model on every Mac ([#3664](https://github.com/jpe-nix/nix-darwin/issues/3664)) ([687be10](https://github.com/jpe-nix/nix-darwin/commit/687be108db7a474c8613e84729e4fb845556d659))
+
+
+### Bug Fixes
+
+* **cribl:** limit how deep Edge searches for its files ([#3665](https://github.com/jpe-nix/nix-darwin/issues/3665)) ([dd21b10](https://github.com/jpe-nix/nix-darwin/commit/dd21b10e4dda804d295e9b0e92bbe338d43a313a))
+* **llm-gate:** give the cluster site an upstream port and exact paths ([#3666](https://github.com/jpe-nix/nix-darwin/issues/3666)) ([00a171d](https://github.com/jpe-nix/nix-darwin/commit/00a171d3d10a9d913b7fed5c376176ce822129a2))
+
 ## [4.65.3](https://github.com/jpe-nix/nix-darwin/compare/v4.65.2...v4.65.3) (2026-12-25)
 
 
