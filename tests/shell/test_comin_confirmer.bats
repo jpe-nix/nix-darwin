@@ -124,14 +124,14 @@ STUB
   [ "$(grep -c '^comin confirmation' "$CALLS")" = 0 ]
 }
 
-@test "with the real rebuild gate, link up and armed refuses and confirms nothing" {
+@test "with the real rebuild gate, a rank without a link confirms nothing, and a cluster confirms" {
   home="$BATS_TEST_TMPDIR/home"
   state="$home/Library/Application Support/mlx-cluster"
   mkdir -p "$state"
-  echo up > "$state/link-state"
+  echo down > "$state/link-state"
   echo '{"armed": true}' > "$state/peer-state.json"
   write_stub "$STUB_DIR/rank-live" << 'STUB'
-exit 1
+exit 0
 STUB
   write_stub "$STUB_DIR/real-gate" << STUB
 export MLX_CLUSTER_RANK_LIVE_BIN="$STUB_DIR/rank-live" CLUSTER_USER_HOME="$home"
@@ -139,13 +139,13 @@ exec bash -euo pipefail "$SCRIPTS/cluster-rebuild-gate.sh"
 STUB
   CLUSTER_REBUILD_GATE_BIN="$STUB_DIR/real-gate" run_confirmer
   [ "$status" -eq 0 ]
-  [[ "$output" == *"REFUSING generation gen-1 until the next check: cluster-rebuild-gate: REFUSING to activate — link-state is up and peer-state reports armed."* ]]
+  [[ "$output" == *"REFUSING generation gen-1 until the next check: cluster-rebuild-gate: REFUSING to activate — a cluster rank is live, but link-state down."* ]]
   [ "$(grep -c '^comin confirmation' "$CALLS")" = 0 ]
 
-  echo down > "$state/link-state"
+  echo up > "$state/link-state"
   : > "$CALLS"
   CLUSTER_REBUILD_GATE_BIN="$STUB_DIR/real-gate" run_confirmer
-  [[ "$output" == *"CONFIRMING generation gen-1: cluster-rebuild-gate: ALLOWING — no cluster rank is live on this host; link-state down."* ]]
+  [[ "$output" == *"CONFIRMING generation gen-1: cluster-rebuild-gate: ALLOWING WHILE CLUSTERED — "* ]]
   grep -qx 'comin confirmation accept' "$CALLS"
 }
 

@@ -97,12 +97,68 @@ cluster_state() {
   [ "$status" -eq 0 ]
 }
 
-@test "the activation snippet aborts explicitly rather than trusting set -e" {
-  # Activation here runs `set +e` on purpose, so a gate that merely exited
-  # non-zero would print a refusal and let the rebuild proceed.
-  run grep -qE '^@gate@ \|\| exit 1$' \
-    "$BATS_TEST_DIRNAME/../../modules/darwin/scripts/cluster-rebuild-gate-activation.sh"
+# Runs the activation snippet with a gate that answers $1 with exit code $2, then the commands in $3.
+activation() {
+  local snippet="$BATS_TEST_TMPDIR/snippet.sh"
+  write_stub "$STUB_DIR/gate" <<< "echo 'cluster-rebuild-gate: $1'; exit $2"
+  sed "s|@gate@|$STUB_DIR/gate|; s|@home@|$CLUSTER_USER_HOME|g; s|/etc/mac-cluster/home|$BATS_TEST_TMPDIR/build|" \
+    "$SCRIPTS/cluster-rebuild-gate-activation.sh" > "$snippet"
+  printf '%s\n' "$3" >> "$snippet"
+  write_stub "$STUB_DIR/sudo" <<< 'echo "ran: $*"'
+  write_stub "$STUB_DIR/launchctl" <<< 'echo "launchctl $*"'
+  PATH="$STUB_DIR:$PATH" run bash "$snippet"
+}
+
+STEPS='
+diff /dev/null /Library/LaunchDaemons/com.nix-darwin.cluster-link-prep.plist &> /dev/null && echo "link stays"
+diff /dev/null /Library/LaunchDaemons/dev.local.set-iogpu-wired-limit.plist &> /dev/null && echo "limit stays"
+diff /dev/null /Library/LaunchDaemons/com.nix-darwin.other.plist &> /dev/null || echo "other service differs"
+echo "clustered=${CLUSTERED:-}"
+sudo -u me -- /nix/store/x/bin/container prune
+sudo -u me -- /nix/store/x/bin/container ls --all --quiet
+sudo -u me -- /nix/store/x/bin/container system status'
+
+@test "a refusal ends the activation although it runs without set -e" {
+  activation "REFUSING to activate" 1 'echo "went on"'
+  [ "$status" -eq 1 ]
+  [[ "$output" != *"went on"* ]]
+}
+
+@test "while clustered the activation leaves the link, the memory limit and the containers alone" {
+  activation "ALLOWING WHILE CLUSTERED" 0 "$STEPS"
   [ "$status" -eq 0 ]
+  [ "${lines[*]:1}" = "link stays limit stays other service differs clustered=1 ran: -u me -- /nix/store/x/bin/container system status" ]
+}
+
+PROFILE='launchctl asuser 501 sudo -u me --set-home /nix/store/x-activation-me; launchctl load -w other
+echo "expected at the end: ${hmExpected:-the normal profile}"'
+
+@test "while clustered the user gets the cluster profile, unless the shared model's own service differs" {
+  local build="$BATS_TEST_TMPDIR/build/specialisation/cluster" agents="$CLUSTER_USER_HOME/Library/LaunchAgents"
+  mkdir -p "$CLUSTER_USER_HOME/.local/state/home-manager/gcroots"
+  ln -s /live-generation "$CLUSTER_USER_HOME/.local/state/home-manager/gcroots/current-home"
+  activation "ALLOWING WHILE CLUSTERED" 0 "$PROFILE"
+  [ "${lines[1]}" = "cluster-rebuild-gate: the user profile waits for mac-cluster off" ]
+  [ "${lines[2]}" = "launchctl load -w other" ]
+  [ "${lines[3]}" = "expected at the end: /live-generation" ]
+
+  mkdir -p "$build/LaunchAgents" "$agents"
+  write_stub "$build/activate" <<< true
+  activation "ALLOWING WHILE CLUSTERED" 0 "$PROFILE"
+  [ "${lines[1]}" = "launchctl asuser 501 sudo -u me --set-home $build/activate --driver-version 1" ]
+  [ "${lines[3]}" = "expected at the end: $(readlink -f "$build")" ]
+
+  echo old > "$agents/dev.mlx-cluster.rank.plist"
+  echo new > "$build/LaunchAgents/dev.mlx-cluster.rank.plist"
+  activation "ALLOWING WHILE CLUSTERED" 0 "$PROFILE"
+  [[ "${lines[1]}" == *"waits for mac-cluster off" ]]
+}
+
+@test "without a cluster the activation runs every step" {
+  activation "ALLOWING" 0 "$STEPS"
+  [ "${lines[1]}" = "other service differs" ]
+  [ "${lines[2]}" = "clustered=" ]
+  [ "$(grep -c '^ran: ' <<< "$output")" = 3 ]
 }
 
 @test "the stubs actually execute — a dead stub would fake every answer" {
@@ -138,24 +194,11 @@ cluster_state() {
   [[ "$output" == *"UNDETERMINED"* ]]
 }
 
-@test "gate REFUSES activation while a rank is live" {
+@test "gate REFUSES while a rank is live without an armed link, and names the way on" {
   LAUNCHCTL_MODE=running gate
   [ "$status" -eq 1 ]
-  [[ "$output" == *"REFUSING"* ]]
-}
-
-@test "gate names cluster teardown as the unlock and offers no override" {
-  LAUNCHCTL_MODE=running gate
+  [[ "$output" == *"REFUSING"*"a cluster rank is live"* ]]
   [[ "$output" == *"mac-cluster off"* ]]
-  [[ "$output" == *"no override"* ]]
-}
-
-@test "gate ALLOWS activation once the rank is stopped — the refusal is not a latch" {
-  LAUNCHCTL_MODE=running gate
-  [ "$status" -eq 1 ]
-  LAUNCHCTL_MODE=stopped gate
-  [ "$status" -eq 0 ]
-  [[ "$output" == *"ALLOWING"* ]]
 }
 
 @test "gate ALLOWS and logs the undetermined case rather than passing silently" {
@@ -165,12 +208,14 @@ cluster_state() {
   [[ "$output" == *"UNDETERMINED"* ]]
 }
 
-@test "gate REFUSES when link-state is up and peer-state reports armed, with no rank live" {
+@test "gate ALLOWS WHILE CLUSTERED when the link is up and armed, with or without a local rank" {
   cluster_state up '{"armed": true, "wired_ok": true, "halted_cause": null}'
-  LAUNCHCTL_MODE=stopped gate
-  [ "$status" -eq 1 ]
-  [[ "$output" == *"REFUSING"* ]]
-  [[ "$output" == *"armed"* ]]
+  # The rank runs as an agent on one Mac only.
+  for mode in running stopped; do
+    LAUNCHCTL_MODE=$mode gate
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"ALLOWING WHILE CLUSTERED"* ]]
+  done
 }
 
 @test "gate ALLOWS when link-state is up but peer-state reports not armed" {
