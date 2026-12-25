@@ -18,7 +18,7 @@ cluster_verdict="$(@gate@)" || exit 1
 printf '%s\n' "$cluster_verdict"
 
 if [[ $cluster_verdict == *"ALLOWING WHILE CLUSTERED"* ]]; then
-  # Read by the activation of the GPU memory limit, which the cluster raises while it runs.
+  # Read by the activation of the GPU memory limit, which the cluster raises while it runs, and of the link.
   export CLUSTERED=1
 
   # nix-darwin restarts a service whose installed file differs from the new one. No difference means the running
@@ -44,6 +44,7 @@ if [[ $cluster_verdict == *"ALLOWING WHILE CLUSTERED"* ]]; then
 
   # The user's normal profile would stop the shared model and start the normal servers. The cluster profile of the
   # same build runs instead, or none when the shared model's own service differs: `mac-cluster off` then brings it.
+  # ../hm-activation-assert.nix checks at the end that the profile in hmExpected is live.
   launchctl() {
     local build=/etc/mac-cluster/home rank=LaunchAgents/dev.mlx-cluster.rank.plist
     local cluster=$build/specialisation/cluster
@@ -51,7 +52,9 @@ if [[ $cluster_verdict == *"ALLOWING WHILE CLUSTERED"* ]]; then
       command launchctl "$@"
     elif [ ! -x "$cluster/activate" ] || { [ -e "@home@/Library/$rank" ] && ! cmp -s "$cluster/$rank" "@home@/Library/$rank"; }; then
       echo "cluster-rebuild-gate: the user profile waits for mac-cluster off" >&2
+      export hmExpected; hmExpected="$(readlink "@home@/.local/state/home-manager/gcroots/current-home")"
     else
+      export hmExpected; hmExpected="$(readlink -f "$cluster")"
       command launchctl "${@:1:$#-1}" "$cluster/activate" --driver-version 1 >&2
     fi
   }

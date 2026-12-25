@@ -164,12 +164,14 @@ in
       StandardErrorPath = "/var/log/cluster-link-prep.log";
     };
 
-    # postActivation (root, rebuild): an unconditional full pass (no guard);
+    # postActivation (root, rebuild): an unconditional full pass (no guard), except
+    # while clustered, where the guard leaves a working link alone. It is
     # never allowed to fail activation.
     system.activationScripts.postActivation.text = lib.mkAfter (
       ''
         CLUSTER_LINK_IP=${lib.escapeShellArg cfg.linkIps.${cfg.role}} \
         CLUSTER_PEER_LINK_IP=${lib.escapeShellArg cfg.linkIps.${peerRole}} \
+        CLUSTER_LINK_PREP_GUARD="''${CLUSTERED:-}" \
         ${lib.getExe prepPkg} || echo "cluster-link-prep: non-fatal failure (see log above)"
       ''
       # The JACCL rendezvous listener needs an explicit application-firewall

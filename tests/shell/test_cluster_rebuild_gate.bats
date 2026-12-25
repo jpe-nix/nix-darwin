@@ -130,18 +130,23 @@ sudo -u me -- /nix/store/x/bin/container system status'
   [ "${lines[*]:1}" = "link stays limit stays other service differs clustered=1 ran: -u me -- /nix/store/x/bin/container system status" ]
 }
 
-PROFILE='launchctl asuser 501 sudo -u me --set-home /nix/store/x-activation-me; launchctl load -w other'
+PROFILE='launchctl asuser 501 sudo -u me --set-home /nix/store/x-activation-me; launchctl load -w other
+echo "expected at the end: ${hmExpected:-the normal profile}"'
 
 @test "while clustered the user gets the cluster profile, unless the shared model's own service differs" {
   local build="$BATS_TEST_TMPDIR/build/specialisation/cluster" agents="$CLUSTER_USER_HOME/Library/LaunchAgents"
+  mkdir -p "$CLUSTER_USER_HOME/.local/state/home-manager/gcroots"
+  ln -s /live-generation "$CLUSTER_USER_HOME/.local/state/home-manager/gcroots/current-home"
   activation "ALLOWING WHILE CLUSTERED" 0 "$PROFILE"
   [ "${lines[1]}" = "cluster-rebuild-gate: the user profile waits for mac-cluster off" ]
   [ "${lines[2]}" = "launchctl load -w other" ]
+  [ "${lines[3]}" = "expected at the end: /live-generation" ]
 
   mkdir -p "$build/LaunchAgents" "$agents"
   write_stub "$build/activate" <<< true
   activation "ALLOWING WHILE CLUSTERED" 0 "$PROFILE"
   [ "${lines[1]}" = "launchctl asuser 501 sudo -u me --set-home $build/activate --driver-version 1" ]
+  [ "${lines[3]}" = "expected at the end: $(readlink -f "$build")" ]
 
   echo old > "$agents/dev.mlx-cluster.rank.plist"
   echo new > "$build/LaunchAgents/dev.mlx-cluster.rank.plist"
