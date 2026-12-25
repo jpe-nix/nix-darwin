@@ -304,11 +304,11 @@ fi
 # jq (no network) parses the responses.
 
 # AppRole login -> a short-lived token, used only for the reads below. Never
-# persisted; scoped to this process. Credentials travel via a private
-# temporary payload on stdin (never argv).
+# persisted; scoped to this process. jq reads the credentials from its
+# environment and curl reads the body on stdin (never argv).
 login_payload=""
-[ -n "$role_id" ] && login_payload="$(jq -n --arg r "$role_id" --arg s "$secret_id" \
-  '{role_id: $r, secret_id: $s}')"
+[ -n "$role_id" ] && login_payload="$(role_id="$role_id" secret_id="$secret_id" \
+  jq -n 'env | {role_id, secret_id}')"
 # Why a diagnostic at all: `curl -sSf` renders a refused connection as the
 # generic "Couldn't connect to server", which reads as a dead service and sent a
 # 2026-07-28 investigation down three wrong paths before `-v` revealed the
