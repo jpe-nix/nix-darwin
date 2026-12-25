@@ -59,6 +59,7 @@ printf '%s\n' "\$url" >> "$CALLS"
 
 case "\$url" in
   */auth/approle/login)
+    cat > "$BATS_TEST_TMPDIR/login-body"
     if [ -n "\${LOGIN_CURL_EXIT:-}" ]; then
       [ -z "\$want_code" ] || printf '000'
       exit "\$LOGIN_CURL_EXIT"
@@ -220,6 +221,19 @@ run_bao() { run --separate-stderr bash -euo pipefail "$SCRIPTS/openbao-run.sh" "
   run_bao --domain demo --secrets app/base -- sh -c 'echo "$ALPHA"'
   [ "$status" -eq 0 ]
   [ "$output" = "one" ]
+}
+
+@test "the login body carries the AppRole pair, and no jq argument does" {
+  seed_doc secret app/base '{"ALPHA":"one"}'
+  write_stub "$STUB_DIR/jq" << STUB
+printf '%s\n' "\$@" >> "$BATS_TEST_TMPDIR/jq-args"
+exec "$(command -v jq)" "\$@"
+STUB
+  PATH="$STUB_DIR:$PATH" DEMO_VAULT_SECRET_ID='stub"secret' \
+    run_bao --domain demo --secrets app/base -- true
+  [ "$status" -eq 0 ]
+  [ "$(jq -c . "$BATS_TEST_TMPDIR/login-body")" = '{"role_id":"stub-role","secret_id":"stub\"secret"}' ]
+  run ! grep -e stub-role -e 'stub"secret' "$BATS_TEST_TMPDIR/jq-args"
 }
 
 @test "--domain with a missing AppRole is fatal, never a silent fall back to an ambient token" {
