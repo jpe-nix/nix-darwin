@@ -11,14 +11,10 @@ let
   gate = studio.config.programs.llm-gate;
   enabledCatalog = lib.filterAttrs (_: selection: selection.enable) mlx.catalog;
   enabledCatalogKeys = lib.sort builtins.lessThan (lib.attrNames enabledCatalog);
-  # Model ids of catalog entries the Studio disables; roles may still name them
-  # (the shared role map keeps an ocr role) but nothing can load them.
-  disabledCatalogIds = map (key: mlx.roleMap.models.${key}.id) (
-    lib.attrNames (lib.filterAttrs (_: selection: !selection.enable) mlx.catalog)
-  );
   roleModels = lib.attrValues home.services.aiStack.models;
   qwenId = mlx.roleMap.models.qwen4-35b-a3b-mlx.id;
   mimoId = mlx.roleMap.models.mimo-9b.id;
+  ocrId = mlx.roleMap.models.glm-ocr.id;
   args = studio.config.launchd.user.agents.llm-gate.serviceConfig.ProgramArguments;
   findArgValue =
     flag: values:
@@ -64,22 +60,29 @@ let
 in
 assert
   enabledCatalogKeys == [
+    "glm-ocr"
     "mimo-9b"
     "qwen4-35b-a3b-mlx"
   ];
-assert lib.all (key: enabledCatalog.${key}.class == "resident") enabledCatalogKeys;
-assert mlx.models == { };
+assert lib.all (
+  key: enabledCatalog.${key}.class == (if key == "glm-ocr" then "swap" else "resident")
+) enabledCatalogKeys;
+# The on-demand OCR model shares the Qwen server and unloads when it is idle.
+assert mlx.staticResidentContracts.${ocrId}.onDemand;
+assert
+  toString mlx.staticResidentContracts.${ocrId}.servicePort == findArgValue "--port" qwenServerArgs;
+assert
+  mlx.omlxModelSettings.models.${mlx.staticResidentContracts.${ocrId}.serverModelName}.ttl_seconds
+  > 0;
 assert lib.elem qwenId roleModels;
 assert lib.elem mimoId roleModels;
 assert builtins.all (
   modelId:
-  builtins.elem modelId (
-    [
-      qwenId
-      mimoId
-    ]
-    ++ disabledCatalogIds
-  )
+  builtins.elem modelId [
+    qwenId
+    mimoId
+    ocrId
+  ]
 ) roleModels;
 assert gate.apiPort == 11434;
 assert findArgValue "--preflight-model-id" qwenServerArgs == qwenId;
