@@ -82,6 +82,9 @@ let
       }
       @unauthorized not header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"
       respond @unauthorized 401
+      # The server's other paths manage it and ask for no login of their own.
+      @other not path /v1/*
+      respond @other 404
       reverse_proxy 127.0.0.1:${toString cfg.clusterUpstreamPort}
     }
   '';
