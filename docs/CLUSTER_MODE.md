@@ -19,7 +19,9 @@ does that step for itself at boot.
 
 - `system.clusterLinkPrep`: link addresses, the Thunderbolt Bridge off, exact sudo rules for the two memory limits, and
   the link `/etc/mac-cluster/home` to the normal Home Manager generation.
-- `system.clusterRebuildGate`: `darwin-rebuild` refuses while the cluster runs. Run `mac-cluster off` first.
+- `system.clusterRebuildGate`: `darwin-rebuild` allows a rebuild while the cluster runs, leaving the cluster's own
+  parts (link, memory limit, containers, user profile) alone. Refuses only when the cluster state is indeterminate
+  (a rank without an armed link, or unreadable state).
 - `services.clusterMaintenanceWindow`: keeps the maintenance window open while the cluster runs.
 
 ## Before the first start

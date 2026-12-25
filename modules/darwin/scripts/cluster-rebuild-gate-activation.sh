@@ -35,9 +35,13 @@ if [[ $cluster_verdict == *"ALLOWING WHILE CLUSTERED"* ]]; then
 
   # The container module deletes every container that no configuration names. While clustered these hold the
   # work of the shared model, so it sees none.
+  #
+  # Match the container binary's store path by requiring /bin/container immediately before the subcommand,
+  # rather than a fixed prefix or full path, so that a change to the upstream package's output name or hash
+  # does not silently un-stub the prune/ls calls.
   sudo() {
     case "$*" in
-      *"/bin/container prune" | *"/bin/container ls --all --quiet") return 0 ;;
+      */bin/container\ prune | */bin/container\ ls\ *) return 0 ;;
     esac
     command sudo "$@"
   }
