@@ -2241,6 +2241,22 @@
         "type": "github"
       }
     },
+    "macmon": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797442115,
+        "narHash": "sha256-8zrOtCTxD/4IUILctUmNqYWDO431ILcJxo7xSNo8lOQ=",
+        "owner": "vladkens",
+        "repo": "macmon",
+        "rev": "7d98c9137a7041994b36140d5cbd7f185109ef00",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vladkens",
+        "repo": "macmon",
+        "type": "github"
+      }
+    },
     "managing-dependencies": {
       "flake": false,
       "locked": {
@@ -3610,6 +3626,7 @@
         "homelab-contracts": "homelab-contracts",
         "jacobpevans-cc-plugins": "jacobpevans-cc-plugins",
         "jpe-ai-voice": "jpe-ai-voice",
+        "macmon": "macmon",
         "nix-ai": "nix-ai",
         "nix-ai-open-harness": "nix-ai-open-harness",
         "nix-apple-container": "nix-apple-container",
