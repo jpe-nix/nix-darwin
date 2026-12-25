@@ -31,10 +31,6 @@ in
   };
 
   mlx = {
-    # Keep only the two declared resident models. The separate Qwen worker is
-    # the sole router-facing model; no other catalog model can load on demand.
-    catalog.unlimited-ocr.enable = false;
-
     # Two resident workers at 32 GiB each leave room for the session reserve
     # under the existing 100 GiB wired ceiling. MLX treats this as a sizing
     # guideline, so the configured ceiling still requires a measured soak.

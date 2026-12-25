@@ -31,16 +31,13 @@ The `server` class keeps two resident workers and one swap model:
 | --- | --- | --- | --- |
 | Qwen4-35B-A3B-oQ6e-mtp | resident | 4 | best, default, coding, long |
 | MiMo-9B-OptiQ-4bit | resident | 2 | fast, cheap, small, judge, recorder |
-| Unlimited-OCR | swap | 1 | ocr |
+| GLM-OCR | swap | 2 | ocr |
 
-Only this class holds the OCR swap. The registry (`services.aiStack.models`)
-carries exactly the roles the map assigns to the class, so the eval-time
-assertion that every registry role compiles into a llama-swap alias is checked
-against what the class declares.
+The role map lists on-demand models once, so every Mac has the same ones. The registry (`services.aiStack.models`)
+carries exactly the roles the map assigns to the class.
 
-Two resident-class entries land in `mlx-models`, which at k_max = 2 is
-`swap=false, persistent=true`, so both hold weights simultaneously. The OCR
-model lands in `mlx-swap-models` (`swap=true, persistent=false`).
+Both residents hold weights simultaneously. The OCR model has no server of its own: the Qwen4 server loads it on the
+first request.
 
 ## Residency budget
 
@@ -86,22 +83,11 @@ host, so the reap/kickstart/bootout recovery ladder never runs here. The brain
 watchdog on the Hermes guest is the only automated recovery path for a wedged
 model server.
 
-## Document OCR (Unlimited OCR)
+## Document OCR (GLM-OCR)
 
-`unlimited-ocr` is the only vision-language entry in the catalog and the only
-one that is not a chat brain. It cannot run on `mlx_lm.server` (no image input
-path), so the catalog pins `backend = "mlx-vlm"` and it serves through nix-ai's
-mlx-vlm adapter.
+`glm-ocr` reads text from a picture and is not a chat model. The oMLX server of the default model serves it from the
+Hugging Face cache on every Mac.
 
-**Weights must already be cached on this host.** Workers run
-`HF_HUB_OFFLINE=1`, so an uncached id returns 502 for minutes rather than
-fetching.
-
-**`tweaks.ttl` is mandatory here.** This host sets `proxy.idleTtl = 0`, so there
-is no host-wide idle eviction, and the mlx-vlm adapter has no worker-side idle
-unload of its own. Without a per-entry TTL the weights would stay resident until
-the proxy restarts. 600 s sits below the catalog's 900 s default: OCR is bursty,
-and a document that has been read should give its memory back sooner.
-
-Swap class only, never resident, and `concurrencyLimit = 1` in the catalog,
-because a full-page decode is a long single-stream job.
+- Send the picture without text and with temperature 0. The server adds the model's own prompt.
+- Activation downloads the pinned snapshot when it is missing.
+- The catalog's idle limit unloads the model, although this host sets `proxy.idleTtl = 0` for its residents.
