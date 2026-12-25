@@ -22,6 +22,9 @@ let
     }
   ];
 
+  # `depth` limits the folder levels that Edge walks on each pass; without it,
+  # Edge walks the whole tree below `path`. 0 reads only the files in `path`.
+  #
   # One full AI-CLI transcript input set per OS user above, input names
   # suffixed `_<user>` so each stays a distinct, independently-tracked
   # source. `enduser_id` (OpenTelemetry enduser.id semantics, underscore
@@ -50,7 +53,6 @@ let
         checkFileModTime: true
         filenames:
           - "*.jsonl"
-        recurse: true
         tailOnly: true
         sendToRoutes: false
         breakerRulesets:
@@ -71,7 +73,7 @@ let
         checkFileModTime: true
         filenames:
           - "*/history.jsonl"
-        recurse: false
+        depth: 0
         tailOnly: false
         sendToRoutes: false
         breakerRulesets:
@@ -92,7 +94,7 @@ let
         checkFileModTime: true
         filenames:
           - "*/ai-delegation.log"
-        recurse: false
+        depth: 0
         tailOnly: false
         sendToRoutes: false
         breakerRulesets:
@@ -113,7 +115,6 @@ let
         checkFileModTime: true
         filenames:
           - "*/rollout-*.jsonl"
-        recurse: true
         tailOnly: false
         sendToRoutes: false
         breakerRulesets:
@@ -140,7 +141,7 @@ let
         checkFileModTime: true
         filenames:
           - "*/history.jsonl"
-        recurse: false
+        depth: 0
         tailOnly: false
         sendToRoutes: false
         breakerRulesets:
@@ -164,7 +165,6 @@ let
         filenames:
           - "*session-*.json"
           - "*session-*.jsonl"
-        recurse: true
         tailOnly: true
         sendToRoutes: false
         breakerRulesets:
@@ -187,7 +187,7 @@ let
         checkFileModTime: true
         filenames:
           - "*/transcript_full.jsonl"
-        recurse: true
+        depth: 3
         tailOnly: false
         sendToRoutes: false
         breakerRulesets:
@@ -210,7 +210,7 @@ let
         checkFileModTime: true
         filenames:
           - "*history.jsonl"
-        recurse: false
+        depth: 0
         tailOnly: false
         sendToRoutes: false
         breakerRulesets:

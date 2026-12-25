@@ -62,5 +62,8 @@ pkgs.runCommand "check-cribl-edge-yaml"
           if type == "string" then startswith("*") or startswith("!*") else false end)
     ' inputs.json > /dev/null
 
+    # Edge ignores `recurse` on a file input and walks the whole tree; `depth` is the setting.
+    jq -e 'all(.inputs[] | select(.type == "file"); has("recurse") | not)' inputs.json > /dev/null
+
     touch "$out"
   ''
