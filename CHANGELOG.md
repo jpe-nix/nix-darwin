@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.68.0](https://github.com/jpe-nix/nix-darwin/compare/v4.67.1...v4.68.0) (2026-12-25)
+
+
+### Features
+
+* **agent-skills:** deploy only the shared groups ([#3684](https://github.com/jpe-nix/nix-darwin/issues/3684)) ([0c639fe](https://github.com/jpe-nix/nix-darwin/commit/0c639fe293437884046d6351a196431fe5107e73))
+
 ## [4.67.1](https://github.com/jpe-nix/nix-darwin/compare/v4.67.0...v4.67.1) (2026-12-25)
 
 
