@@ -114,6 +114,7 @@ diff /dev/null /Library/LaunchDaemons/com.nix-darwin.cluster-link-prep.plist &> 
 diff /dev/null /Library/LaunchDaemons/dev.local.set-iogpu-wired-limit.plist &> /dev/null && echo "limit stays"
 diff /dev/null /Library/LaunchDaemons/com.nix-darwin.other.plist &> /dev/null || echo "other service differs"
 echo "clustered=${CLUSTERED:-}"
+launchctl asuser 501 sudo --user=me -- launchctl print gui/501/com.apple.container.apiserver
 sudo -u me -- /nix/store/x/bin/container prune
 sudo -u me -- /nix/store/x/bin/container ls --all --quiet
 sudo -u me -- /nix/store/x/bin/container system status'

@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.67.1](https://github.com/jpe-nix/nix-darwin/compare/v4.67.0...v4.67.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **cluster:** keep running containers during a rebuild while clustered ([#3681](https://github.com/jpe-nix/nix-darwin/issues/3681)) ([c857c5f](https://github.com/jpe-nix/nix-darwin/commit/c857c5f87d5a40a54f6743bf383cdaf6368464dc))
+
 ## [4.67.0](https://github.com/jpe-nix/nix-darwin/compare/v4.66.3...v4.67.0) (2026-12-25)
 
 
