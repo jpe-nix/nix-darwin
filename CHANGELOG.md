@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.65.2](https://github.com/jpe-nix/nix-darwin/compare/v4.65.1...v4.65.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **openbao-run:** pass the login body through the environment ([#3658](https://github.com/jpe-nix/nix-darwin/issues/3658)) ([8b01e34](https://github.com/jpe-nix/nix-darwin/commit/8b01e347f781567ec7440123c9f1c1f3693b771b))
+
 ## [4.65.1](https://github.com/jpe-nix/nix-darwin/compare/v4.65.0...v4.65.1) (2026-12-25)
 
 
