@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.69.0](https://github.com/jpe-nix/nix-darwin/compare/v4.68.1...v4.69.0) (2026-12-26)
+
+
+### Features
+
+* **llm-gate:** serve request counts beside running generations ([#3691](https://github.com/jpe-nix/nix-darwin/issues/3691)) ([ed6ca6d](https://github.com/jpe-nix/nix-darwin/commit/ed6ca6d180e24418d6e6a999edbea63c32096ed7))
+
 ## [4.68.1](https://github.com/jpe-nix/nix-darwin/compare/v4.68.0...v4.68.1) (2026-12-26)
 
 
