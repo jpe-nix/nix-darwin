@@ -129,6 +129,7 @@ pkgs.runCommand "check-studio-lane"
     grep -Fq 'max_conns_per_host ${toString gate.apiMaxUpstreamConnections}' ${caddyfile}
     grep -FA 4 'reverse_proxy 127.0.0.1:${toString gate.clusterUpstreamPort} {' ${caddyfile} | grep -Fq 'max_conns_per_host 2'
     grep -Fq 'rewrite * /health' ${caddyfile}
+    [ "$(grep -Fc 'rewrite * /api/status' ${caddyfile})" = 2 ]
 
     export HOME=$PWD LLM_LARGE_BEARER_TOKEN=probe
     caddy respond --listen 127.0.0.1:18427 & upstream=$!
@@ -145,6 +146,10 @@ pkgs.runCommand "check-studio-lane"
     expect 401 -X POST $base/health
     expect 401 $base/health/
     expect 401 $base/health/../v1/models
+    expect 200 $base/api/status
+    expect 401 -X POST $base/api/status
+    expect 401 $base/api/status/
+    expect 401 $base/api/status/../../admin
     expect 401 $base/v1/models
     expect 200 -H 'Authorization: Bearer probe' $base/v1/models
     touch $out
