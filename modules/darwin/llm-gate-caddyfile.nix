@@ -49,6 +49,7 @@ pkgs.writeText "llm-gate.Caddyfile" ''
       rewrite * /health
       reverse_proxy 127.0.0.1:${toString cfg.apiUpstreamPort}
     }
+    ${import ./llm-gate-status.nix cfg.apiUpstreamPort}
     @unauthorized not header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"
     respond @unauthorized 401
     reverse_proxy 127.0.0.1:${toString cfg.apiUpstreamPort} {
