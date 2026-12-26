@@ -146,10 +146,8 @@ pkgs.runCommand "check-studio-lane"
     expect 401 -X POST $base/health
     expect 401 $base/health/
     expect 401 $base/health/../v1/models
-    expect 200 $base/api/status
-    expect 401 -X POST $base/api/status
-    expect 401 $base/api/status/
-    expect 401 $base/api/status/../../admin
+    expect 401 $base/api/status
+    expect 200 -H 'Authorization: Bearer probe' $base/api/status
     expect 401 $base/v1/models
     expect 200 -H 'Authorization: Bearer probe' $base/v1/models
     touch $out
