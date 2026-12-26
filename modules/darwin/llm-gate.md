@@ -15,6 +15,9 @@ One request needs no token: `GET /health` on the API site, for status checks. It
 answers 200 when the model server is ready, 503 while it loads its models, and
 502 when it is not running. Every other method and path answers 401.
 
+With the token, `GET /api/status` on the API site and the cluster site returns the request
+counts that the metrics collector reads. It does not wait for running generations.
+
 API-only: the chat UI moved to the single cluster-hosted Open WebUI, so this
 gate no longer fronts a local web UI. `extraHostnames` lets the one API site
 also answer for service aliases (e.g. an `llm-large.<subdomain>` CNAME) so the

@@ -64,9 +64,7 @@ let
         max_size ${cfg.maxRequestBytes}
       }'';
 
-  # Optional second gated site for the cluster-mode endpoint (same bearer
-  # token, same cert, own port + access log). Rendered only when a cluster
-  # upstream is configured.
+  # Gated site for the cluster endpoint: same token and cert, own port and access log.
   clusterSite = lib.optionalString (cfg.clusterUpstreamPort != null) ''
     ${
       lib.concatMapStringsSep " " (host: "https://${host}:${toString cfg.clusterPort}") (
@@ -80,6 +78,7 @@ let
         output file ${cfg.logDir}/cluster-access.json
         format json
       }
+      ${import ./llm-gate-status.nix cfg.clusterUpstreamPort}
       @unauthorized not header Authorization "Bearer {env.LLM_LARGE_BEARER_TOKEN}"
       respond @unauthorized 401
       # Only what a router asks: other paths, also below /v1, manage the server without a login of their own.
