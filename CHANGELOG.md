@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.68.1](https://github.com/jpe-nix/nix-darwin/compare/v4.68.0...v4.68.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ci:** let the parity check repeat a failed download ([#3687](https://github.com/jpe-nix/nix-darwin/issues/3687)) ([c532f05](https://github.com/jpe-nix/nix-darwin/commit/c532f057f2f61d7a1f8f9e4797aaebf5d81c0f5e))
+
 ## [4.68.0](https://github.com/jpe-nix/nix-darwin/compare/v4.67.1...v4.68.0) (2026-12-25)
 
 
