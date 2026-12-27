@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.70.0](https://github.com/jpe-nix/nix-darwin/compare/v4.69.0...v4.70.0) (2026-12-27)
+
+
+### Features
+
+* run on release 26.11 and take it from the shared pins ([#3694](https://github.com/jpe-nix/nix-darwin/issues/3694)) ([2722233](https://github.com/jpe-nix/nix-darwin/commit/27222339899723e6bfd70c47835ed4680722f909))
+
 ## [4.69.0](https://github.com/jpe-nix/nix-darwin/compare/v4.68.1...v4.69.0) (2026-12-26)
 
 

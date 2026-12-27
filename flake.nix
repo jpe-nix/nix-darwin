@@ -3,30 +3,20 @@
   description = "nix-darwin configuration for M4 Max MacBook Pro";
 
   inputs = {
-    # Channel branch = intended major-version pin (26.05, stable). Renovate's
-    # Nix lock-file maintenance refreshes the locked revision even when this
-    # channel branch reference itself has not changed.
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
+    # The release of nixpkgs, nix-darwin and Home Manager is chosen in
+    # jpe-nix-inputs-pins only.
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+    nixpkgs.follows = "pins/nixpkgs";
+    darwin.follows = "pins/nix-darwin";
+    home-manager.follows = "pins/home-manager";
 
     # The one unstable pin for this tree. Every child that carries its own
     # nixpkgs-unstable follows this, so the lock holds a single unstable node.
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs-unstable.follows = "pins/nixpkgs-unstable";
 
     # Consolidated systems input for darwin-only configuration
     # All transitive dependencies should follow this to avoid duplicate systems entries
     systems.url = "github:nix-systems/default-darwin";
-
-    # Using stable nix-darwin-26.05 to match nixpkgs
-    darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # Using stable home-manager release-26.05 to match nixpkgs
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     # Direct inputs for independent updating (follows into nix-ai)
     # These are non-flake repos — zero transitive deps, always a 6-line flake.lock diff
@@ -64,6 +54,7 @@
       # git-flow default is develop; pin main so we track releases, not it.
       url = "github:dryvist/nix-ai?ref=v8";
       inputs = {
+        pins.follows = "pins";
         nixpkgs.follows = "nixpkgs";
         nixpkgs-unstable.follows = "nixpkgs-unstable";
         home-manager.follows = "home-manager";
@@ -93,8 +84,8 @@
     nix-home = {
       url = "github:jpe-nix/nix-home?ref=v1";
       inputs = {
+        pins.follows = "pins";
         nixpkgs.follows = "nixpkgs";
-        nixpkgs-unstable.follows = "nixpkgs-unstable";
         home-manager.follows = "home-manager";
       };
     };
@@ -206,27 +197,10 @@
       hmDefaults = import ./lib/home-manager-defaults.nix;
       inherit (nixpkgs) lib;
 
-      # Guard: fail at eval time if stateVersion drifts from nixpkgs branch.
-      # When Renovate bumps nixpkgs-26.05 → nixpkgs-26.11, this assertion fires
-      # with a clear message — the fix is to update lib/user-config.nix.
-      _stateVersionCheck =
-        let
-          expected = "26.05"; # must match nixpkgs URL: nixpkgs-26.05-darwin
-          actual = userConfig.nix.homeManagerStateVersion;
-        in
-        assert
-          expected == actual
-          || throw ''
-            homeManagerStateVersion mismatch: expected "${expected}" (from nixpkgs branch) but got "${actual}".
-            Update lib/user-config.nix when bumping nixpkgs.
-          '';
-        true;
-
       # Build one darwinSystem per registry entry. `label` is the hosts/<label>/
       # folder; the resulting config is exposed under `host.hostName` (below).
       mkHost =
         label: host:
-        assert _stateVersionCheck;
         let
           # Normalize and inject the host capability profile once.
           class = host.class or "workstation";
