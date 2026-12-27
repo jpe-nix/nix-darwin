@@ -103,14 +103,18 @@ let
   ++ lib.optionals hostConfig.homebrew.ai.antigravityDesktop [
     (app "/Applications/Antigravity.app" { cask = "antigravity"; })
   ]
-  ++ lib.optionals hostConfig.homebrew.ai.claudeDesktop [
-    (app "/Applications/Claude.app" { cask = "claude"; })
-  ]
   ++ lib.optionals enableWorkstationApps [
     (app "${homeDir}/Applications/Gemini.app" {
       manual = "vendor download; the Homebrew gemini cask installs a different app bundle";
     })
-
+  ]
+  ++ lib.optionals hostConfig.homebrew.ai.claudeDesktop [
+    (app "/Applications/Claude.app" { cask = "claude"; })
+  ]
+  ++ lib.optional (builtins.elem "claude-duet" declared.casks) (
+    app "/Applications/Claude Duet.app" { cask = "claude-duet"; }
+  )
+  ++ lib.optionals enableWorkstationApps [
     # Remote Desktop (positioned at the very end of app icons)
     (app "/Applications/Windows App.app" { mas = 1295203466; })
   ];
