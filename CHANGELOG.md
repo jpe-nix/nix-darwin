@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.72.0](https://github.com/jpe-nix/nix-darwin/compare/v4.71.0...v4.72.0) (2026-12-27)
+
+
+### Features
+
+* **dock:** put Gemini after Antigravity and Claude Duet after Claude ([#3709](https://github.com/jpe-nix/nix-darwin/issues/3709)) ([0a41685](https://github.com/jpe-nix/nix-darwin/commit/0a41685ebe6e40e6139631299a75607a735131a8))
+
 ## [4.71.0](https://github.com/jpe-nix/nix-darwin/compare/v4.70.3...v4.71.0) (2026-12-27)
 
 
