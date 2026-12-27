@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.70.3](https://github.com/jpe-nix/nix-darwin/compare/v4.70.2...v4.70.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **mac-studio:** remove the nightly build that nothing uses ([#3703](https://github.com/jpe-nix/nix-darwin/issues/3703)) ([ed2ed15](https://github.com/jpe-nix/nix-darwin/commit/ed2ed1566b2b18618c80dccc7f3bacabe1479c0a))
+
 ## [4.70.2](https://github.com/jpe-nix/nix-darwin/compare/v4.70.1...v4.70.2) (2026-12-27)
 
 
