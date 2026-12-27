@@ -68,10 +68,6 @@ in
 
   # --- Nixpkgs Configuration ---
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [
-    (import ../../overlays/direnv-darwin-fix.nix) # TEMPORARY: NixOS/nix#6065
-    (import ../../overlays/python-darwin-test-fixes.nix) # TEMPORARY: pgvector + accelerate
-  ];
 
   # --- User Configuration ---
   users = {

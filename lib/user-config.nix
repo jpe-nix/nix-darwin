@@ -123,10 +123,8 @@ in
   # ==========================================================================
   nix = {
     # Home-manager stateVersion - single source of truth
-    # NixOS 26.05 (released May 2026)
-    # Kept in lockstep with the nixpkgs branch in flake.nix — the
-    # _stateVersionCheck assertion there fails eval if the two drift.
-    # Reference: https://nixos.org/blog/announcements/
+    # Not the release in use: it stays when nixpkgs moves on, unless the Home
+    # Manager release notes of the jump were checked.
     homeManagerStateVersion = "26.05";
   };
 

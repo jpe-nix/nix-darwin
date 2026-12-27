@@ -217,7 +217,7 @@ in
     # in the same change that relocks nix-ai to a revision that defines it.
 
     # cecli (nix-ai's Aider fork) is disabled — unused, and its
-    # tree-sitter-language-pack<=0.13.0 pin fails to build on nixpkgs 26.05
+    # tree-sitter-language-pack<=0.13.0 pin fails to build on the pinned nixpkgs
     # (which ships 1.4.1). mkForce overrides nix-ai's unconditional enable
     # (modules/default.nix). Re-enable in nix-ai once the dep bound is relaxed.
     cecli.enable = lib.mkForce false;
