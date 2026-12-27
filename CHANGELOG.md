@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.71.0](https://github.com/jpe-nix/nix-darwin/compare/v4.70.3...v4.71.0) (2026-12-27)
+
+
+### Features
+
+* **hermes:** expose hermes-agent Home Manager module on all macOS hosts ([#3706](https://github.com/jpe-nix/nix-darwin/issues/3706)) ([1e63f04](https://github.com/jpe-nix/nix-darwin/commit/1e63f045ab37971219dec8720b2876d6e6833cf4))
+
 ## [4.70.3](https://github.com/jpe-nix/nix-darwin/compare/v4.70.2...v4.70.3) (2026-12-27)
 
 
