@@ -17,7 +17,7 @@
 # would make codesign expect a complete app bundle.
 
 src: final: prev:
-prev.lib.optionalAttrs prev.stdenv.isDarwin {
+prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
   macmon = prev.macmon.overrideAttrs (_: {
     inherit src;
     inherit ((prev.lib.importTOML "${src}/Cargo.toml").package) version;
