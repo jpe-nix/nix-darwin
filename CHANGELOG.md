@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.70.2](https://github.com/jpe-nix/nix-darwin/compare/v4.70.1...v4.70.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **comin:** use the released package without a local patch ([#3700](https://github.com/jpe-nix/nix-darwin/issues/3700)) ([21c4d34](https://github.com/jpe-nix/nix-darwin/commit/21c4d34e2a28fb979ef13435eacd9feb5864d97b))
+
 ## [4.70.1](https://github.com/jpe-nix/nix-darwin/compare/v4.70.0...v4.70.1) (2026-12-27)
 
 
