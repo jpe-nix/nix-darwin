@@ -384,13 +384,11 @@
                   nix-ai.homeManagerModules.default
                   nix-home.homeManagerModules.default
                   inputs.jpe-ai-voice.homeManagerModules.default
+                  inputs.hermes-agent.homeManagerModules.default
                 ]
                 ++ lib.optionals (label == "macbook-m4") [
                   nix-ai-open-harness.homeManagerModules.default
                   nix-openwhispr.homeManagerModules.default
-                ]
-                ++ lib.optionals (label == "mac-studio") [
-                  inputs.hermes-agent.homeManagerModules.default
                 ];
               };
             }
