@@ -35,7 +35,6 @@ in
   imports = [
     ../common/default.nix
     ./gh-runner.nix
-    ./nix-prebuild.nix
   ];
 
   users.users.${hostAdminUser} = {
