@@ -122,9 +122,9 @@ in
   # Nix/NixOS Configuration
   # ==========================================================================
   nix = {
-    # Home-manager stateVersion - single source of truth
-    # Not the release in use: it stays when nixpkgs moves on, unless the Home
-    # Manager release notes of the jump were checked.
+    # Home Manager's stateVersion, read by nix-home. Not the release in use: it
+    # stays when nixpkgs moves on, unless the Home Manager release notes of the
+    # jump were checked.
     homeManagerStateVersion = "26.05";
   };
 

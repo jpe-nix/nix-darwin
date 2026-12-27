@@ -21,7 +21,7 @@ let
     if cfg.tlsMode == "route53" then
       pkgs.caddy.withPlugins {
         plugins = [ "github.com/caddy-dns/route53@v1.6.2" ];
-        hash = "sha256-/G82qaQUcNaCSmSHWnyOIYbK+K6oHHUHWEpR+4lke54=";
+        hash = "sha256-cd6f3A2BdmOmi8excEfqT0bghmF40tI6zlABQmw/eqw=";
       }
     else
       pkgs.caddy;
