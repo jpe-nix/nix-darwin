@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.72.1](https://github.com/jpe-nix/nix-darwin/compare/v4.72.0...v4.72.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** update nix-ai to 8.101.0 ([#3712](https://github.com/jpe-nix/nix-darwin/issues/3712)) ([e7d4ca4](https://github.com/jpe-nix/nix-darwin/commit/e7d4ca43534140297cb04a97d702fd7d7b365ac1))
+
 ## [4.72.0](https://github.com/jpe-nix/nix-darwin/compare/v4.71.0...v4.72.0) (2026-12-27)
 
 
