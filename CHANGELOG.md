@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.70.1](https://github.com/jpe-nix/nix-darwin/compare/v4.70.0...v4.70.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **llm-gate:** set the source hash of caddy for release 26.11 ([#3696](https://github.com/jpe-nix/nix-darwin/issues/3696)) ([e0b1838](https://github.com/jpe-nix/nix-darwin/commit/e0b18384d2d175e1c4c9e6575f5799d32ede8605))
+
 ## [4.70.0](https://github.com/jpe-nix/nix-darwin/compare/v4.69.0...v4.70.0) (2026-12-27)
 
 
