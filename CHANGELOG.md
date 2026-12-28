@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.75.1](https://github.com/jpe-nix/nix-darwin/compare/v4.75.0...v4.75.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **hosts:** keep the quorum arbiter off by default ([#3725](https://github.com/jpe-nix/nix-darwin/issues/3725)) ([f2ef6be](https://github.com/jpe-nix/nix-darwin/commit/f2ef6beef295aacf7aaad64e5c4fb12b6c8d63ab))
+
 ## [4.75.0](https://github.com/jpe-nix/nix-darwin/compare/v4.74.0...v4.75.0) (2026-12-28)
 
 
