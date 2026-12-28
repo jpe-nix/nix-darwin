@@ -31,7 +31,11 @@ assert macbookSshdConfig == expectedMacbookSshdConfig;
 assert
   studio.config.environment.etc."ssh/principals/${studioPrimaryUser}".text
   == "${studioPrimaryUser}\n";
-assert studio.config.environment.etc."ssh/principals/host-admin".text == "ai-agent\n";
+assert
+  studio.config.environment.etc."ssh/principals/host-admin".text == ''
+    ai-agent
+    restrict,command="${studio.pkgs.rrsync}/bin/rrsync -ro /Volumes/HuggingFace/hub" model-backup
+  '';
 assert pkgs.lib.hasInfix "AuthorizedPrincipalsCommand /bin/cat /etc/ssh/principals/%u"
   studioSshdConfig;
 assert pkgs.lib.hasInfix "TrustedUserCAKeys /etc/ssh/trusted-user-ca-keys.pem"

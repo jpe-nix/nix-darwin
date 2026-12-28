@@ -70,7 +70,8 @@ in
     default = { };
     description = ''
       Map SSH certificate principals to the macOS login accounts that accept
-      them. Each login account receives its own file under /etc/ssh/principals.
+      them. A principal may carry key options in front, as in authorized_keys.
+      Each login account receives its own file under /etc/ssh/principals.
     '';
   };
 
