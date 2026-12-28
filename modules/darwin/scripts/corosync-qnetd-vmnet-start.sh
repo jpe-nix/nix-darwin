@@ -20,8 +20,10 @@
 : "${SOCKET_VMNET_BIN:?SOCKET_VMNET_BIN must be set}"
 : "${VMNET_INTERFACE:?VMNET_INTERFACE must be set}"
 : "${VMNET_SOCKET_PATH:?VMNET_SOCKET_PATH must be set}"
+: "${VMNET_SOCKET_GROUP:?VMNET_SOCKET_GROUP must be set}"
 
 mkdir -p "$(dirname "$VMNET_SOCKET_PATH")"
 rm -f "$VMNET_SOCKET_PATH"
 
-exec "$SOCKET_VMNET_BIN" --vmnet-mode=bridged --vmnet-interface="$VMNET_INTERFACE" "$VMNET_SOCKET_PATH"
+exec "$SOCKET_VMNET_BIN" --vmnet-mode=bridged --vmnet-interface="$VMNET_INTERFACE" \
+  --socket-group="$VMNET_SOCKET_GROUP" "$VMNET_SOCKET_PATH"

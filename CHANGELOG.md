@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.73.1](https://github.com/jpe-nix/nix-darwin/compare/v4.73.0...v4.73.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **corosync-qnetd:** run the guest under its own service account ([#3719](https://github.com/jpe-nix/nix-darwin/issues/3719)) ([1417efd](https://github.com/jpe-nix/nix-darwin/commit/1417efd3416a7674838287cb25fbe11c6336f43b))
+
 ## [4.73.0](https://github.com/jpe-nix/nix-darwin/compare/v4.72.1...v4.73.0) (2026-12-27)
 
 
