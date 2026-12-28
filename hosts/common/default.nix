@@ -98,7 +98,8 @@ in
 
     # Dedicated APFS volumes for logical data separation. Every host gets the
     # same volumes, sharing the container's free space; a host adds its own
-    # through `apfsVolumes` in its lib/hosts file.
+    # through `apfsVolumes` in its lib/hosts file. A quota applies when a volume
+    # is created; an existing volume keeps the ceiling it was created with.
     # See modules/darwin/apps/apfs-volumes.nix.
     apfsVolumes = lib.mkIf (hostConfig ? apfsContainer) {
       enable = true;

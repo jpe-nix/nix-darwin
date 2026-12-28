@@ -178,16 +178,22 @@ in
       description = "HuggingFace cache volume path; Spotlight indexing disabled here.";
     };
 
+    llmCacheVolume = lib.mkOption {
+      type = lib.types.str;
+      default = "/Volumes/llm-cache";
+      description = "Volume path for regenerable model-server caches; Spotlight indexing disabled here.";
+    };
+
     spotlightDisabledVolumes = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [
         cfg.huggingfaceVolume
-        "/Volumes/llm-cache"
+        cfg.llmCacheVolume
       ];
       defaultText = lib.literalExpression ''
         [
           config.system.appleSiliconTunables.huggingfaceVolume
-          "/Volumes/llm-cache"
+          config.system.appleSiliconTunables.llmCacheVolume
         ]
       '';
       description = "Volume mount points with Spotlight indexing disabled (`mdutil -i off`).";
@@ -198,13 +204,13 @@ in
       default = [
         "${userConfig.user.homeDir}/.cache/uv"
         cfg.huggingfaceVolume
-        "/Volumes/llm-cache"
+        cfg.llmCacheVolume
       ];
       defaultText = lib.literalExpression ''
         [
           "''${userConfig.user.homeDir}/.cache/uv"
           config.system.appleSiliconTunables.huggingfaceVolume
-          "/Volumes/llm-cache"
+          config.system.appleSiliconTunables.llmCacheVolume
         ]
       '';
       description = ''
