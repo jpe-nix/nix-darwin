@@ -124,7 +124,7 @@ in
 
     uid = lib.mkOption {
       type = lib.types.ints.positive;
-      default = 403;
+      default = 404;
       description = "Free UID, and GID of the same number, for the guest's service account.";
     };
   };
