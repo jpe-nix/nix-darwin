@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.75.0](https://github.com/jpe-nix/nix-darwin/compare/v4.74.0...v4.75.0) (2026-12-28)
+
+
+### Features
+
+* **ssh:** accept a read-only certificate name for the model folder ([#3729](https://github.com/jpe-nix/nix-darwin/issues/3729)) ([d982151](https://github.com/jpe-nix/nix-darwin/commit/d982151ab923e86f709830f91c343a8d6facfa48))
+
+
+### Bug Fixes
+
+* **macmon:** reload the exporter with each macmon version ([#3731](https://github.com/jpe-nix/nix-darwin/issues/3731)) ([23e55ea](https://github.com/jpe-nix/nix-darwin/commit/23e55eade5b8a264d61054951792893e7cfcc8cc))
+
 ## [4.74.0](https://github.com/jpe-nix/nix-darwin/compare/v4.73.2...v4.74.0) (2026-12-28)
 
 

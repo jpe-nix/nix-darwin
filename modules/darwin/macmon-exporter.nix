@@ -1,6 +1,11 @@
 # macmon Prometheus exporter: GPU active residency and power metrics on
 # /metrics, scraped by the homelab Prometheus for accelerator busy %.
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  pkgs,
+  ...
+}:
 {
   options.services.macmon-exporter.port = lib.mkOption {
     type = lib.types.port;
@@ -10,8 +15,10 @@
 
   config.launchd.daemons.macmon-exporter.serviceConfig = {
     Label = "dev.local.macmon-exporter";
+    # The store path changes with each macmon version, so activation reloads the
+    # daemon onto the installed binary.
     ProgramArguments = [
-      "/run/current-system/sw/bin/macmon"
+      (lib.getExe pkgs.macmon)
       "serve"
       "--port"
       (toString config.services.macmon-exporter.port)

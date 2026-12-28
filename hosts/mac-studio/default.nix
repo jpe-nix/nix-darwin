@@ -52,7 +52,12 @@ in
   # attrset (statix W20: avoid repeated top-level keys).
   security = {
     sshCaPublicKey = "/etc/ssh/trusted-user-ca-keys.pem";
-    sshCaPrincipals.${hostAdminUser} = [ "ai-agent" ];
+    sshCaPrincipals.${hostAdminUser} = [
+      # This certificate name may only read the model folder. sshd uses the first
+      # line that matches, so the restricted name comes first.
+      ''restrict,command="${pkgs.rrsync}/bin/rrsync -ro ${config.system.appleSiliconTunables.huggingfaceVolume}/hub" model-backup''
+      "ai-agent"
+    ];
 
     # Inbound services admitted through the pf anchor (pf-hardening.nix) before
     # its default-deny. Sources reuse security.pf.allowedSshSources; the flake's
