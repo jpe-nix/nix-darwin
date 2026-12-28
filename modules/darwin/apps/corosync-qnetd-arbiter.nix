@@ -22,6 +22,7 @@ let
 
   vmnetSocketPath = "${cfg.dataDir}/vmnet.bridged.sock";
   limaHome = "${cfg.dataDir}/lima-home";
+  vmLog = "${cfg.dataDir}/vm.log";
   limaInstance = "corosync-qnetd";
   # limactl exits when it runs as root, so the guest has its own account.
   serviceUser = "_corosync-qnetd";
@@ -142,12 +143,14 @@ in
       groups.${serviceUser}.gid = cfg.uid;
     };
 
-    # Root owns the directory it writes the socket and its log to; the service
-    # account can only pass through it to the socket and its own home. This runs
-    # after the accounts exist and before launchd opens the daemons' log files.
+    # Root owns the directory of the socket and the logs; the service account can
+    # only pass through it to the socket, its log and its own home, and cannot
+    # put a link in place of a log that launchd opens. This runs after the
+    # accounts exist and before launchd opens the daemons' log files.
     system.activationScripts.launchd.text = lib.mkBefore ''
       /usr/bin/install -d -o root -g ${serviceUser} -m 0710 "${cfg.dataDir}"
       /usr/bin/install -d -o ${serviceUser} -g ${serviceUser} -m 0700 "${limaHome}"
+      [ -e "${vmLog}" ] || /usr/bin/install -o ${serviceUser} -g ${serviceUser} -m 0640 /dev/null "${vmLog}"
     '';
 
     launchd.daemons.corosync-qnetd-vmnet = {
@@ -182,8 +185,8 @@ in
         };
         RunAtLoad = true;
         KeepAlive = true;
-        StandardErrorPath = "${limaHome}/vm.err.log";
-        StandardOutPath = "${limaHome}/vm.out.log";
+        StandardErrorPath = vmLog;
+        StandardOutPath = vmLog;
         # Give the vmnet daemon a head start so the guest's network device
         # attaches to a live socket on the first boot after a machine restart.
         ThrottleInterval = 10;
