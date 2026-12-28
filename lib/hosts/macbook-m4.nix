@@ -70,6 +70,9 @@
   # below. diskutil apfs list to find it. A `quota` is a hard size ceiling (a
   # maximum, not a reservation).
   apfsContainer = "disk3";
+  # Ceiling of the HuggingFace volume alone, a quarter of the disk: diskutil
+  # takes no percentage here.
+  huggingFaceQuota = "498g";
   apfsVolumes = [
     # Capped: holds a continuously-appended local data set bounded only by
     # time-based retention, which does not bound a burst. The ceiling keeps it
