@@ -33,7 +33,7 @@ assert
   == "${studioPrimaryUser}\n";
 assert
   studio.config.environment.etc."ssh/principals/host-admin".text == ''
-    restrict,command="${studio.pkgs.rrsync}/bin/rrsync -ro /Volumes/HuggingFace/hub" model-backup
+    restrict,command="${studio.pkgs.rrsync}/bin/rrsync -ro ${studio.config.system.appleSiliconTunables.huggingfaceVolume}/hub" model-backup
     ai-agent
   '';
 assert pkgs.lib.hasInfix "AuthorizedPrincipalsCommand /bin/cat /etc/ssh/principals/%u"
