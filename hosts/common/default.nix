@@ -97,15 +97,23 @@ in
     };
 
     # Dedicated APFS volumes for logical data separation. Every host gets the
-    # same volumes without a quota, sharing the container's free space; a host
-    # adds its own through `apfsVolumes` in its lib/hosts file.
+    # same volumes, sharing the container's free space; a host adds its own
+    # through `apfsVolumes` in its lib/hosts file.
     # See modules/darwin/apps/apfs-volumes.nix.
     apfsVolumes = lib.mkIf (hostConfig ? apfsContainer) {
       enable = true;
       inherit (hostConfig) apfsContainer;
       volumes = [
         "git"
-        "HuggingFace"
+        {
+          name = "HuggingFace";
+          quota = hostConfig.huggingFaceQuota;
+        }
+        # Regenerable model-server caches; nix-ai keeps each cache below the quota.
+        {
+          name = "llm-cache";
+          quota = "50g";
+        }
       ]
       ++ (hostConfig.apfsVolumes or [ ]);
     };

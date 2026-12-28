@@ -180,8 +180,16 @@ in
 
     spotlightDisabledVolumes = lib.mkOption {
       type = lib.types.listOf lib.types.str;
-      default = [ cfg.huggingfaceVolume ];
-      defaultText = lib.literalExpression "[ config.system.appleSiliconTunables.huggingfaceVolume ]";
+      default = [
+        cfg.huggingfaceVolume
+        "/Volumes/llm-cache"
+      ];
+      defaultText = lib.literalExpression ''
+        [
+          config.system.appleSiliconTunables.huggingfaceVolume
+          "/Volumes/llm-cache"
+        ]
+      '';
       description = "Volume mount points with Spotlight indexing disabled (`mdutil -i off`).";
     };
 
@@ -190,11 +198,13 @@ in
       default = [
         "${userConfig.user.homeDir}/.cache/uv"
         cfg.huggingfaceVolume
+        "/Volumes/llm-cache"
       ];
       defaultText = lib.literalExpression ''
         [
           "''${userConfig.user.homeDir}/.cache/uv"
           config.system.appleSiliconTunables.huggingfaceVolume
+          "/Volumes/llm-cache"
         ]
       '';
       description = ''

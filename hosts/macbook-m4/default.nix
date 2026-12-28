@@ -136,10 +136,12 @@ in
         config.system.appleSiliconTunables.huggingfaceVolume
         "/Volumes/Streams"
         "/Volumes/BinaryStore"
+        "/Volumes/llm-cache"
       ];
       timeMachineExcludes = [
         "${userConfig.user.homeDir}/.cache/uv"
         config.system.appleSiliconTunables.huggingfaceVolume
+        "/Volumes/llm-cache"
       ];
     };
 
