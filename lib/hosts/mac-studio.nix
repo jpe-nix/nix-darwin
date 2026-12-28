@@ -76,4 +76,7 @@ in
   # Container of the shared volumes (hosts/common/default.nix); id confirmed via
   # `diskutil apfs list` (single 4TB internal).
   apfsContainer = "disk3";
+  # Ceiling of the HuggingFace volume alone, a quarter of the disk: diskutil
+  # takes no percentage here.
+  huggingFaceQuota = "998g";
 }

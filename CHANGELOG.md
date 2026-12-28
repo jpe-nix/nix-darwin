@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.74.0](https://github.com/jpe-nix/nix-darwin/compare/v4.73.2...v4.74.0) (2026-12-28)
+
+
+### Features
+
+* **apfs:** add a capped llm-cache volume and size the model volume ([#3726](https://github.com/jpe-nix/nix-darwin/issues/3726)) ([5a173af](https://github.com/jpe-nix/nix-darwin/commit/5a173afec511ed1c39289ec443ee85616532d26a))
+* **nix-storage:** prune old GC roots in the weekly cleanup ([#3727](https://github.com/jpe-nix/nix-darwin/issues/3727)) ([cf9c212](https://github.com/jpe-nix/nix-darwin/commit/cf9c21255ef86e189c201c5e560ddb1a4ce891a0))
+
 ## [4.73.2](https://github.com/jpe-nix/nix-darwin/compare/v4.73.1...v4.73.2) (2026-12-28)
 
 
