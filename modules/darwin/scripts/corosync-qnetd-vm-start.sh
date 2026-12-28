@@ -10,9 +10,9 @@
 # ponytail: polling, not an event-driven watch — Lima has no "wait for stop"
 # primitive; upgrade to `limactl` event streaming if it ever ships one.
 #
-# LIMA_HOME is set by the caller (the LaunchDaemon's EnvironmentVariables) to
-# a root-writable directory — Lima's default $HOME/.lima assumes an
-# interactive user session, which a boot-time root LaunchDaemon does not have.
+# The LaunchDaemon runs this as a service account, because limactl exits as
+# root, and sets HOME and LIMA_HOME to that account's own directory: limactl
+# needs HOME, and a boot-time daemon has no login session to take it from.
 #
 # `pkgs.writeShellApplication` wraps this in `set -euo pipefail` and lints it.
 

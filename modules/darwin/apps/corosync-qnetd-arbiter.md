@@ -92,8 +92,10 @@ separate change in the Proxmox-side repo:
 - Run `pvecm qdevice setup <arbiter-lan-ip>` from one node (this performs the
   cert exchange with `corosync-qnetd`; nothing pre-provisions certs here).
 - The arbiter's LAN IP is whatever DHCP assigns the bridged guest — check
-  `limactl shell corosync-qnetd -- ip -4 addr show lima0` after this module
-  is enabled and activated.
+  `ip -4 addr show lima0` in the guest after this module is enabled and
+  activated. The guest belongs to the service account `_corosync-qnetd`
+  (`limactl` exits as root), so its `limactl shell` runs as that account
+  with `LIMA_HOME=/opt/corosync-qnetd-arbiter/lima-home/.lima`.
 
 [qnetd]: https://manpages.debian.org/corosync-qnetd
 [socket-vmnet-readme]: https://github.com/lima-vm/socket_vmnet/blob/master/README.md

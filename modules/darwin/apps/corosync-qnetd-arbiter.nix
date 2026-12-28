@@ -23,6 +23,8 @@ let
   vmnetSocketPath = "${cfg.dataDir}/vmnet.bridged.sock";
   limaHome = "${cfg.dataDir}/lima-home";
   limaInstance = "corosync-qnetd";
+  # limactl exits when it runs as root, so the guest has its own account.
+  serviceUser = "_corosync-qnetd";
 
   # Ubuntu LTS cloud image — the only guest OS this module has been written
   # against. corosync-qnetd ships in Ubuntu's universe repo; no other
@@ -37,6 +39,9 @@ let
     memory: "${cfg.memoryMiB}MiB"
     disk: "${cfg.diskSize}"
     mounts: []
+    containerd:
+      system: false
+      user: false
     ssh:
       loadDotSSHPubKeys: false
     networks:
@@ -115,11 +120,34 @@ in
       default = "8GiB";
       description = "Guest disk size (Lima `disk` field syntax).";
     };
+
+    uid = lib.mkOption {
+      type = lib.types.ints.positive;
+      default = 403;
+      description = "Free UID, and GID of the same number, for the guest's service account.";
+    };
   };
 
   config = lib.mkIf cfg.enable {
-    system.activationScripts.postActivation.text = lib.mkAfter ''
-      /usr/bin/install -d -o root -g wheel -m 0700 "${cfg.dataDir}" "${limaHome}"
+    users = {
+      knownUsers = [ serviceUser ];
+      knownGroups = [ serviceUser ];
+      users.${serviceUser} = {
+        inherit (cfg) uid;
+        gid = cfg.uid;
+        home = limaHome;
+        description = "corosync-qnetd arbiter";
+        isHidden = true;
+      };
+      groups.${serviceUser}.gid = cfg.uid;
+    };
+
+    # Root owns the directory it writes the socket and its log to; the service
+    # account can only pass through it to the socket and its own home. This runs
+    # after the accounts exist and before launchd opens the daemons' log files.
+    system.activationScripts.launchd.text = lib.mkBefore ''
+      /usr/bin/install -d -o root -g ${serviceUser} -m 0710 "${cfg.dataDir}"
+      /usr/bin/install -d -o ${serviceUser} -g ${serviceUser} -m 0700 "${limaHome}"
     '';
 
     launchd.daemons.corosync-qnetd-vmnet = {
@@ -130,6 +158,7 @@ in
           SOCKET_VMNET_BIN = "${pkgs.socket-vmnet}/bin/socket_vmnet";
           VMNET_INTERFACE = cfg.lanInterface;
           VMNET_SOCKET_PATH = vmnetSocketPath;
+          VMNET_SOCKET_GROUP = serviceUser;
         };
         RunAtLoad = true;
         KeepAlive = true;
@@ -142,16 +171,19 @@ in
       serviceConfig = {
         Label = "com.nix-darwin.corosync-qnetd-vm";
         ProgramArguments = [ "${vmStartScript}/bin/corosync-qnetd-vm-start" ];
+        UserName = serviceUser;
+        GroupName = serviceUser;
         EnvironmentVariables = {
+          HOME = limaHome;
           LIMACTL_BIN = "${pkgs.lima}/bin/limactl";
           LIMA_INSTANCE = limaInstance;
           LIMA_YAML_PATH = "${limaYaml}";
-          LIMA_HOME = limaHome;
+          LIMA_HOME = "${limaHome}/.lima";
         };
         RunAtLoad = true;
         KeepAlive = true;
-        StandardErrorPath = "${cfg.dataDir}/vm.err.log";
-        StandardOutPath = "${cfg.dataDir}/vm.out.log";
+        StandardErrorPath = "${limaHome}/vm.err.log";
+        StandardOutPath = "${limaHome}/vm.out.log";
         # Give the vmnet daemon a head start so the guest's network device
         # attaches to a live socket on the first boot after a machine restart.
         ThrottleInterval = 10;
