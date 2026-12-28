@@ -33,8 +33,8 @@ assert
   == "${studioPrimaryUser}\n";
 assert
   studio.config.environment.etc."ssh/principals/host-admin".text == ''
-    ai-agent
     restrict,command="${studio.pkgs.rrsync}/bin/rrsync -ro /Volumes/HuggingFace/hub" model-backup
+    ai-agent
   '';
 assert pkgs.lib.hasInfix "AuthorizedPrincipalsCommand /bin/cat /etc/ssh/principals/%u"
   studioSshdConfig;
