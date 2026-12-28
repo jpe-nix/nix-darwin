@@ -78,7 +78,7 @@ in
   # determinateNixd's reactive GC only collects *unreferenced* store paths.
   # Old system and user profile generations, `result` links and direnv shells
   # are GC roots, so each one keeps its whole closure alive. nh removes the ones
-  # older than 14 days and then collects; direnv builds a removed shell again on
+  # older than 30 days and then collects; direnv builds a removed shell again on
   # the next visit.
   # nix.gc.automatic cannot be used because Determinate Nix sets nix.enable = false.
   # Runs as root on Sunday at 3:15am.
@@ -92,7 +92,7 @@ in
         "clean"
         "all"
         "--keep-since"
-        "14d"
+        "30d"
       ];
       StartCalendarInterval = [
         {
