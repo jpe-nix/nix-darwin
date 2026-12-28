@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.73.2](https://github.com/jpe-nix/nix-darwin/compare/v4.73.1...v4.73.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **corosync-qnetd:** use a free account number ([#3722](https://github.com/jpe-nix/nix-darwin/issues/3722)) ([e67288d](https://github.com/jpe-nix/nix-darwin/commit/e67288d01003eb2e998063c47b79ca964ea7a1c2))
+
 ## [4.73.1](https://github.com/jpe-nix/nix-darwin/compare/v4.73.0...v4.73.1) (2026-12-28)
 
 
