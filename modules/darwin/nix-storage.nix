@@ -73,20 +73,25 @@ in
   };
 
   # ============================================================================
-  # Scheduled Generation Pruning (LaunchDaemon)
+  # Scheduled Generation and GC Root Pruning (LaunchDaemon)
   # ============================================================================
-  # determinateNixd's reactive GC only collects *unreferenced* store paths —
-  # it does NOT delete old profile generations. Profile generation symlinks are
-  # GC roots, so every old generation keeps its entire system closure alive.
+  # determinateNixd's reactive GC only collects *unreferenced* store paths.
+  # Old system and user profile generations, `result` links and direnv shells
+  # are GC roots, so each one keeps its whole closure alive. nh removes the ones
+  # older than 30 days and then collects; direnv builds a removed shell again on
+  # the next visit.
   # nix.gc.automatic cannot be used because Determinate Nix sets nix.enable = false.
-  # This LaunchDaemon replicates that behaviour: runs as root on Sunday at 3:15am,
-  # deletes all system/user profile generations older than 30 days, then GCs.
+  # Runs as root on Sunday at 3:15am.
   launchd.daemons.nix-gc = {
+    # nh calls `nix store gc`.
+    path = [ "/nix/var/nix/profiles/default/bin" ];
     serviceConfig = {
       Label = "org.nixos.gc";
       ProgramArguments = [
-        "${pkgs.nix}/bin/nix-collect-garbage"
-        "--delete-older-than"
+        "${pkgs.nh}/bin/nh"
+        "clean"
+        "all"
+        "--keep-since"
         "30d"
       ];
       StartCalendarInterval = [
