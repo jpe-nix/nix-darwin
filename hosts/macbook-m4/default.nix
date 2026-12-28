@@ -53,10 +53,9 @@ in
     };
     # Standby build for the corosync-qnetd quorum arbiter (see
     # modules/darwin/apps/corosync-qnetd-arbiter.md): buildable but disabled.
-    # corosync permits exactly one qdevice per cluster, and mac-studio holds
-    # that role as the more available of the two Macs. Flip this to `true`
-    # (and mac-studio's to `false`) only if mac-studio is retired — never run
-    # both at once.
+    # corosync permits exactly one qdevice per cluster, and mac-studio is the
+    # preferred host as the more available of the two Macs. Never enable both
+    # at once.
     corosync-qnetd-arbiter.enable = false;
 
     # Persistently disable unwanted updaters and remove junk plists.
