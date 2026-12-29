@@ -63,6 +63,20 @@ let
   wiredMemoryCommand = builtins.toJSON (
     builtins.readFile "${packPins.cc-edge-macos-power-thermal-io}/default/exec/macos-wired-memory.cmd"
   );
+  # Drive wear from smartctl, one line per metric. The names are those of
+  # smartctl_exporter, so one dashboard covers Macs and servers. Every Mac has one
+  # physical drive, disk0. NVMe counts data units of 512,000 bytes.
+  driveWearCommand = builtins.toJSON (
+    "${lib.getExe pkgs.smartmontools} -j -A -H disk0 | ${lib.getExe pkgs.jq} -c '"
+    + lib.concatStringsSep " | " [
+      ".smart_status.passed as $ok"
+      ".nvme_smart_health_information_log"
+      "{percentage_used, available_spare, media_errors, bytes_written: (.data_units_written * 512000), bytes_read: (.data_units_read * 512000), smart_status: (if $ok then 1 else 0 end)}"
+      "to_entries[]"
+      ''{_metric: "smartctl_device_\(.key)", _value: .value, device: "disk0"}''
+    ]
+    + "'"
+  );
   mlxModels = config.home-manager.users.${userConfig.user.name}.services.aiStack.models or { };
   # launchd log files of the root guard daemons, each where its module is enabled.
   guardDaemonLogs = [
@@ -249,6 +263,22 @@ in
               sendToRoutes: false
               connections:
                 - pipeline: macos_wired_memory
+                  output: cribl_stream
+            in_drive_wear:
+              type: exec
+              disabled: false
+              interval: 3600
+              command: ${driveWearCommand}
+              # Without this, source is the command with its store paths, and
+              # every update would start new series.
+              metadata:
+                - name: source
+                  value: "'smartctl'"
+              breakerRulesets:
+                - Cribl
+              sendToRoutes: false
+              connections:
+                - pipeline: llm_metrics
                   output: cribl_stream
             ${macosMonitorInputsBlock.eslogger}
             # Crash/panic reports. File Source (manual mode: path + "*/"-led glob,

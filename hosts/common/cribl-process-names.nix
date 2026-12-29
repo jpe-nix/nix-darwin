@@ -26,5 +26,9 @@
     "runningboardd"
     # Also matches mds_stores.
     "mds"
+    "nix-daemon"
+    # The container service, then the virtual machine each container runs in.
+    "apple-container"
+    "com.apple.Virtualization.VirtualMachine"
   ];
 }
