@@ -159,7 +159,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${userConfig.user.homeDir}/Library/Logs/mlx-model-server/
               filenames:
                 - "*/*.log"
@@ -185,7 +185,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${userConfig.user.homeDir}/Library/Logs/mlx-cluster/
               maxAgeDur: 3d
               checkFileModTime: true
@@ -203,7 +203,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${userConfig.user.homeDir}/.local/state/mlx-benchmarks/
               filenames:
                 - "*/bench-events.jsonl"
@@ -213,14 +213,14 @@ in
                 - pipeline: bench_events
                   output: cribl_stream
             # Whole-machine + per-process OS metrics (native system_metrics
-            # Source), polled every 10s. The event path remains unchanged. On
+            # Source), polled every 60s. The event path remains unchanged. On
             # workstations, a second branch extracts only node_load5 and stamps
             # it for the existing Stream metric fan-out; other host metrics stay
             # events because this TCP JSON path does not preserve metric metadata.
             in_system_metrics:
               type: system_metrics
               disabled: false
-              pollingInterval: 10
+              pollingInterval: 60
               ${judgeMetadataYaml}
               ${processSetsYaml}
               sendToRoutes: false
@@ -346,7 +346,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 30
+              interval: 60
               path: ${userConfig.user.homeDir}/Library/Application Support/Code/logs/
               maxAgeDur: 3d
               checkFileModTime: true
@@ -397,7 +397,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${userConfig.user.homeDir}/Library/Logs/offbox-sync/
               filenames:
                 - "*/offload.jsonl"
@@ -411,7 +411,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${userConfig.user.homeDir}/Library/Logs/local-jobs/
               filenames:
                 - "*/*.log"
@@ -429,7 +429,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${userConfig.user.homeDir}/Library/Logs/
               depth: 0
               filenames:
@@ -446,7 +446,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: /Library/Logs/
               depth: 0
               filenames:
@@ -467,7 +467,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: ${config.programs.llm-gate.logDir}/
               filenames:
                 - "*/access.*"
@@ -492,7 +492,7 @@ in
               type: file
               disabled: false
               mode: manual
-              interval: 10
+              interval: 60
               path: /var/log/
               filenames:
           ${lib.concatMapStringsSep "\n" (name: "      - \"*/${name}\"") guardDaemonLogs}
