@@ -69,11 +69,11 @@ let
   driveWearCommand = builtins.toJSON (
     "${lib.getExe pkgs.smartmontools} -j -A -H disk0 | ${lib.getExe pkgs.jq} -c '"
     + lib.concatStringsSep " | " [
-      ".smart_status.passed as $ok"
+      ". as $report"
       ".nvme_smart_health_information_log"
-      "{percentage_used, available_spare, media_errors, bytes_written: (.data_units_written * 512000), bytes_read: (.data_units_read * 512000), smart_status: (if $ok then 1 else 0 end)}"
+      "{percentage_used, available_spare, media_errors, bytes_written: (.data_units_written * 512000), bytes_read: (.data_units_read * 512000), smart_status: (if $report.smart_status.passed then 1 else 0 end), temperature: $report.temperature.current}"
       "to_entries[]"
-      ''{_metric: "smartctl_device_\(.key)", _value: .value, device: "disk0"}''
+      ''{_metric: "smartctl_device_\(.key)", _value: .value, device: "disk0"} + (if .key == "temperature" then {temperature_type: "current"} else {} end)''
     ]
     + "'"
   );
