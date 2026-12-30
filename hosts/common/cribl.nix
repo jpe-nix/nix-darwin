@@ -20,9 +20,8 @@ let
     builtins.readFile "${homelab-contracts}/ansible/roles/cribl_edge/files/cribl.json"
   );
 
-  # Released pack pins (./cribl-packs.nix). Pipelines, breakers and exec command
-  # text are read from these derivations, so the released .crbl stays the single
-  # source and nothing is copied into this file.
+  # Released pack pins (./cribl-packs.nix). Pipelines and breakers are read from
+  # these derivations, so the released .crbl stays the single source.
   packPins = import ./cribl-packs.nix { inherit pkgs; };
   codexPack = packPins.cc-edge-codex-io;
   geminiPack = packPins.cc-edge-gemini-antigravity-io;
@@ -30,7 +29,6 @@ let
   # Packs whose worker-level pipelines and breakers this file installs.
   workerPacks = lib.attrVals [
     "cc-edge-macos-diagnostic-reports-io"
-    "cc-edge-macos-power-thermal-io"
     "cc-edge-ai-transcript-shared-io"
     "cc-edge-mlx-serving-io"
     "cc-edge-macos-process-telemetry-io"
@@ -57,12 +55,9 @@ let
     pack: builtins.readFile "${pack}/default/breakers.yml"
   ) (lib.filter (pack: builtins.pathExists "${pack}/default/breakers.yml") workerPacks);
 
-  # The wired-memory command text lives in the power/thermal pack. JSON encoding
-  # gives a YAML double-quoted scalar that decodes to the same bytes, since the
-  # command contains quotes and backslashes.
-  wiredMemoryCommand = builtins.toJSON (
-    builtins.readFile "${packPins.cc-edge-macos-power-thermal-io}/default/exec/macos-wired-memory.cmd"
-  );
+  # JSON encoding gives a YAML double-quoted scalar that decodes to the same
+  # bytes, since the command contains quotes and backslashes.
+  wiredMemoryCommand = builtins.toJSON (lib.fileContents ./scripts/macos-wired-memory.cmd);
   mlxModels = config.home-manager.users.${userConfig.user.name}.services.aiStack.models or { };
   # launchd log files of the root guard daemons, each where its module is enabled.
   guardDaemonLogs = [
@@ -228,7 +223,7 @@ in
                 - pipeline: llm_metrics
                   output: cribl_stream
               ${workstationLoadConnectionYaml}
-            # macOS logs and wired memory. Each input connects to the released
+            # macOS logs and wired memory. Each log input connects to the released
             # pack pipeline that stamps its index and sourcetype. Edge runs as
             # root here, so DiagnosticReports reads succeed.
             #
@@ -236,20 +231,21 @@ in
             # Wired memory + the GPU wired ceiling (iogpu.wired_limit_mb):
             # system_metrics exposes memory_percent only, neither of these. At
             # wired has been observed at 91.3 GiB against a 100 GiB ceiling,
-            # which is the signal that predicts exhaustion. The command text is read
-            # from the pinned pack (stock binaries chained, no script file);
-            # it also emits wired_ceiling_bytes on top of the four headline
-            # fields. Named in_* to match this instance's inputs -- the pack
-            # calls it macos-wired-memory.
+            # which is the signal that predicts exhaustion. The command chains
+            # stock binaries.
             in_macos_wired_memory:
               type: exec
               disabled: false
               interval: 60
               command: ${wiredMemoryCommand}
+              metadata:
+                - name: index
+                  value: "'mac_perf'"
+                - name: sourcetype
+                  value: "'macos:perf:wired_memory'"
               sendToRoutes: false
               connections:
-                - pipeline: macos_wired_memory
-                  output: cribl_stream
+                - output: cribl_stream
             ${macosMonitorInputsBlock.eslogger}
             # Crash/panic reports. File Source (manual mode: path + "*/"-led glob,
             # per the #1623 lesson). System + user DiagnosticReports dirs.

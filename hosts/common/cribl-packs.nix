@@ -1,10 +1,10 @@
 # Released Cribl Edge pack pins for the macOS Edge (standalone GitOps config).
 #
 # Each pack is a fetchzip of its released .crbl (tar.gz) asset, pinned by the
-# SRI hash of the unpacked tree. ./cribl.nix consumes this attrset three ways:
-# `packs` (deployment, gated by the homelab-contracts catalog), worker-level
-# pipelines and breakers, and exec command text. The pins hold no Cribl content;
-# that lives in the pack repositories.
+# SRI hash of the unpacked tree. ./cribl.nix consumes this attrset two ways:
+# `packs` (deployment, gated by the homelab-contracts catalog) and worker-level
+# pipelines and breakers. The pins hold no Cribl content; that lives in the pack
+# repositories.
 { pkgs }:
 
 {
@@ -24,12 +24,6 @@
     url = "https://github.com/jpe-cribl/cc-edge-macos-diagnostic-reports-io/releases/download/v0.1.0/cc-edge-macos-diagnostic-reports-io-0.1.0.crbl";
     extension = "tar.gz";
     hash = "sha256-M9zG4nzb/hR+qZsn20OI6mBuEs7Ms94DvuU/riL7ftQ=";
-    stripRoot = false;
-  };
-  cc-edge-macos-power-thermal-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-power-thermal-io/releases/download/v0.2.0/cc-edge-macos-power-thermal-io-0.2.0.crbl";
-    extension = "tar.gz";
-    hash = "sha256-kj3EBCdIcjTmsNwuJpzOwzP0QpjGgVR0rf4BfCrORAk=";
     stripRoot = false;
   };
   cc-edge-ai-transcript-shared-io = pkgs.fetchzip {
