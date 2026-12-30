@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.75.2](https://github.com/jpe-nix/nix-darwin/compare/v4.75.1...v4.75.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **cribl:** keep the wired-memory command in this repository ([#3738](https://github.com/jpe-nix/nix-darwin/issues/3738)) ([08ffd03](https://github.com/jpe-nix/nix-darwin/commit/08ffd034802aa9fc91d5a659ed2cfb0d729bf715))
+
 ## [4.75.1](https://github.com/jpe-nix/nix-darwin/compare/v4.75.0...v4.75.1) (2026-12-28)
 
 
