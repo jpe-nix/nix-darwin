@@ -3,6 +3,7 @@
 {
   lib,
   config,
+  launchdTrampolineArgs,
   pkgs,
   ...
 }:
@@ -17,7 +18,7 @@
     Label = "dev.local.macmon-exporter";
     # The store path changes with each macmon version, so activation reloads the
     # daemon onto the installed binary.
-    ProgramArguments = [
+    ProgramArguments = launchdTrampolineArgs "macmon-exporter" [
       (lib.getExe pkgs.macmon)
       "serve"
       "--port"

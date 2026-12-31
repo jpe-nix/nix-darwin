@@ -23,6 +23,7 @@ let
   disabled = render false;
   daemon = enabled.launchd.daemons.set-resource-limits.serviceConfig;
   env = daemon.EnvironmentVariables;
+  bootJob = enabled.launchd.daemons.activate-system.serviceConfig.ProgramArguments;
   activation = enabled.system.activationScripts.script.text;
 in
 assert nofile > 0;
@@ -33,6 +34,8 @@ assert pkgs.lib.hasInfix "LAUNCHCTL_MAXFILES_SOFT=${pkgs.lib.escapeShellArg (toS
 assert pkgs.lib.hasInfix "LAUNCHCTL_MAXFILES_HARD=${pkgs.lib.escapeShellArg (toString nofile)}"
   activation;
 assert !(pkgs.lib.hasPrefix "/nix/" (builtins.head daemon.ProgramArguments));
+assert baseNameOf (builtins.head bootJob) == "activate-system";
+assert pkgs.lib.hasInfix "launchd-trampolines/activate-system" activation;
 assert env.MAXCONSTRAINEDTHREADS == "400";
 assert pkgs.lib.hasInfix "MAXCONSTRAINEDTHREADS=400" activation;
 assert !(pkgs.lib.hasInfix "system-limits-apply" disabled.system.activationScripts.script.text);
