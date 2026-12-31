@@ -144,7 +144,7 @@
     # nixpkgs is not followed: upstream builds against its own pinned nixpkgs.
     # renovate: datasource=github-releases depName=NousResearch/hermes-agent versioning=semver
     hermes-agent = {
-      url = "github:NousResearch/hermes-agent/v1.0.8";
+      url = "github:NousResearch/hermes-agent/v1.1.0";
     };
 
     # Renovate tracks these pinned tap sources through the flake lock.

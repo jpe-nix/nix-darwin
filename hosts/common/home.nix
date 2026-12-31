@@ -131,6 +131,8 @@ in
     # Unmanaged symlinks at managed paths abort checkLinkTargets and no backup
     # option covers them; clear them before the collision check runs.
     ./hm-collision-clear.nix
+    # Settings removed from the Hermes declaration also leave its live config.yaml.
+    ./hermes-settings-prune.nix
   ];
 
   # macOS Application Management: copyApps gives stable paths for TCC persistence.
@@ -149,6 +151,9 @@ in
   # (normalized in flake.nix mkHost, so the attr always exists).
   home-profile.preset = hostConfig.class;
   home-profile.features.vscode.enable = true;
+
+  # Hermes schedules only the jobs it is asked for; upstream lets it propose more by default.
+  services.hermes-agent.settings.cron.proactive = false;
 
   # MLX-capable Macs share the same router endpoint and local proxy roles.
   # The bearer source stays in each host config because it depends on how that

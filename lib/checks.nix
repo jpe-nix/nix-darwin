@@ -96,7 +96,7 @@ in
           flock
           jq
           perl
-          python3
+          (python3.withPackages (ps: [ ps.ruamel-yaml ]))
           yq-go
         ];
         HM_COLLISION_CLEAR_SWEEP = hmCollisionClearSweep;
