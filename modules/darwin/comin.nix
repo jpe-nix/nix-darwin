@@ -98,6 +98,14 @@ in
 
     environment.systemPackages = [ holdPkg ];
 
+    # comin's own metrics say whether its last fetch, evaluation, build and deployment failed.
+    security.pf.allowedTcpServices = [
+      {
+        sources = config.security.pf.allowedSshSources;
+        inherit (config.services.comin.exporter) port;
+      }
+    ];
+
     services.comin = {
       enable = true;
       remotes = [
