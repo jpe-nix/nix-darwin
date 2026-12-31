@@ -3,7 +3,7 @@
 # App Management permission issues during early boot.
 #
 # See: docs/boot-failure/root-cause.md
-{ pkgs, ... }:
+{ launchdTrampolineArgs, pkgs, ... }:
 
 let
   bootActivationScript = pkgs.writeShellScript "nix-boot-activation" ''
@@ -97,10 +97,9 @@ in
     serviceConfig = {
       Label = "org.nixos.symlink-boot";
 
-      ProgramArguments = [
-        "/bin/sh"
-        "-c"
-        "/bin/wait4path /nix/store && exec /bin/bash ${bootActivationScript}"
+      ProgramArguments = launchdTrampolineArgs "nix-boot-activation" [
+        "/bin/bash"
+        "${bootActivationScript}"
       ];
 
       RunAtLoad = true;

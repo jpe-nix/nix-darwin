@@ -17,11 +17,39 @@ let
   jobNames = lib.unique (
     map (lib.removePrefix prefix) (lib.filter (lib.hasPrefix prefix) firstPrograms)
   );
+
+  programArguments = trampoline.programArguments trampoline.systemDirectory;
+
+  # nix-darwin starts every job with a `command` or `script` through /bin/sh, and macOS lists it under that name.
+  # Starting it through a trampoline shows the job's own name.
+  namedJobs = lib.mkOption {
+    type = lib.types.attrsOf (
+      lib.types.submodule (
+        { name, config, ... }:
+        {
+          config.serviceConfig.ProgramArguments = lib.mkIf (config.command != "") (
+            lib.mkForce (
+              programArguments name [
+                "/bin/sh"
+                "-c"
+                "exec ${config.command}"
+              ]
+            )
+          );
+        }
+      )
+    );
+  };
 in
 {
-  _module.args.launchdTrampolineArgs = trampoline.programArguments trampoline.systemDirectory;
+  options.launchd = {
+    daemons = namedJobs;
+    user.agents = namedJobs;
+  };
 
-  system.activationScripts.preActivation.text = lib.mkBefore (
+  config._module.args.launchdTrampolineArgs = programArguments;
+
+  config.system.activationScripts.preActivation.text = lib.mkBefore (
     trampoline.install {
       directory = trampoline.systemDirectory;
       names = jobNames;
