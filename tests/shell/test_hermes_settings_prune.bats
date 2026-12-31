@@ -12,7 +12,6 @@ expect() {
   echo "$1" > config.yaml
   python3 "$BATS_TEST_DIRNAME/../../hosts/common/scripts/hermes-settings-prune.py" declared.json last.json config.yaml
   [ "$(yq -o=json -I=0 '.' config.yaml)" = "$2" ]
-  cmp <(jq -S . declared.json) <(jq -S . last.json)
 }
 
 @test "a setting no longer declared goes while its value is the declared one" {
@@ -21,6 +20,8 @@ expect() {
 
 @test "a setting no longer declared stays when its value was changed" {
   expect '{"cron":{"model":"changed","jobs":1}}' '{"cron":{"model":"changed","jobs":1}}'
+  echo '{"on":1,"group":{"a":1}}' > last.json
+  expect '{"on":true,"group":{}}' '{"on":true,"group":{}}'
 }
 
 @test "a setting that was never declared stays" {

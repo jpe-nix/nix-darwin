@@ -14,34 +14,29 @@ from pathlib import Path
 from ruamel.yaml import YAML
 
 
+def same(a, b):
+    # Python counts 1 and True as equal; their JSON differs.
+    return json.dumps(a, sort_keys=True, default=str) == json.dumps(
+        b, sort_keys=True, default=str
+    )
+
+
 def prune(live, last, declared):
     for key, was in last.items():
         if key not in live:
             continue
         if isinstance(live[key], dict) and isinstance(was, dict):
             now = declared.get(key, {})
+            was_empty = not live[key]
             if isinstance(now, dict):
                 prune(live[key], was, now)
-            if key not in declared and not live[key]:
+            if key not in declared and not live[key] and (was == {} or not was_empty):
                 del live[key]
-        elif key not in declared and live[key] == was:
+        elif key not in declared and same(live[key], was):
             del live[key]
 
 
-def replace(path, write):
-    tmp = path.with_name(path.name + ".prune.tmp")
-    with open(tmp, "w") as f:
-        write(f)
-        f.flush()
-        os.fsync(f.fileno())
-    if path.exists():
-        shutil.copymode(path, tmp)
-    os.replace(tmp, path)
-
-
 declared_path, last_path, config_path = map(Path, sys.argv[1:])
-declared = json.loads(declared_path.read_text())
-
 if last_path.exists() and config_path.exists():
     # The same YAML settings as Hermes's own merge script, which runs next.
     yaml = YAML(typ="safe", pure=True)
@@ -49,8 +44,13 @@ if last_path.exists() and config_path.exists():
     yaml.default_flow_style = False
     yaml.sort_base_mapping_type_on_output = False
     live = yaml.load(config_path.read_text()) or {}
-    prune(live, json.loads(last_path.read_text()), declared)
-    replace(config_path, lambda f: yaml.dump(live, f))
-
-last_path.parent.mkdir(parents=True, exist_ok=True)
-replace(last_path, lambda f: json.dump(declared, f))
+    prune(
+        live, json.loads(last_path.read_text()), json.loads(declared_path.read_text())
+    )
+    tmp = config_path.with_name("config.yaml.prune.tmp")
+    with open(tmp, "w") as f:
+        yaml.dump(live, f)
+        f.flush()
+        os.fsync(f.fileno())
+    shutil.copymode(config_path, tmp)
+    os.replace(tmp, config_path)
