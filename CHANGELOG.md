@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.77.1](https://github.com/jpe-nix/nix-darwin/compare/v4.77.0...v4.77.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **rules:** link the governance repository as JacobPEvans/tf-github ([#3752](https://github.com/jpe-nix/nix-darwin/issues/3752)) ([6899e30](https://github.com/jpe-nix/nix-darwin/commit/6899e308cc397d50b1f5fbe2e973739e5b21dfe1))
+
 ## [4.77.0](https://github.com/jpe-nix/nix-darwin/compare/v4.76.0...v4.77.0) (2026-12-31)
 
 
