@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.76.0](https://github.com/jpe-nix/nix-darwin/compare/v4.75.2...v4.76.0) (2026-12-31)
+
+
+### Features
+
+* **launchd:** show each job under its own name ([#3742](https://github.com/jpe-nix/nix-darwin/issues/3742)) ([c36807f](https://github.com/jpe-nix/nix-darwin/commit/c36807f6e2ba5e2c1894f902303905b52ddb7972))
+
 ## [4.75.2](https://github.com/jpe-nix/nix-darwin/compare/v4.75.1...v4.75.2) (2026-12-30)
 
 
