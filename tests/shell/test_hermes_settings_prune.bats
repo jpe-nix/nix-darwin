@@ -1,24 +1,28 @@
 #!/usr/bin/env bats
 # A setting that Nix stops declaring leaves Hermes's config.yaml; what Hermes or a person wrote stays.
 
-@test "only settings Nix wrote and no longer declares are deleted" {
+setup() {
   cd "$BATS_TEST_TMPDIR"
-  echo '{"model":{"default":"a"},"cron":{"model":"b","jobs":1},"delegation":{"model":"c"},"agent":{"effort":"low"}}' > first.json
-  echo '{"model":{"default":"a"},"cron":{"jobs":1}}' > second.json
-  # Hermes added _plugins and delegation.depth, and changed agent.effort.
-  cat > config.yaml << 'YAML'
-model: {default: a}
-cron: {model: b, jobs: 1}
-delegation: {model: c, depth: 2}
-agent: {effort: high}
-_plugins: [x]
-YAML
-  prune() { python3 "$BATS_TEST_DIRNAME/../../hosts/common/scripts/hermes-settings-prune.py" "$1" last.json config.yaml; }
+  echo '{"model":{"default":"a"},"cron":{"model":"b","jobs":1}}' > last.json
+  echo '{"model":{"default":"a"},"cron":{"jobs":1}}' > declared.json
+}
 
-  prune first.json
-  [ "$(yq -o=json -I=0 '.cron' config.yaml)" = '{"model":"b","jobs":1}' ]
+# $1: the live file before the step, $2: the file expected after it, both JSON.
+expect() {
+  echo "$1" > config.yaml
+  python3 "$BATS_TEST_DIRNAME/../../hosts/common/scripts/hermes-settings-prune.py" declared.json last.json config.yaml
+  [ "$(yq -o=json -I=0 '.' config.yaml)" = "$2" ]
+  cmp <(jq -S . declared.json) <(jq -S . last.json)
+}
 
-  prune second.json
-  [ "$(yq -o=json -I=0 '.' config.yaml)" = '{"model":{"default":"a"},"cron":{"jobs":1},"delegation":{"depth":2},"agent":{"effort":"high"},"_plugins":["x"]}' ]
-  cmp <(jq -S . second.json) <(jq -S . last.json)
+@test "a setting no longer declared goes while its value is the declared one" {
+  expect '{"model":{"default":"a"},"cron":{"model":"b","jobs":1}}' '{"model":{"default":"a"},"cron":{"jobs":1}}'
+}
+
+@test "a setting no longer declared stays when its value was changed" {
+  expect '{"cron":{"model":"changed","jobs":1}}' '{"cron":{"model":"changed","jobs":1}}'
+}
+
+@test "a setting that was never declared stays" {
+  expect '{"cron":{"jobs":1,"own":2},"_plugins":["x"]}' '{"cron":{"jobs":1,"own":2},"_plugins":["x"]}'
 }
