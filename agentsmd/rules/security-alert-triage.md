@@ -95,7 +95,7 @@ for untrusted or lesser-known actions only.*
 `actions-security-extended.qls`, not the base suite). The org standard is CodeQL
 default setup on the **`default` query suite** across all public repos, so this query
 does not run and these alerts should not appear. That standard is org governance in
-[`dryvist/tofu-github`](https://github.com/dryvist/tofu-github). If an
+[`JacobPEvans/tf-github`](https://github.com/JacobPEvans/tf-github). If an
 `actions/unpinned-tag` alert *does* surface, the repo's default setup has drifted onto
 the `extended` suite — fix the suite, do not SHA-pin trusted actions. Classify the
 flagged action first.
