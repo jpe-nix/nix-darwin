@@ -150,6 +150,9 @@ in
   home-profile.preset = hostConfig.class;
   home-profile.features.vscode.enable = true;
 
+  # Hermes schedules only the jobs it is asked for; upstream lets it propose more by default.
+  services.hermes-agent.settings.cron.proactive = false;
+
   # MLX-capable Macs share the same router endpoint and local proxy roles.
   # The bearer source stays in each host config because it depends on how that
   # host receives the credential.
