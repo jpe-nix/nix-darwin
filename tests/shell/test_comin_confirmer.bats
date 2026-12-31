@@ -370,7 +370,7 @@ STUB
 
 # $1: power source, $2: console locked (Yes or No), $3: minutes without input.
 run_idle() {
-  write_stub "$STUB_DIR/pmset" <<< "echo \"Now drawing from '$1'\""
+  write_stub "$STUB_DIR/pmset" <<< "echo \"Now drawing from '$1'\"; exit ${PMSET_EXIT:-0}"
   write_stub "$STUB_DIR/ioreg" <<< "[[ \$* == *IOHIDSystem* ]] && echo '  \"HIDIdleTime\" = $(($3 * 60000000000))' || echo '  \"IOConsoleLocked\" = $2'"
   : > "$CALLS"
   COMIN_IDLE_MINUTES=30 GATE=allow run_confirmer
@@ -386,6 +386,20 @@ Battery Power|Yes|60|not on AC power
 AC Power|No|60|screen not locked
 AC Power|Yes|29|input in the last 30 minutes
 CASES
+}
+
+@test "with an idle limit, a signal whose command fails counts as in use" {
+  PMSET_EXIT=1 run_idle "AC Power" Yes 60
+  [[ "$output" == *"WAITING to deploy generation gen-1: not on AC power"* ]]
+  no_confirmation
+}
+
+@test "with an idle limit, nothing is confirmed while comin works on another step" {
+  for busy in '"builder":{"is_evaluating":true}' '"builder":{"is_building":true}' '"deployer":{"is_deploying":true}'; do
+    COMIN_STATUS="{\"deploy_confirmer\":{\"submitted\":\"gen-1\"},$busy}" run_idle "AC Power" Yes 60
+    [[ "$output" == *"WAITING to deploy generation gen-1: comin is busy"* ]] || { echo "$busy: $output"; false; }
+    no_confirmation
+  done
 }
 
 @test "with an idle limit, an idle host confirms the build alone and the deployment on a later run" {

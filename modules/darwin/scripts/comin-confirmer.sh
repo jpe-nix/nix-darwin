@@ -11,7 +11,8 @@
 #
 # With COMIN_IDLE_MINUTES set, comin also waits before it builds, and both steps are confirmed only while
 # the host is on AC power with a locked screen and no input for that many minutes. The deployment is
-# checked again after the build. A signal that cannot be read counts as in use.
+# checked again after the build, and nothing is confirmed while comin still works on another step, which
+# would queue it past this check. A signal that cannot be read counts as in use.
 #
 # Hold: while COMIN_HOLD_FILE holds a valid hold (format and validity in ./comin-hold-lib.sh, which
 # the module prepends to this script), nothing is confirmed and the gate is not run; each run logs one
@@ -105,14 +106,18 @@ fi
 
 # Prints why the host counts as in use; nothing when it is idle.
 in_use() {
-  local idle
-  [[ "$(pmset -g batt)" == *"'AC Power'"* ]] || { echo "not on AC power"; return; }
-  [[ "$(ioreg -n Root -d1)" == *'"IOConsoleLocked" = Yes'* ]] || { echo "screen not locked"; return; }
-  idle="$(ioreg -c IOHIDSystem -r -d1 | sed -n 's/.*"HIDIdleTime" = \([0-9]*\)$/\1/p')"
-  [[ -n $idle && $((idle / 60000000000)) -ge $COMIN_IDLE_MINUTES ]] || echo "input in the last $COMIN_IDLE_MINUTES minutes"
+  local out
+  out="$(pmset -g batt)" && [[ $out == *"'AC Power'"* ]] || { echo "not on AC power"; return; }
+  out="$(ioreg -n Root -d1)" && [[ $out == *'"IOConsoleLocked" = Yes'* ]] || { echo "screen not locked"; return; }
+  out="$(ioreg -c IOHIDSystem -r -d1)" && [[ $out =~ \"HIDIdleTime\"\ =\ ([0-9]+) ]] \
+    && [ $((BASH_REMATCH[1] / 60000000000)) -ge "$COMIN_IDLE_MINUTES" ] || echo "input in the last $COMIN_IDLE_MINUTES minutes"
 }
 if [ -n "${COMIN_IDLE_MINUTES:-}" ]; then
-  reason="$(in_use)"
+  if jq -e '[.builder.is_evaluating, .builder.is_building, .deployer.is_deploying] | any(. == true)' <<< "$status" > /dev/null; then
+    reason="comin is busy"
+  else
+    reason="$(in_use)"
+  fi
   if [ -n "$reason" ]; then
     log "WAITING to $step generation $submitted: $reason"
     exit 0
