@@ -83,7 +83,7 @@ run_confirmer() {
   GATE=allow run_confirmer
   [ "$status" -eq 0 ]
   [[ "$output" == *"CONFIRMING generation gen-1: cluster-rebuild-gate: ALLOWING"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "nothing waiting: no gate call, no confirmation, no log line" {
@@ -146,7 +146,7 @@ STUB
   : > "$CALLS"
   CLUSTER_REBUILD_GATE_BIN="$STUB_DIR/real-gate" run_confirmer
   [[ "$output" == *"CONFIRMING generation gen-1: cluster-rebuild-gate: ALLOWING WHILE CLUSTERED — "* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "a valid hold confirms nothing, skips the gate and logs who, why, until and the generation" {
@@ -185,7 +185,7 @@ STUB
   [ "$status" -eq 0 ]
   [[ "$output" == *"comin-confirmer: alert=hold-expired"* ]]
   [[ "$output" == *"CONFIRMING generation gen-1: cluster-rebuild-gate: ALLOWING"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "malformed holds are treated as absent and logged with their reason" {
@@ -209,7 +209,7 @@ STUB
     [ "$status" -eq 0 ] || { echo "$reason: exit $status"; false; }
     [[ "$output" == *"hold file $COMIN_HOLD_FILE ignored ($reason); treated as absent"* ]] || { echo "$reason: $output"; false; }
     [[ "$output" != *"HOLD "* ]] || { echo "$reason: held"; false; }
-    grep -qx 'comin confirmation accept' "$CALLS" || { echo "$reason: not confirmed"; false; }
+    grep -qx 'comin confirmation accept --for deploy' "$CALLS" || { echo "$reason: not confirmed"; false; }
   done
 }
 
@@ -218,7 +218,7 @@ STUB
   GATE=allow run_confirmer
   [[ "$output" == *"ignored (line without key=value); treated as absent"* ]]
   [[ "$output" != *"HOLD by=by"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "comment and blank lines are skipped" {
@@ -237,7 +237,7 @@ STUB
   write_hold "by=a" "why=b" "set=$(iso "$set_s")" "until=$(iso $((set_s + 43201)))"
   GATE=allow run_confirmer
   [[ "$output" == *"ignored (longer than 12 hours); treated as absent"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "until equal to now is expired" {
@@ -245,7 +245,7 @@ STUB
   write_hold "by=a" "why=b" "set=$(iso $((now_s - 3600)))" "until=$(iso "$now_s")"
   GATE=allow run_confirmer
   [[ "$output" == *"alert=hold-expired"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "a FIFO hold file is unreadable, never blocks, and is treated as absent" {
@@ -253,7 +253,7 @@ STUB
   GATE=allow run timeout 20 bash -euo pipefail -c 'source "$1"; source "$2"' _ "$SCRIPTS/comin-hold-lib.sh" "$SCRIPTS/comin-confirmer.sh"
   [ "$status" -eq 0 ]
   [[ "$output" == *"ignored (unreadable); treated as absent"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "command substitution in a value is not executed and is logged literally" {
@@ -277,7 +277,7 @@ STUB
   GATE=allow run_confirmer
   [ "$status" -eq 0 ]
   [[ "$output" == *"hold file $COMIN_HOLD_FILE ignored (unreadable); treated as absent"* ]]
-  grep -qx 'comin confirmation accept' "$CALLS"
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }
 
 @test "alert=generation-waiting-24h appears only past 24 hours and clears when the generation changes" {
@@ -366,4 +366,31 @@ STUB
   write_hold "by=a" "set=$(at '-1 minutes')" "until=$(at '+1 hours')"
   run_hold show
   [[ "$output" == *"is malformed (missing why); the confirmer treats it as absent"* ]]
+}
+
+# $1: power source, $2: console locked (Yes or No), $3: minutes without input.
+run_idle() {
+  write_stub "$STUB_DIR/pmset" <<< "echo \"Now drawing from '$1'\""
+  write_stub "$STUB_DIR/ioreg" <<< "[[ \$* == *IOHIDSystem* ]] && echo '  \"HIDIdleTime\" = $(($3 * 60000000000))' || echo '  \"IOConsoleLocked\" = $2'"
+  : > "$CALLS"
+  COMIN_IDLE_MINUTES=30 GATE=allow run_confirmer
+}
+
+@test "with an idle limit, a host in use confirms nothing" {
+  while IFS='|' read -r power locked minutes reason; do
+    run_idle "$power" "$locked" "$minutes"
+    [[ "$output" == *"WAITING to deploy generation gen-1: $reason"* ]] || { echo "$reason: $output"; false; }
+    no_confirmation
+  done << 'CASES'
+Battery Power|Yes|60|not on AC power
+AC Power|No|60|screen not locked
+AC Power|Yes|29|input in the last 30 minutes
+CASES
+}
+
+@test "with an idle limit, an idle host confirms the build alone and the deployment on a later run" {
+  COMIN_STATUS='{"build_confirmer":{"submitted":"gen-2"},"deploy_confirmer":{"submitted":"gen-1"}}' run_idle "AC Power" Yes 30
+  grep -qx 'comin confirmation accept --for build' "$CALLS"
+  COMIN_STATUS='{"build_confirmer":{"submitted":""},"deploy_confirmer":{"submitted":"gen-2"}}' run_idle "AC Power" Yes 30
+  grep -qx 'comin confirmation accept --for deploy' "$CALLS"
 }

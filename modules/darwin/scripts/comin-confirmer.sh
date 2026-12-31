@@ -4,10 +4,14 @@
 # comin's deploy confirmer stays in `manual` mode and this job runs on an interval. When a generation
 # waits for deploy confirmation, the job runs the cluster rebuild gate, the same check activation runs
 # first:
-#   - the gate allows: `comin confirmation accept`, logged with the gate's verdict;
+#   - the gate allows: `comin confirmation accept --for deploy`, logged with the gate's verdict;
 #   - the gate refuses: nothing is confirmed, the refusal is logged, and the generation keeps waiting
 #     for the next run.
 # A comin that cannot report its state gets nothing confirmed. Every decision is one log line.
+#
+# With COMIN_IDLE_MINUTES set, comin also waits before it builds, and both steps are confirmed only while
+# the host is on AC power with a locked screen and no input for that many minutes. The deployment is
+# checked again after the build. A signal that cannot be read counts as in use.
 #
 # Hold: while COMIN_HOLD_FILE holds a valid hold (format and validity in ./comin-hold-lib.sh, which
 # the module prepends to this script), nothing is confirmed and the gate is not run; each run logs one
@@ -22,6 +26,7 @@
 # Environment:
 #   CLUSTER_REBUILD_GATE_BIN  path to cluster-rebuild-gate (injected by the module; a test seam otherwise)
 #   COMIN_HOLD_FILE           hold file path (injected by the module)
+#   COMIN_IDLE_MINUTES        minutes without input before a confirmation (unset or empty: no idle check)
 #   COMIN_WAITING_FILE        "<generation> <first-seen epoch>" (default under /var/run, cleared at boot)
 # `date` must be GNU coreutils date (the module's runtimeInputs): `date -d` parses the hold's times.
 
@@ -40,10 +45,13 @@ if ! status="$(comin status --json 2>&1)"; then
   exit 0
 fi
 
-if ! submitted="$(jq -r '.deploy_confirmer.submitted // ""' <<< "$status" 2> /dev/null)"; then
+if ! waiting="$(jq -r '(.build_confirmer.submitted // "") as $build
+  | if $build != "" then "build \($build)" else "deploy \(.deploy_confirmer.submitted // "")" end' <<< "$status" 2> /dev/null)"; then
   log "comin state is not JSON; confirming nothing."
   exit 0
 fi
+
+step="${waiting%% *}" submitted="${waiting#* }"
 
 now="$(date -u +%s)"
 
@@ -95,9 +103,25 @@ fi
 
 [ -n "$submitted" ] || exit 0
 
+# Prints why the host counts as in use; nothing when it is idle.
+in_use() {
+  local idle
+  [[ "$(pmset -g batt)" == *"'AC Power'"* ]] || { echo "not on AC power"; return; }
+  [[ "$(ioreg -n Root -d1)" == *'"IOConsoleLocked" = Yes'* ]] || { echo "screen not locked"; return; }
+  idle="$(ioreg -c IOHIDSystem -r -d1 | sed -n 's/.*"HIDIdleTime" = \([0-9]*\)$/\1/p')"
+  [[ -n $idle && $((idle / 60000000000)) -ge $COMIN_IDLE_MINUTES ]] || echo "input in the last $COMIN_IDLE_MINUTES minutes"
+}
+if [ -n "${COMIN_IDLE_MINUTES:-}" ]; then
+  reason="$(in_use)"
+  if [ -n "$reason" ]; then
+    log "WAITING to $step generation $submitted: $reason"
+    exit 0
+  fi
+fi
+
 if verdict="$("$gate" 2>&1)"; then
   log "CONFIRMING generation $submitted: $(one_line "$verdict")"
-  comin confirmation accept
+  comin confirmation accept --for "$step"
 else
   log "REFUSING generation $submitted until the next check: $(one_line "$verdict")"
 fi
