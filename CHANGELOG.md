@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.77.0](https://github.com/jpe-nix/nix-darwin/compare/v4.76.0...v4.77.0) (2026-12-31)
+
+
+### Features
+
+* **comin:** let the metrics port through the packet filter ([#3749](https://github.com/jpe-nix/nix-darwin/issues/3749)) ([f5493fd](https://github.com/jpe-nix/nix-darwin/commit/f5493fd0c04bad6fd4365e0068ac176183c8bd92))
+* **hermes:** schedule only the jobs that are asked for ([#3748](https://github.com/jpe-nix/nix-darwin/issues/3748)) ([639c6ca](https://github.com/jpe-nix/nix-darwin/commit/639c6ca8cf77c3d5e9721a76f7499af1cb5cd4ea))
+
+
+### Bug Fixes
+
+* **hermes:** remove settings that Nix no longer declares ([#3746](https://github.com/jpe-nix/nix-darwin/issues/3746)) ([562943d](https://github.com/jpe-nix/nix-darwin/commit/562943dbbe677eec579bb20da071ec8cbc90e437))
+
 ## [4.76.0](https://github.com/jpe-nix/nix-darwin/compare/v4.75.2...v4.76.0) (2026-12-31)
 
 
