@@ -371,7 +371,7 @@ STUB
 # $1: power source, $2: console locked (Yes or No), $3: minutes without input.
 run_idle() {
   write_stub "$STUB_DIR/pmset" <<< "echo \"Now drawing from '$1'\"; exit ${PMSET_EXIT:-0}"
-  write_stub "$STUB_DIR/ioreg" <<< "[[ \$* == *IOHIDSystem* ]] && echo '  \"HIDIdleTime\" = $(($3 * 60000000000))' || echo '  \"IOConsoleLocked\" = $2'"
+  write_stub "$STUB_DIR/ioreg" <<< "[[ \$* == *IOHIDSystem* ]] && echo '  \"HIDIdleTime\" = $(($3 * 60000000000))${IDLE_SUFFIX:-}' || echo '  \"IOConsoleLocked\" = $2'"
   : > "$CALLS"
   COMIN_IDLE_MINUTES=30 GATE=allow run_confirmer
 }
@@ -391,6 +391,9 @@ CASES
 @test "with an idle limit, a signal whose command fails counts as in use" {
   PMSET_EXIT=1 run_idle "AC Power" Yes 60
   [[ "$output" == *"WAITING to deploy generation gen-1: not on AC power"* ]]
+  no_confirmation
+  IDLE_SUFFIX=x run_idle "AC Power" Yes 60
+  [[ "$output" == *"input in the last 30 minutes"* ]]
   no_confirmation
 }
 

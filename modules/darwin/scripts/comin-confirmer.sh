@@ -109,7 +109,7 @@ in_use() {
   local out
   out="$(pmset -g batt)" && [[ $out == *"'AC Power'"* ]] || { echo "not on AC power"; return; }
   out="$(ioreg -n Root -d1)" && [[ $out == *'"IOConsoleLocked" = Yes'* ]] || { echo "screen not locked"; return; }
-  out="$(ioreg -c IOHIDSystem -r -d1)" && [[ $out =~ \"HIDIdleTime\"\ =\ ([0-9]+) ]] \
+  out="$(ioreg -c IOHIDSystem -r -d1)" && [[ $out$'\n' =~ \"HIDIdleTime\"\ =\ ([0-9]+)$'\n' ]] \
     && [ $((BASH_REMATCH[1] / 60000000000)) -ge "$COMIN_IDLE_MINUTES" ] || echo "input in the last $COMIN_IDLE_MINUTES minutes"
 }
 if [ -n "${COMIN_IDLE_MINUTES:-}" ]; then
