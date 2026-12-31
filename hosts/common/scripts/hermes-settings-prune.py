@@ -15,10 +15,14 @@ from ruamel.yaml import YAML
 
 
 def same(a, b):
-    # Python counts 1 and True as equal; their JSON differs.
-    return json.dumps(a, sort_keys=True, default=str) == json.dumps(
-        b, sort_keys=True, default=str
-    )
+    # Plain == counts 1 and True as equal.
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return len(a) == len(b) and all(map(same, a, b))
+    return a == b
 
 
 def prune(live, last, declared):

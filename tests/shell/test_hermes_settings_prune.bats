@@ -22,6 +22,8 @@ expect() {
   expect '{"cron":{"model":"changed","jobs":1}}' '{"cron":{"model":"changed","jobs":1}}'
   echo '{"on":1,"group":{"a":1}}' > last.json
   expect '{"on":true,"group":{}}' '{"on":true,"group":{}}'
+  echo '{"list":[{"n":1}]}' > last.json
+  expect '{"list":[{"n":true}]}' '{"list":[{"n":true}]}'
 }
 
 @test "a setting that was never declared stays" {
