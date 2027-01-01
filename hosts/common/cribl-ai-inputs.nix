@@ -47,7 +47,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.claude/projects/
         maxAgeDur: 3d
         checkFileModTime: true
@@ -91,7 +91,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.claude
         maxAgeDur: 3d
         checkFileModTime: true
@@ -112,7 +112,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.claude
         maxAgeDur: 3d
         checkFileModTime: true
@@ -133,7 +133,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.codex/sessions
         maxAgeDur: 3d
         checkFileModTime: true
@@ -159,7 +159,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.codex
         maxAgeDur: 3d
         checkFileModTime: true
@@ -182,7 +182,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.gemini/tmp
         maxAgeDur: 3d
         checkFileModTime: true
@@ -228,7 +228,7 @@ let
         type: file
         disabled: false
         mode: manual
-        interval: 30
+        interval: 60
         path: ${homeDir}/.gemini/antigravity-cli
         maxAgeDur: 3d
         checkFileModTime: true
