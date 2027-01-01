@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.77.2](https://github.com/jpe-nix/nix-darwin/compare/v4.77.1...v4.77.2) (2027-01-01)
+
+
+### Performance
+
+* **cribl:** poll every source at most once a minute ([#3737](https://github.com/jpe-nix/nix-darwin/issues/3737)) ([4f64b02](https://github.com/jpe-nix/nix-darwin/commit/4f64b02efa892ca9afa58a41a7620ea50f9bf3bb))
+
 ## [4.77.1](https://github.com/jpe-nix/nix-darwin/compare/v4.77.0...v4.77.1) (2026-12-31)
 
 
