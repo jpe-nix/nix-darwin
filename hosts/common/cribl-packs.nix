@@ -21,7 +21,7 @@
     stripRoot = false;
   };
   cc-edge-macos-diagnostic-reports-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-diagnostic-reports-io/releases/download/v0.1.0/cc-edge-macos-diagnostic-reports-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-diagnostic-reports-io/releases/download/v0.1.1/cc-edge-macos-diagnostic-reports-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-M9zG4nzb/hR+qZsn20OI6mBuEs7Ms94DvuU/riL7ftQ=";
     stripRoot = false;
