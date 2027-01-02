@@ -39,7 +39,7 @@
     stripRoot = false;
   };
   cc-edge-macos-process-telemetry-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-process-telemetry-io/releases/download/v0.1.1/cc-edge-macos-process-telemetry-io-0.1.1.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-process-telemetry-io/releases/download/v0.1.2/cc-edge-macos-process-telemetry-io-0.1.2.crbl";
     extension = "tar.gz";
     hash = "sha256-9Yc1FklTOW7W901RqAozoTpqdO5sqIRBbsgC7bhzNhk=";
     stripRoot = false;
