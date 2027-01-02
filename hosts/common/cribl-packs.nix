@@ -45,7 +45,7 @@
     stripRoot = false;
   };
   cc-edge-macos-firewall-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-firewall-io/releases/download/v0.1.0/cc-edge-macos-firewall-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-firewall-io/releases/download/v0.1.1/cc-edge-macos-firewall-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-vFA884aCw3k4osT494vSsd87ykw95nt16195YTr8g4s=";
     stripRoot = false;
