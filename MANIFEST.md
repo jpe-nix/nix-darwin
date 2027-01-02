@@ -139,6 +139,7 @@ the Cursor D2 extension's live preview; other hosts still use `nix run nixpkgs#d
 | orca | Orca desktop app; the `orca` CLI is on `PATH` |
 | ProxMan | [App Store app](https://apps.apple.com/us/app/proxman/id6744579428) for Proxmox management, installed through the App Store interface |
 | vscode | Visual Studio Code from nix-home, with the `code` CLI launching the Home Manager copy |
+| yubico-authenticator | Security key manager, a Homebrew cask |
 
 ## Workstation GUI applications
 
@@ -209,7 +210,6 @@ installed cask or formula not declared in the Nix configuration; it removes noth
 | Microsoft Excel | 462058435 |
 | Microsoft PowerPoint | 462062816 |
 | Microsoft Outlook | 985367838 |
-| Yubico Authenticator | 1497506650 |
 | Home Assistant | 1099568401 |
 | OneDrive | 823766827 |
 
