@@ -29,6 +29,7 @@ let
     runtimeEnv = {
       CLUSTER_REBUILD_GATE_BIN = lib.getExe config.system.clusterRebuildGate.gatePkg;
       COMIN_HOLD_FILE = cfg.holdFile;
+      COMIN_IDLE_MINUTES = lib.optionalString (cfg.idleMinutes != null) (toString cfg.idleMinutes);
     };
     text =
       builtins.readFile ./scripts/comin-hold-lib.sh + builtins.readFile ./scripts/comin-confirmer.sh;
@@ -66,6 +67,18 @@ in
       type = lib.types.int;
       default = 293;
       description = "Seconds between confirmer runs; bounds how long an allowed generation waits for confirmation.";
+    };
+
+    idleMinutes = lib.mkOption {
+      type = lib.types.nullOr lib.types.ints.positive;
+      default = null;
+      example = 30;
+      description = ''
+        For a host that a person works on: comin builds and deploys only on AC power, with a locked
+        screen and no input for this many minutes. A generation waits for the next such time, and a
+        failed build is not repeated until the next commit. comin still evaluates a new commit at once.
+        `null` builds at once and deploys whenever the cluster rebuild gate allows it.
+      '';
     };
 
     holdFile = lib.mkOption {
@@ -120,6 +133,9 @@ in
         }
       ];
       deployConfirmer.mode = "manual";
+      buildConfirmer.mode = lib.mkIf (cfg.idleMinutes != null) "manual";
+      # comin's own retries skip the build confirmer. After a failed build the next commit is the next try.
+      buildAttemptsLimit = lib.mkIf (cfg.idleMinutes != null) 1;
       # The upstream default group, `users`, does not exist on macOS, so comin's control
       # server would fail to start. Root clients only: the confirmer runs as root.
       grpc.unix_socket_group = "wheel";
