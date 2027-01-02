@@ -21,7 +21,7 @@
     stripRoot = false;
   };
   cc-edge-macos-diagnostic-reports-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-diagnostic-reports-io/releases/download/v0.1.0/cc-edge-macos-diagnostic-reports-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-diagnostic-reports-io/releases/download/v0.1.1/cc-edge-macos-diagnostic-reports-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-M9zG4nzb/hR+qZsn20OI6mBuEs7Ms94DvuU/riL7ftQ=";
     stripRoot = false;
@@ -33,25 +33,25 @@
     stripRoot = false;
   };
   cc-edge-mlx-serving-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-mlx-serving-io/releases/download/v0.1.0/cc-edge-mlx-serving-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-mlx-serving-io/releases/download/v0.1.1/cc-edge-mlx-serving-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-lzI55b197G3VbkCB5Kdlxwol5QeuMT7ZF1nWFB0PUw0=";
     stripRoot = false;
   };
   cc-edge-macos-process-telemetry-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-process-telemetry-io/releases/download/v0.1.1/cc-edge-macos-process-telemetry-io-0.1.1.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-process-telemetry-io/releases/download/v0.1.2/cc-edge-macos-process-telemetry-io-0.1.2.crbl";
     extension = "tar.gz";
     hash = "sha256-9Yc1FklTOW7W901RqAozoTpqdO5sqIRBbsgC7bhzNhk=";
     stripRoot = false;
   };
   cc-edge-macos-firewall-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-firewall-io/releases/download/v0.1.0/cc-edge-macos-firewall-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-firewall-io/releases/download/v0.1.1/cc-edge-macos-firewall-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-vFA884aCw3k4osT494vSsd87ykw95nt16195YTr8g4s=";
     stripRoot = false;
   };
   cc-edge-macos-unified-logs-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-macos-unified-logs-io/releases/download/v0.1.0/cc-edge-macos-unified-logs-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-macos-unified-logs-io/releases/download/v0.1.1/cc-edge-macos-unified-logs-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-b08dmz2s1c7Sz56RGb9Pj1LFlgHU6BOi5deLNaqk4jc=";
     stripRoot = false;

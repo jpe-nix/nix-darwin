@@ -55,6 +55,9 @@ let
     } # Shares this screen by a one-time link
   ];
 
+  # Security key manager, on every host. nixpkgs builds it for Linux only.
+  securityKeyCasks = [ "yubico-authenticator" ];
+
   workstationCasks = [
     # Casks install into /Applications. greedy lets Homebrew upgrade apps with
     # built-in updaters.
@@ -129,7 +132,6 @@ let
     "Microsoft Excel" = 462058435;
     "Microsoft PowerPoint" = 462062816;
     "Microsoft Outlook" = 985367838;
-    "Yubico Authenticator" = 1497506650;
     "Home Assistant" = 1099568401;
     # Apple developer tools; the App Store serves the Xcode release for the installed macOS.
     "Xcode" = 497799835;
@@ -170,6 +172,7 @@ in
       ]
       ++ lib.optionals homebrew.ghostty ghosttyCasks
       ++ remoteAccessCasks
+      ++ securityKeyCasks
       ++ lib.optionals homebrew.enableWorkstationApps workstationCasks;
     masApps = lib.optionalAttrs homebrew.enableWorkstationApps workstationMasApps;
   };
