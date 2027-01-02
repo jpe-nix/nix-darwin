@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.78.0](https://github.com/jpe-nix/nix-darwin/compare/v4.77.2...v4.78.0) (2027-01-02)
+
+
+### Features
+
+* **comin:** deploy a personal Mac only while nobody uses it ([#3747](https://github.com/jpe-nix/nix-darwin/issues/3747)) ([cab86e3](https://github.com/jpe-nix/nix-darwin/commit/cab86e361f35f8c157a92e145a1b631a9bf5d13f))
+
 ## [4.77.2](https://github.com/jpe-nix/nix-darwin/compare/v4.77.1...v4.77.2) (2027-01-01)
 
 
