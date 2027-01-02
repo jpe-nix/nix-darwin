@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.79.0](https://github.com/jpe-nix/nix-darwin/compare/v4.78.0...v4.79.0) (2027-01-02)
+
+
+### Features
+
+* **homebrew:** install Yubico Authenticator on every Mac ([#3766](https://github.com/jpe-nix/nix-darwin/issues/3766)) ([c7646b8](https://github.com/jpe-nix/nix-darwin/commit/c7646b810856768a7cdc9d18841e37ed7393ff0f))
+
 ## [4.78.0](https://github.com/jpe-nix/nix-darwin/compare/v4.77.2...v4.78.0) (2027-01-02)
 
 
