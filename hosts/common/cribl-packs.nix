@@ -33,7 +33,7 @@
     stripRoot = false;
   };
   cc-edge-mlx-serving-io = pkgs.fetchzip {
-    url = "https://github.com/jpe-cribl/cc-edge-mlx-serving-io/releases/download/v0.1.0/cc-edge-mlx-serving-io-0.1.0.crbl";
+    url = "https://github.com/jpe-cribl/cc-edge-mlx-serving-io/releases/download/v0.1.1/cc-edge-mlx-serving-io-0.1.1.crbl";
     extension = "tar.gz";
     hash = "sha256-lzI55b197G3VbkCB5Kdlxwol5QeuMT7ZF1nWFB0PUw0=";
     stripRoot = false;
